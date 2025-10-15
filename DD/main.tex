@@ -1,0 +1,80 @@
+\documentclass[a4paper,12pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{titling}
+\usepackage{lmodern}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[english]{babel}
+\usepackage{makeidx}
+
+\titleformat{\chapter}[hang]
+  {\normalfont\huge\bfseries}  % Stile del titolo
+  {\thechapter.}{1em}{}    
+
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\pagestyle{empty}
+
+\setlength{\droptitle}{-5em}
+
+\usepackage{tocloft}
+
+\begin{document}
+
+\begin{center}
+    \Large\textbf{Software Engineering 2\\ Prof. Matteo Camilli} \\ 
+\vspace{0.5cm}
+    \normalsize Department of Electronics, Information and Bioengineering \\
+    \normalsize \textbf{Politecnico di Milano}
+\end{center}
+
+\vspace{1cm}
+
+\begin{center}
+    \LARGE\textbf{Design Document}
+\end{center}
+
+\vspace{3cm}
+
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{images/logo.png}
+\end{center}
+
+\vspace{3cm}
+
+\begin{center}
+    \large Andrea Santarsiero [10823056] \\
+    \large Giovanni Stanghellini [10896362] \\
+    \large Leonaro Tisato [10844472]
+\end{center}
+
+\vspace{1cm}
+
+\vfill
+
+\begin{center}
+    \large December 2025
+\end{center}
+
+\newpage
+
+\tableofcontents
+
+\newpage
+
+\include{DD/chapters/introduction}
+\include{DD/chapters/architectural-design}
+\include{DD/chapters/UI-design}
+\include{DD/chapters/requirements-traceability}
+\include{DD/chapters/implementation-integration-testing}
+\include{DD/chapters/effort}
+\include{DD/chapters/references}
+
+\listoftables
+\listoffigures
+
+\end{document}
