@@ -1,13 +1,122 @@
 \chapter{Introduction}
 
     \section{Purpose}
+    The purpose of this document is to define the requirements for the \textit{Best Bike Paths} (BBP) software system. BBP aims to support cyclists in finding optimal bike paths by leveraging community-contributed data on path conditions and obstacles, as well as automatic trip recording and analysis. This document outlines the functional and non-functional goals, scope, definitions, assumptions, and other relevant information necessary for the development and understanding of the BBP system.
     
+    \subsection{Goals}
+    \subsubsection{Functional Goals}
+    \begin{enumerate}[label=\textbf{G\arabic*}]
+        \item \textbf{Account \& Identity.} The system shall allow users to create an account, authenticate, and manage their profile.
+        \item \textbf{Manual Trip Recording.} The system shall allow registered users to manually record a trip by entering streets/segments and saving it to personal history.
+        \item \textbf{Automatic Trip Recording.} The system shall detect cycling mode and automatically record trips by collecting GPS and IMU data.
+        \item \textbf{Trip Metrics.} The system shall compute per-trip statistics (e.g., total distance, elapsed time, average speed; optionally elevation gain if available).
+        \item \textbf{Weather Enrichment.} When available, the system shall enrich trip data with meteorological information (conditions, temperature, wind) retrieved from an external service using time/location.
+        \item \textbf{Path Status Contribution.} The system shall allow registered users to add or update bike-path status labels (e.g., optimal, medium, sufficient, requires maintenance).
+        \item \textbf{Obstacle Reporting.} The system shall allow registered users to report obstacles (e.g., potholes) with location and optional severity/note.
+        \item \textbf{Auto–detections Review.} The system shall request user confirmation/correction of automatically detected obstacles before publishing to the community.
+        \item \textbf{Publishing Controls.} The system shall allow owners to mark their contributed information (manual or automatic) as publishable or keep it private.
+        \item \textbf{Public Path Browsing.} The system shall allow any user (registered or anonymous) to request bike paths between an origin and a destination and visualize them on a map.
+        \item \textbf{Path Scoring \& Ranking.} The system shall compute a score for each candidate path and present multiple paths ranked by score; the score shall depend on path status and effectiveness in reaching the destination.
+        \item \textbf{Evidence Merging.} The system shall merge publishable path information from multiple users, weighting freshness and confirmation count to derive a consolidated status.
+        \item \textbf{Personal Trip History.} The system shall allow registered users to browse, filter, and view metrics for their past trips.
+        \item \textbf{Data Export/Sharing (optional).} The system may allow users to export or share their own trip data, subject to privacy constraints.
+    \end{enumerate}
+
+    \subsubsection{Quality / Non–Functional Goals}
+        \begin{enumerate}[label=\textbf{G\arabic*}, start=15]
+            \item \textbf{Detection Accuracy.} Minimize false positives in automatic obstacle detection; target $\leq$ 5\% FP on validated test rides; expose a confidence score.
+            \item \textbf{Freshness Awareness.} Use recency in merging/ranking so that newer evidence has higher weight; expose ``last updated''.
+            \item \textbf{Performance.} Map search (O$\rightarrow$D): median response $\leq$ 2\,s for city-scale queries; p95 $\leq$ 5\,s.
+            \item \textbf{Availability \& Robustness.} Automatic recording shall tolerate temporary GPS/network loss; buffer offline and sync within 5\,min after connectivity restore.
+            \item \textbf{Usability (Mobile \& Web).} Start/stop recording in $\leq$ 2 taps; review of detections in $\leq$ 3 taps; WCAG-consistent contrast and touch targets.
+            \item \textbf{Privacy \& Consent.} Collect location/IMU data only with explicit consent; provide anonymization/generalization for published traces.
+            \item \textbf{Security.} Protect authentication (rate limiting, password policy or federated login), secure API keys, and integrity of published contributions.
+            \item \textbf{Maintainability \& Extensibility.} Keep tracking, enrichment, merge/scoring, and map presentation modular to ease future evolution.
+        \end{enumerate}
+    
+
+
+
     \section{Scope}
-    
+
+    \subsection{World Phenomena (WP)}
+    \begin{description}
+        \item[WP1] Cyclist motion along real streets/paths over time.
+        \item[WP2] Physical path conditions (surface quality, potholes, obstacles, works).
+        \item[WP3] Weather conditions (precipitation, temperature, wind).
+        \item[WP4] Road network topology \& regulations (bike lanes, speed limits, one-way).
+        \item[WP5] Smartphone placement \& vibrations (e.g., pocket vs handlebar mount).
+        \item[WP6] GNSS availability \& quality (visibility, multipath, urban canyon).
+        \item[WP7] User intent (chosen origin/destination for requested paths).
+        \item[WP8] Traffic presence (cars frequency) affecting perceived safety.
+        \item[WP9] Device state (battery level, connectivity) affecting data capture.
+    \end{description}
+
+    \subsection{Shared Phenomena (SP)}
+    \paragraph{Monitored (Environment $\rightarrow$ System).}
+    \begin{description}
+        \item[SP1] Raw GPS samples (lat/lon/alt, timestamp, accuracy).
+        \item[SP2] Speed estimates (from GPS or derived).
+        \item[SP3] IMU readings (accelerometer/gyroscope magnitudes and peaks).
+        \item[SP4] Manual inputs: user-entered streets/segments, status, obstacles.
+        \item[SP5] User confirmations/corrections of auto-detections.
+        \item[SP6] Path request parameters (origin, destination, preferences).
+        \item[SP7] Weather data from external service (by time/coordinates).
+        \item[SP8] Community contributions on the same path (status/obstacles with timestamps and authorship).
+        \item[SP9] Device/network state for sampling/sync policies.
+        \item[SP10] Map-matching feedback (fit quality, ambiguities).
+    \end{description}
+
+    \paragraph{Controlled (System $\rightarrow$ Environment).}
+    \begin{description}
+        \item[SP11] Trip recording controls \& prompts (start/stop, resume).
+        \item[SP12] Review prompts for unconfirmed auto-detections.
+        \item[SP13] Map visualization of paths between O$\rightarrow$D with overlays and legends.
+        \item[SP14] Trip metrics presentation (distance, avg speed, etc.).
+        \item[SP15] Publishing actions (make data visible to the community / revoke).
+        \item[SP16] Path score \& ranking output (with rationale/indicators).
+        \item[SP17] Consolidated status after merge (and ``last updated'').
+        \item[SP18] Quality/confidence messages (e.g., low GPS accuracy, stale data).
+        \item[SP19] Offline/online sync notifications \& behavior.
+        \item[SP20] Data export/share (where applicable).
+    \end{description}
+
+
+
     \section{Definitions, Acronyms, and Abbreviations}
+    \begin{description}
+        \item[BBP — Best Bike Paths] Software system supporting the creation, browsing, and community maintenance of an inventory of bike paths.
+        \item[User] Any person using BBP. Anonymous users can browse; registered users can also record/publish.
+        \item[Registered user] A user who successfully created an account and authenticated.
+        \item[Trip] A recorded cycling activity containing trajectory data and metrics, optionally enriched with weather.
+        \item[Bike path / Path] A route composed of segments suitable for cycling (dedicated track or low traffic/speed roads).
+        \item[Path status] Qualitative label describing path condition (e.g., optimal, medium, sufficient, requires maintenance).
+        \item[Obstacle] Localized issue affecting ride quality/safety (e.g., pothole, works), optionally with severity.
+        \item[Publishable information] Owner-approved contributions (manual or automatic) visible to the community.
+        \item[Owner] Registered user who created a trip or contributed information.
+        \item[IMU] Inertial Measurement Unit: mobile sensors (accelerometer, gyroscope) used to detect motion/vibrations.
+        \item[GPS/GNSS] Satellite positioning used to reconstruct paths.
+        \item[Map matching] Projection of GPS samples onto a street/path graph to infer the followed route.
+        \item[Weather enrichment] Attachment of meteorological data to a trip using an external API.
+        \item[Path score] Composite value used to rank alternative paths; depends on path status and effectiveness from origin to destination.
+        \item[Effectiveness (of a path)] Ability to connect O$\rightarrow$D efficiently (distance, detours, continuity; may consider slope/time if available).
+        \item[Freshness] Recency of a contribution; used to weight merge and ranking.
+        \item[Confirmation count] Number of independent contributions corroborating the same fact.
+        \item[Origin (O) / Destination (D)] Query endpoints for path finding.
+        \item[Anonymization / Generalization] Privacy techniques (e.g., trimming start/end near home, snapping to segments).
+    \end{description}
     
+
+
+
     \section{Revision History}
     
+
+
+
     \section{Reference Documents}
     
+
+
+
     \section{Document Structure}
