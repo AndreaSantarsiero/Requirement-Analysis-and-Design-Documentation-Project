@@ -1,7 +1,8 @@
 \chapter{Introduction}
 
     \section{Purpose}
-    The purpose of this document is to define the requirements for the \textit{Best Bike Paths} (BBP) software system. BBP aims to support cyclists in finding optimal bike paths by leveraging community-contributed data on path conditions and obstacles, as well as automatic trip recording and analysis. This document outlines the functional and non-functional goals, scope, definitions, assumptions, and other relevant information necessary for the development and understanding of the BBP system.
+    \paragraph{Intended Audience and Reading Suggestions}
+    This document targets stakeholders, designers, developers, and testers involved in the BBP project. Readers interested in a high-level understanding should focus on \textit{Purpose}, \textit{Goals}, and \textit{Scope}. Engineers implementing the system should also refer to the \textit{Specific Requirements} and the design documents (DD). Testers should map \textit{Goals} to verification items and test cases.
     
     \subsection{Goals}
     \subsubsection{Functional Goals}
@@ -38,6 +39,11 @@
 
 
     \section{Scope}
+    \noindent
+    This section clarifies the \textit{system boundary} between the \textbf{World} (environment) and the \textbf{Machine} (BBP). 
+        \textit{World Phenomena (WP)} describe facts that happen independently of the software. 
+        \textit{Shared Phenomena (SP)} are interactions crossing the boundary: \textbf{Monitored} (environment $\rightarrow$ BBP) and \textbf{Controlled} (BBP $\rightarrow$ environment). 
+    Only SP can appear in requirements; WP provide context and constraints.
 
     \subsection{World Phenomena (WP)}
     \begin{description}
@@ -83,6 +89,7 @@
 
 
 
+    
     \section{Definitions, Acronyms, and Abbreviations}
     \begin{description}
         \item[BBP — Best Bike Paths] Software system supporting the creation, browsing, and community maintenance of an inventory of bike paths.
@@ -105,18 +112,56 @@
         \item[Origin (O) / Destination (D)] Query endpoints for path finding.
         \item[Anonymization / Generalization] Privacy techniques (e.g., trimming start/end near home, snapping to segments).
     \end{description}
+
+    \paragraph{Notation of Identifiers}
+    We use short identifiers across the document:
+    \begin{description}
+        \item[Gx] Goals (functional and quality).
+        \item[WPx / SPx] World / Shared Phenomena.
+        \item[DAx] Domain Assumptions.
+        \item[UCx] Use Cases (introduced in Specific Requirements).
+        \item[Rx] Requirements (introduced in Specific Requirements).
+    \end{description}
     
 
 
 
     \section{Revision History}
+    \begin{table}[h!]
+    \centering
+    \caption{Revision History}
+    \begin{tabularx}{\textwidth}{@{}l l X@{}}
+        \toprule
+        \textbf{Version} & \textbf{Date} & \textbf{Changes} \\
+        \midrule
+        0.1 & 2025-10-28 & Initial draft: Purpose, preliminary Goals, Scope skeleton. \\
+        0.2 & 2025-10-31 & Goals refined (granularity, quality goals); WP/SP introduced; Glossary expanded. \\
+        0.3 & 2025-11-01 & Introduction finalized; alignment with course guidelines; added identifier notation. \\
+        \bottomrule
+    \end{tabularx}
+    \end{table}
     
 
 
 
     \section{Reference Documents}
+    \begin{itemize}
+        \item ISO/IEC/IEEE~29148: Systems and software engineering — Life cycle processes — Requirements engineering.
+        \item Course slides on Requirements Engineering and RASD (e.g., \textit{Creating RASD}, \textit{UML for RE}, \textit{RASD Lab}).
+        \item Domain resources on cycling infrastructure and open map data (e.g., OpenStreetMap documentation).
+        \item API documentation for meteorological services (e.g., OpenWeatherMap) and mapping services used for path visualization.
+    \end{itemize}
     
 
 
 
     \section{Document Structure}
+    \noindent
+    The document is organized as follows:
+    \begin{itemize}
+        \item \textbf{Chapter 1 — Introduction}: scope, goals (G1..), world/shared phenomena (WP/ SP), glossary, references, and revision history.
+        \item \textbf{Chapter 2 — Overall Description}: narrative scenarios and domain model describing the environment and the problem space.
+        \item \textbf{Chapter 3 — Specific Requirements}: detailed functional and non-functional requirements (Rx), use cases (UCx), external interfaces.
+        \item \textbf{Chapter 4 — (Optional) Formal Analysis}: formal models and checks supporting validation.
+        \item \textbf{Chapter 5 — Effort and References}: effort breakdown and bibliographic references.
+    \end{itemize}
