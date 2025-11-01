@@ -1,0 +1,20 @@
+# artefatti LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+# minted
+_minted*
+# cartelle di build
+build/
+dist/
+.vscode/
+# opzionale: evita i PDF generati
+# *.pdf
