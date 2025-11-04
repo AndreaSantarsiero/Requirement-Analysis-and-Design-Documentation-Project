@@ -34,6 +34,19 @@
             \item \textbf{Security.} Protect authentication (rate limiting, password policy or federated login), secure API keys, and integrity of published contributions.
             \item \textbf{Maintainability \& Extensibility.} Keep tracking, enrichment, merge/scoring, and map presentation modular to ease future evolution.
         \end{enumerate}
+
+    \subsubsection{Goals (Giovanni Stanghellini)}
+        \begin{enumerate}[label=\textbf{G\arabic*}, start=1]
+            \item Registered users Should be able to record their trips
+            \item Registered users Should be able to store their trips
+            \item Registered users Should be able to visualize performance metrics relative to their trips
+            \item Registered users Should be able to access wether information when those are present
+            \item Registered users Should be able to collect information about paths manually
+            \item Registered users Should be able to let BBP collect information about paths automatically
+            \item Registered users Should be able to publish information about paths
+            \item Users Should be able to register
+            \item Users and registered users should be able to visualize paths with a specific start-point and end-point sorted by descending quality of the path
+        \end{enumerate}
     
 
 
@@ -44,6 +57,7 @@
         \textit{World Phenomena (WP)} describe facts that happen independently of the software. 
         \textit{Shared Phenomena (SP)} are interactions crossing the boundary: \textbf{Monitored} (environment $\rightarrow$ BBP) and \textbf{Controlled} (BBP $\rightarrow$ environment). 
     Only SP can appear in requirements; WP provide context and constraints.
+
 
     \subsection{World Phenomena (WP)}
     \begin{description}
@@ -56,6 +70,17 @@
         \item[WP7] User intent (chosen origin/destination for requested paths).
         \item[WP8] Traffic presence (cars frequency) affecting perceived safety.
         \item[WP9] Device state (battery level, connectivity) affecting data capture.
+    \end{description}
+
+    \subsection{World Phenomena (WP) (Giovanni Stanghellini)}
+    \begin{description}
+        \item[WP1] Cyclist rides in a path
+        \item[WP2] The cyclist has a specific performance (not sure about this one...)
+        \item[WP3] Wether conditions may vary
+        \item[WP4] Paths can have different conditions
+        \item[WP5] The presence of cars affects paths (not sure about this one...)
+        \item[WP6] The user sees obstacles and path conditions
+        \item[WP7] Paths have a start-point and and end-point
     \end{description}
 
     \subsection{Shared Phenomena (SP)}
@@ -85,6 +110,36 @@
         \item[SP18] Quality/confidence messages (e.g., low GPS accuracy, stale data).
         \item[SP19] Offline/online sync notifications \& behavior.
         \item[SP20] Data export/share (where applicable).
+    \end{description}
+
+    \subsection{Shared Phenomena (SP) (Giovanni Stanghellini)}
+    \paragraph{World Controlled}
+    \begin{description}
+        \item[SP1] Registered User starts recording trip
+        \item[SP2] Registered User stops recording trip
+        \item[SP3] Registered User requests to visualize statistics
+        \item[SP4] Registered User has a certain performance (not sure at all about this and kinda subjective but we are still brainstorming so why not...)
+        \item[SP5] Registered User requests to look at meteo conditions
+        \item[SP6] Registered User inserts information relevant to a specific path
+        \item[SP7] Registered User activates automated modality
+        \item[SP8] Registered User confirms information collected through automatic mode
+        \item[SP9] User decides to register (same as SP4)
+        \item[SP10] User requests to visualize path
+        \item[SP11] Registered User shares information about a specific path with the community
+    \end{description}
+
+    \paragraph{Machine Controlled}
+    \begin{description}
+        \item[SP12] The systems stores metrics about each trip
+        \item[SP13] The system stores trips
+        \item[SP14] The system displays wether conditions when they are present
+        \item[SP15] The system start recording paths (gotta rephrase that)
+        \item[SP16] The system stops recording paths (same as SP15)
+        \item[SP17] The systems publishes paths at request
+        \item[SP18] The system collects information about the path through user input
+        \item[SP19] The system automatically understands the user is biking
+        \item[SP20] The system collects metrics through sensors
+        \item[SP21] The system displays a map of a trip based on the start-point and end-point defined by the user
     \end{description}
 
 
