@@ -1,219 +1,155 @@
 \chapter{Introduction}
 
     \section{Purpose}
-    \paragraph{Intended Audience and Reading Suggestions}
-    This document targets stakeholders, designers, developers, and testers involved in the BBP project. Readers interested in a high-level understanding should focus on \textit{Purpose}, \textit{Goals}, and \textit{Scope}. Engineers implementing the system should also refer to the \textit{Specific Requirements} and the design documents (DD). Testers should map \textit{Goals} to verification items and test cases.
+    Cycling enthusiasts often face challenges in finding safe and well-maintained routes suited to their preferences and performance goals. Similarly, the lack of an organized and up-to-date inventory of bike paths limits both casual riders and professionals in planning efficient trips. 
+    \vspace{3mm}
+    
+    \noindent \textbf{Best Bike Paths} (BBP) is designed to solve these problems by offering a digital platform where cyclists can record, view, and share their bike trips. The system combines data provided by users or collected automatically from their devices and external weather sources. In this way, BBP helps riders find good routes, stay safe, and work together as a community to improve bike path information.
     
     \subsection{Goals}
+    \begin{enumerate}[label=\textbf{[G\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
+        \item Users should be able to register and manage their profiles on the platform
+        \item Registered Users should be able to record their trips
+        \item Registered Users should be able to store their trips
+        \item Registered Users should be able to visualize statistics relative to their trips
+        \item Registered Users should be able to access weather information when those are present
+        \item Registered Users should be able to insert information about bike paths manually
+        \item Registered Users should be able to let BBP collect information about paths automatically
+        \item Registered Users should be able to confirm the correctness of automatically inserted information
+        \item Registered Users should be able to publish information about paths
+        \item Users should be able to visualize and choose paths with a specific start-point and end-point
+        \item Users should be able to access up-to-date information about bike paths
+    \end{enumerate}
     
-    \subsubsection{Functional Goals}
-    \begin{enumerate}[label=\textbf{G\arabic*}]
-        \item \textbf{Account \& Identity.} The system shall allow users to create an account, authenticate, and manage their profile.
-        \item \textbf{Manual Trip Recording.} The system shall allow registered users to manually record a trip by entering streets/segments and saving it to personal history.
-        \item \textbf{Automatic Trip Recording.} The system shall detect cycling mode and automatically record trips by collecting GPS and IMU data.
-        \item \textbf{Trip Metrics.} The system shall compute per-trip statistics (e.g., total distance, elapsed time, average speed; optionally elevation gain if available).
-        \item \textbf{Weather Enrichment.} When available, the system shall enrich trip data with meteorological information (conditions, temperature, wind) retrieved from an external service using time/location.
-        \item \textbf{Path Status Contribution.} The system shall allow registered users to add or update bike-path status labels (e.g., optimal, medium, sufficient, requires maintenance).
-        \item \textbf{Obstacle Reporting.} The system shall allow registered users to report obstacles (e.g., potholes) with location and optional severity/note.
-        \item \textbf{Auto–detections Review.} The system shall request user confirmation/correction of automatically detected obstacles before publishing to the community.
-        \item \textbf{Publishing Controls.} The system shall allow owners to mark their contributed information (manual or automatic) as publishable or keep it private.
-        \item \textbf{Public Path Browsing.} The system shall allow any user (registered or anonymous) to request bike paths between an origin and a destination and visualize them on a map.
-        \item \textbf{Path Scoring \& Ranking.} The system shall compute a score for each candidate path and present multiple paths ranked by score; the score shall depend on path status and effectiveness in reaching the destination.
-        \item \textbf{Evidence Merging.} The system shall merge publishable path information from multiple users, weighting freshness and confirmation count to derive a consolidated status.
-        \item \textbf{Personal Trip History.} The system shall allow registered users to browse, filter, and view metrics for their past trips.
-        \item \textbf{Data Export/Sharing (optional).} The system may allow users to export or share their own trip data, subject to privacy constraints.
+    \section{Scope}
+    \noindent \textbf{Best Bike Paths} (BBP) is an interactive platform that enables users to create, browse, and evaluate bike paths. Registered users can manually input or automatically record their trips using GPS and sensor data from mobile devices, while non-registered users can browse available paths. 
+
+    \vspace{3mm}
+    \noindent The system computes trip statistics (e.g., distance, speed, weather conditions) and allows users to publish information about path quality and obstacles. BBP integrates community feedback by merging multiple reports to ensure accuracy and freshness of data. Furthermore, it offers a route visualization feature that displays optimal paths between selected points, ranking them by quality and effectiveness, thereby supporting informed route choices for all cyclists.
+
+
+    \subsection{World Phenomena}
+    \begin{enumerate}[label=\textbf{[WP\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
+        \item The cyclist rides along a path
+        \item The cyclist has a specific performance 
+        \item Weather conditions may vary
+        \item Bike paths are in certain conditions which change over time
+        \item Obstacles may appear or disappear on a path
+        \item The cyclist sees obstacles and path conditions
+        \item The cyclist’s speed, acceleration, and direction vary as they move
+        \item Sensors in a device detect the cyclist’s movement
+        \item The device records raw signals corresponding to bumps, stops, and turns
+        \item Device state affects data capture
     \end{enumerate}
 
-    \subsubsection{Quality / Non–Functional Goals}
-        \begin{enumerate}[label=\textbf{G\arabic*}, start=15]
-            \item \textbf{Detection Accuracy.} Minimize false positives in automatic obstacle detection; target $\leq$ 5\% FP on validated test rides; expose a confidence score.
-            \item \textbf{Freshness Awareness.} Use recency in merging/ranking so that newer evidence has higher weight; expose ``last updated''.
-            \item \textbf{Performance.} Map search (O$\rightarrow$D): median response $\leq$ 2\,s for city-scale queries; p95 $\leq$ 5\,s.
-            \item \textbf{Availability \& Robustness.} Automatic recording shall tolerate temporary GPS/network loss; buffer offline and sync within 5\,min after connectivity restore.
-            \item \textbf{Usability (Mobile \& Web).} Start/stop recording in $\leq$ 2 taps; review of detections in $\leq$ 3 taps; WCAG-consistent contrast and touch targets.
-            \item \textbf{Privacy \& Consent.} Collect location/IMU data only with explicit consent; provide anonymization/generalization for published traces.
-            \item \textbf{Security.} Protect authentication (rate limiting, password policy or federated login), secure API keys, and integrity of published contributions.
-            \item \textbf{Maintainability \& Extensibility.} Keep tracking, enrichment, merge/scoring, and map presentation modular to ease future evolution.
-        \end{enumerate}
-
-    \subsubsection{Goals (Giovanni Stanghellini)}
-        \begin{enumerate}[label=\textbf{G\arabic*}, start=1]
-            \item Registered users Should be able to record their trips
-            \item Registered users Should be able to store their trips
-            \item Registered users Should be able to visualize performance metrics relative to their trips
-            \item Registered users Should be able to access wether information when those are present
-            \item Registered users Should be able to collect information about paths manually
-            \item Registered users Should be able to let BBP collect information about paths automatically
-            \item Registered users Should be able to publish information about paths
-            \item Users Should be able to register
-            \item Users and registered users should be able to visualize paths with a specific start-point and end-point sorted by descending quality of the path
-        \end{enumerate}
-    
-
-
-
-    \section{Scope}
-    \noindent
-    This section clarifies the \textit{system boundary} between the \textbf{World} (environment) and the \textbf{Machine} (BBP). 
-        \textit{World Phenomena (WP)} describe facts that happen independently of the software. 
-        \textit{Shared Phenomena (SP)} are interactions crossing the boundary: \textbf{Monitored} (environment $\rightarrow$ BBP) and \textbf{Controlled} (BBP $\rightarrow$ environment). 
-    Only SP can appear in requirements; WP provide context and constraints.
-
-
-    \subsection{World Phenomena (WP)}
-    \begin{description}
-        \item[WP1] Cyclist motion along real streets/paths over time.
-        \item[WP2] Physical path conditions (surface quality, potholes, obstacles, works).
-        \item[WP3] Weather conditions (precipitation, temperature, wind).
-        \item[WP4] Road network topology \& regulations (bike lanes, speed limits, one-way).
-        \item[WP5] Smartphone placement \& vibrations (e.g., pocket vs handlebar mount).
-        \item[WP6] GNSS availability \& quality (visibility, multipath, urban canyon).
-        \item[WP7] User intent (chosen origin/destination for requested paths).
-        \item[WP8] Traffic presence (cars frequency) affecting perceived safety.
-        \item[WP9] Device state (battery level, connectivity) affecting data capture.
-    \end{description}
-
-    \subsection{World Phenomena (WP) (Giovanni Stanghellini)}
-    \begin{description}
-        \item[WP1] Cyclist rides in a path
-        \item[WP2] The cyclist has a specific performance (not sure about this one...)
-        \item[WP3] Wether conditions may vary
-        \item[WP4] Paths can have different conditions
-        \item[WP5] The presence of cars affects paths (not sure about this one...)
-        \item[WP6] The user sees obstacles and path conditions
-        \item[WP7] Paths have a start-point and and end-point
-    \end{description}
-
-    \subsection{Shared Phenomena (SP)}
-    \paragraph{Monitored (Environment $\rightarrow$ System).}
-    \begin{description}
-        \item[SP1] Raw GPS samples (lat/lon/alt, timestamp, accuracy).
-        \item[SP2] Speed estimates (from GPS or derived).
-        \item[SP3] IMU readings (accelerometer/gyroscope magnitudes and peaks).
-        \item[SP4] Manual inputs: user-entered streets/segments, status, obstacles.
-        \item[SP5] User confirmations/corrections of auto-detections.
-        \item[SP6] Path request parameters (origin, destination, preferences).
-        \item[SP7] Weather data from external service (by time/coordinates).
-        \item[SP8] Community contributions on the same path (status/obstacles with timestamps and authorship).
-        \item[SP9] Device/network state for sampling/sync policies.
-        \item[SP10] Map-matching feedback (fit quality, ambiguities).
-    \end{description}
-
-    \paragraph{Controlled (System $\rightarrow$ Environment).}
-    \begin{description}
-        \item[SP11] Trip recording controls \& prompts (start/stop, resume).
-        \item[SP12] Review prompts for unconfirmed auto-detections.
-        \item[SP13] Map visualization of paths between O$\rightarrow$D with overlays and legends.
-        \item[SP14] Trip metrics presentation (distance, avg speed, etc.).
-        \item[SP15] Publishing actions (make data visible to the community / revoke).
-        \item[SP16] Path score \& ranking output (with rationale/indicators).
-        \item[SP17] Consolidated status after merge (and ``last updated'').
-        \item[SP18] Quality/confidence messages (e.g., low GPS accuracy, stale data).
-        \item[SP19] Offline/online sync notifications \& behavior.
-        \item[SP20] Data export/share (where applicable).
-    \end{description}
-
-    \subsection{Shared Phenomena (SP) (Giovanni Stanghellini)}
+    \subsection{Shared Phenomena}
     \paragraph{World Controlled}
-    \begin{description}
-        \item[SP1] Registered User starts recording trip
-        \item[SP2] Registered User stops recording trip
-        \item[SP3] Registered User requests to visualize statistics
-        \item[SP4] Registered User has a certain performance (not sure at all about this and kinda subjective but we are still brainstorming so why not...)
-        \item[SP5] Registered User requests to look at meteo conditions
-        \item[SP6] Registered User inserts information relevant to a specific path
-        \item[SP7] Registered User activates automated modality
-        \item[SP8] Registered User confirms information collected through automatic mode
-        \item[SP9] User decides to register (same as SP4)
-        \item[SP10] User requests to visualize path
-        \item[SP11] Registered User shares information about a specific path with the community
-    \end{description}
+    \begin{enumerate}[label=\textbf{[SP\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
+        \item Registered User starts recording trip
+        \item Registered User stops recording trip
+        \item Registered User requests to visualize trip statistics
+        \item Registered User requests to visualize trip meteorological information
+        \item Registered User inserts manually information relevant to a specific path
+        \item Registered User confirms information collected through automatic mode
+        \item Registered User shares information about a specific path with the community
+        \item Registered User allows or denies Best Bike Paths to access device sensors
+        \item Registered User enables or disables automatic data recording
+        \item Registered User manually reports an obstacle
+        \item Sensor sends the system collected metrics
+        \item User specifies origin and destination of an intended trip
+        \item User asks the system to visualize the intended trip on a map
+    \end{enumerate}
 
     \paragraph{Machine Controlled}
-    \begin{description}
-        \item[SP12] The systems stores metrics about each trip
-        \item[SP13] The system stores trips
-        \item[SP14] The system displays wether conditions when they are present
-        \item[SP15] The system start recording paths (gotta rephrase that)
-        \item[SP16] The system stops recording paths (same as SP15)
-        \item[SP17] The systems publishes paths at request
-        \item[SP18] The system collects information about the path through user input
-        \item[SP19] The system automatically understands the user is biking
-        \item[SP20] The system collects metrics through sensors
-        \item[SP21] The system displays a map of a trip based on the start-point and end-point defined by the user
-    \end{description}
+    \begin{enumerate}[label=\textbf{[SP\arabic*]}, start=14, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
+        \item The system publishes paths at request
+        \item The system collects information about the path through user input
+        \item The system automatically understands the user is biking
+        \item The system collects metrics through sensors
+        \item The system displays a map of a trip based on the start-point and end-point defined by the user
+        \item The system displays statistics to the Registered User
+        \item The system displays trip data to the Registered User
+        \item The system displays recording start confirmation
+        \item The system displays recording end confirmation
+        \item The system confirms that automatic capture is active
+        \item The system asks Registered Users the confirmation of correctness of automatically registered information
+        \item The system shows confirmation of successful publication to Registered Users
+        \item The system visualizes bike paths on a map
+        \item The system displays routes and their score to Users
+        \item The system displays merged results of multiple Registered User data
+    \end{enumerate}
+
 
 
 
     
     \section{Definitions, Acronyms, and Abbreviations}
-    \begin{description}
-        \item[BBP — Best Bike Paths] Software system supporting the creation, browsing, and community maintenance of an inventory of bike paths.
-        \item[User] Any person using BBP. Anonymous users can browse; registered users can also record/publish.
-        \item[Registered user] A user who successfully created an account and authenticated.
-        \item[Trip] A recorded cycling activity containing trajectory data and metrics, optionally enriched with weather.
-        \item[Bike path / Path] A route composed of segments suitable for cycling (dedicated track or low traffic/speed roads).
-        \item[Path status] Qualitative label describing path condition (e.g., optimal, medium, sufficient, requires maintenance).
-        \item[Obstacle] Localized issue affecting ride quality/safety (e.g., pothole, works), optionally with severity.
-        \item[Publishable information] Owner-approved contributions (manual or automatic) visible to the community.
-        \item[Owner] Registered user who created a trip or contributed information.
-        \item[IMU] Inertial Measurement Unit: mobile sensors (accelerometer, gyroscope) used to detect motion/vibrations.
-        \item[GPS/GNSS] Satellite positioning used to reconstruct paths.
-        \item[Map matching] Projection of GPS samples onto a street/path graph to infer the followed route.
-        \item[Weather enrichment] Attachment of meteorological data to a trip using an external API.
-        \item[Path score] Composite value used to rank alternative paths; depends on path status and effectiveness from origin to destination.
-        \item[Effectiveness (of a path)] Ability to connect O$\rightarrow$D efficiently (distance, detours, continuity; may consider slope/time if available).
-        \item[Freshness] Recency of a contribution; used to weight merge and ranking.
-        \item[Confirmation count] Number of independent contributions corroborating the same fact.
-        \item[Origin (O) / Destination (D)] Query endpoints for path finding.
-        \item[Anonymization / Generalization] Privacy techniques (e.g., trimming start/end near home, snapping to segments).
-    \end{description}
 
-    \paragraph{Notation of Identifiers}
-    We use short identifiers across the document:
-    \begin{description}
-        \item[Gx] Goals (functional and quality).
-        \item[WPx / SPx] World / Shared Phenomena.
-        \item[DAx] Domain Assumptions.
-        \item[UCx] Use Cases (introduced in Specific Requirements).
-        \item[Rx] Requirements (introduced in Specific Requirements).
-    \end{description}
+    \paragraph{Definitions}
+    \begin{itemize}
+        \item \textbf{User:} any person interacting with BBP, who can browse and view existing paths, visualize routes between chosen origins and destinations, and consult information such as path status, obstacles, or statistics.
+        
+        \item \textbf{Registered User:} a User who has created an account on BBP by providing identification and personal information, who can also record and store their own trips, confirm or correct automatically collected data, manually insert or edit path information, and publish their paths for others to access.
+
+        \item \textbf{Owner:} a Registered User who has published a path on BBP. The owner retains control over their data and can approve, modify, or remove their own contributions.
+        
+        \item \textbf{Path / Bike Path:} a sequence of connected road or trail segments that can be followed by a cyclist to move from one location to another. Each path is characterized by its geographical structure, its physical and environmental properties, and its current condition and status. Paths can be published on BBP by Registered Users.
+
+        \item \textbf{Trip:} a recorded cycling activity performed by a person, characterized by the path actually followed and the statistics measured during that activity, potentially enriched with weather information. Trips are personal experiences of cyclists which are stored on BBP.
+        
+        \item \textbf{Path Status:} indicates the current usability of a path and may take qualitative values such as optimal, medium, sufficient, or requires maintenance. The status summarizes the collective assessment of physical conditions and safety of a path at a given time.
+        
+        \item \textbf{Obstacle:} any physical or environmental condition along a path that hinders or endangers a cyclist’s movement, such as potholes, debris, or temporary hazards, which may appear or disappear over time.
+        
+        \item \textbf{Path Score:} a numerical value computed based on the status of a path and on how effective the path is to let the user reach the destination from the given origin.
     
+        \item \textbf{Publishable Information:} refers to owner-approved contributions, whether inserted manually or collected automatically, that are made visible to the community. Such information can include path descriptions, status updates, obstacle reports, or trip data, all intended to enrich the shared knowledge within BBP.
+                
+        \item \textbf{Freshness:} indicates the recency and temporal relevance of a contribution. This property is used to weigh the importance of information during merging and ranking processes, ensuring that the most recent and reliable data are prioritized in BBP.
+    
+    \end{itemize}
 
+    \paragraph{Acronyms}
+    \begin{itemize}
+        \item \textbf{RASD:} Requirements Analysis and Specification Document
+        \item \textbf{GPS:} Global Positioning System
+        \item \textbf{BBP:} Best Bike Paths
+    \end{itemize}
 
+    
+    \paragraph{Abbreviations}
+    \begin{itemize}
+        \item \textbf{G:} Goal
+        \item \textbf{WP:} World Phenomena
+        \item \textbf{SP:} Shared Phenomena
+        \item \textbf{DA:} Domain Assumption
+        \item \textbf{R:} Requirement
+        \item \textbf{UC:} Use Case
+    \end{itemize}
+   
 
     \section{Revision History}
-    \begin{table}[h!]
-    \centering
-    \begin{tabularx}{\textwidth}{@{}l l X@{}}
-        \toprule
-        \textbf{Version} & \textbf{Date} & \textbf{Changes} \\
-        \midrule
-         &  &  \\
-        \bottomrule
-    \end{tabularx}
-    \caption{Revision History}
-    \end{table}
-    
-
+    RASD v1.0 */12/2025        
 
 
     \section{Reference Documents}
     \begin{itemize}
-        \item ISO/IEC/IEEE~29148: Systems and software engineering — Life cycle processes — Requirements engineering.
-        \item Software Engineering 2 course slides on Requirements Engineering and RASD (e.g., \textit{Creating RASD}, \textit{UML for RE}, \textit{RASD Lab}).
+        \item ISO/IEC/IEEE 29148:2018, \textit{"Systems and Software Engineering - Life Cycle Processes - Requirements Engineering,"} 2018.
+        \item Di Nitto, Rossi, Camilli, \textit{"A.Y. 2025-2026 Software Engineering 2 Requirement Engineering and Design Project"}, 2025.
     \end{itemize}
+
     
-
-
-
     \section{Document Structure}
     \noindent
     The document is organized as follows:
     \begin{itemize}
-        \item \textbf{Chapter 1 — Introduction}: scope, goals (G1..), world/shared phenomena (WP/ SP), glossary, references, and revision history.
-        \item \textbf{Chapter 2 — Overall Description}: narrative scenarios and domain model describing the environment and the problem space.
-        \item \textbf{Chapter 3 — Specific Requirements}: detailed functional and non-functional requirements (Rx), use cases (UCx), external interfaces.
-        \item \textbf{Chapter 4 — (Optional) Formal Analysis}: formal models and checks supporting validation.
-        \item \textbf{Chapter 5 — Effort and References}: effort breakdown and bibliographic references.
+        \item \textbf{Introduction:} In the first section, we lay out the project's objectives and purposes, and offer a concise examination of global and shared phenomena. This section also includes a compilation of abbreviations and definitions that are essential for understanding the problem.
+        \item \textbf{Overall Description:} The second section provides a comprehensive overview of the problem. It explores the domain and various scenarios involved, and discusses product and user characteristics, assumptions, dependencies, and constraints.
+        \item \textbf{Specific Requirements:} The third section presents an in-depth analysis of the specific requirements. It offers detailed insights into external interface requirements, functional requirements, and performance requirements.
+        \item \textbf{Formal Analysis Using Alloy:} The fourth section employs Alloy to conduct a formal analysis. Its main purpose is to validate the accuracy of the model described in the previous sections. It presents the results of the checks and key assertions.
+        \item \textbf{Effort Spent:} Section five outlines the individual contributions made by each group member to compose this document.    
+        \item \textbf{References:} The final section serves as a bibliography, listing the references and additional resources used in creating this document.
     \end{itemize}
+`
+
+
