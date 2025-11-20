@@ -16,7 +16,7 @@
 \usepackage{booktabs}
 
 \titleformat{\chapter}[hang]
-  {\normalfont\huge\bfseries}  % Stile del titolo
+  {\normalfont\huge\bfseries} 
   {\thechapter.}{1em}{}    
 
 \geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
@@ -66,9 +66,17 @@
 
 \newpage
 
+\pagenumbering{roman}  
+\setcounter{page}{1}
+
 \tableofcontents
 
 \newpage
+
+\cleardoublepage          
+\pagenumbering{arabic}    
+\setcounter{page}{1}      
+\pagestyle{plain}        
 
 \include{chapters/introduction}
 \include{chapters/overall-description}
