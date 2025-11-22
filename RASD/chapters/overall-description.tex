@@ -25,14 +25,98 @@
 
 
 \section{Product Functions}
+\subsection{Requirements}
+\label{subsec:bbp_requirements}
 
+\begin{enumerate}[label=\textbf{[R\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
+    \item Upon request, the system shall allow a User to register as a Registered User by creating a personal account.
+    
+    \item Upon request, the system shall allow a Registered User to authenticate and access the functionalities reserved to Registered Users.
+    
+    \item Upon request, the system shall allow a Registered User to start the recording of one of their bike trips.
 
+    \item Upon request, the system shall allow a Registered User to stop the recording of one of their bike trips.
+
+    \item Upon request, the system shall allow a Registered User to store the recorded trip in their personal history.
+    
+    \item Whenever a trip is stored, the system shall compute and make available to its owner statistics about that trip, including the total distance covered and the average speed.
+    
+    \item Whenever meteorological information is available for the time and geographic area of a recorded trip, the system should include them in the information of the recorded trip. from an external meteorological service.
+
+    \item Whenever meteorological information is available for the time and geographic area of a recorded trip, the system should retrieve them from an external meteorological service.
+
+    \item Upon request, the system shall allow a Registered User to view, for any of their recorded trips, the stored statistics and any associated meteorological information.
+    
+    \item Upon request, the system shall allow a Registered User to manually insert information about a bike path by specifying the streets that compose the path, the status of the path, and the presence of relevant obstacles along the path.
+    
+    \item Upon request, the system shall allow a Registered User to start an automated acquisition session in which the system collects data from the User’s mobile device while they are moving.
+    
+    \item During an automated acquisition session, the system shall infer whether the Registered User is biking on the basis of their speed.
+    
+    \item During an automated acquisition session in which the User is inferred to be biking, the system shall collect GPS data from the mobile device in order to reconstruct the bike path followed by the Registered User.
+
+    \item During an automated acquisition session in which trip recording is active, the system shall continuously collect from the Registered User’s device the data needed to compute trip performance metrics.
+    
+    \item During an automated acquisition session in which the User is inferred to be biking, the system shall collect accelerometer and gyroscope data from the mobile device and derive from them indications of significant movements that suggest the presence of potholes or other problems along the path.
+    
+    \item Whenever the system acquires bike path information and potential obstacles automatically, it shall require the corresponding Registered User to confirm, correct, or discard such information before it is eventually made available to other users.
+    
+    \item Upon request, the system shall allow a Registered User to publish or refrain from publishing the bike path information they have provided (either manually inserted or automatically acquired and confirmed).
+
+    \item The system shall include only bike path information that has been published by its owner in the inventory of bike paths that is made accessible to the community of users.
+
+    \item Upon request, the system shall allow any User, whether registered or not, to specify an origin and a destination for a bike trip.
+    
+    \item Whenever a User specifies an origin and a destination, the system shall compute all the bike paths between these two points, if any exist, and visualize each path on a map.
+    
+    \item Whenever multiple bike paths exist between a given origin and destination, the system shall compute a score for each path based on the status of the path and on how effective the path is in letting the User reach the destination from the given origin.
+    
+    \item Whenever multiple bike paths exist between a given origin and destination, the system shall present them to the User ordered according to their scores.
+    
+    \item Whenever the system collects publishable information about the same bike path from multiple Registered Users, it shall merge such information into a single aggregated description of that path.
+    
+    \item When merging publishable information about a bike path from multiple Registered Users, the system shall take into account the freshness of each piece of information and the number of contributions that confirm the same characteristics of the path.
+    
+    \item When merging conflicting publishable status information about the same bike path introduced within the same timeframe, the system shall select as the current aggregated status the one supported by the highest number of contributions, until newer information is provided.
+\end{enumerate}
 
 \section{User Characteristics}
 
+The Best Bike Paths (BBP) system is designed for two main categories of users:
 
+\begin{itemize}
+    \item \textbf{Registered Users}: Registered users are cyclists who want to keep track of their cycling activities by recording trips and viewing statistics, and who contribute to the community by inserting information about bike paths, their status, and obstacles. They typically use a mobile device (e.g., smartphone) while biking to let BBP automatically acquire GPS and motion data, and they later review and confirm the detected path information. Their technical proficiency is generally sufficient to use mobile applications, interact with maps, and manage basic account functions. They may interact with the system frequently, potentially at each ride.
+    
+    \item \textbf{Unregistered Users}: Unregistered users are people interested in finding bike paths between an origin and a destination and in benefiting from the information collected by the community about path status and obstacles, without necessarily recording their own trips or contributing data. Their technical proficiency is generally sufficient to use mobile applications and interact with maps. Their interaction with the system is usually occasional and focused on browsing available bike paths.
+\end{itemize}
+
+All users rely on a clear user interface and expect the information about path, their status and eventual obstacles to be understandable and usable for planning safe and comfortable bike trips.
 
 
 \section{Assumptions, Dependencies, and Constraints}
 \subsection{Domain Assumptions}
+\begin{enumerate}[label=\textbf{[DA\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
+    \item Users access Best Bike Paths through devices (such as smartphones or computers) with a reliable connection to the Internet.
+    
+    \item Registered Users who want to use automated trip and path acquisition carry a mobile device equipped with GPS, an accelerometer, and a gyroscope while biking.
+    
+    \item The sensor data (GPS, accelerometer, gyroscope) provided by mobile devices is sufficiently accurate to reconstruct the followed path and to detect significant movements that may correspond to potholes or other problems.
+    
+    \item An external meteorological service is available and can provide weather conditions, temperature, and wind speed for the geographic area and time of a recorded trip whenever such information is said to be ``available''.
+    
+    \item The map data (street names and layout) used by Best Bike Paths is available and reasonably accurate, so that streets specified manually by users can be matched to the map and reconstructed GPS paths can be projected onto the map.
+    
+    \item The notion of "bike path" used within Best Bike Paths corresponds to routes where either a proper bike track exists, or car traffic is rare and speed limits are compatible with the average speed of a bike.
+    
+    \item When confirming or correcting automatically detected potholes and other problems, Registered Users provide information that is sufficiently reliable to make the aggregated bike path data meaningful.
+    
+    \item Contributions about a given bike path from different Registered Users can be associated with the same physical path (for example, through geographic matching), so that the system can merge them as information about a single path.
+\end{enumerate}
+
+
+
+
+
+
+
 
