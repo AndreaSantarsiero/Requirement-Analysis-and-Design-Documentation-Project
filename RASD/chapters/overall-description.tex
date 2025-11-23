@@ -31,11 +31,44 @@
     
 \end{itemize}
 
+\subsection{Domain-level Class Diagram}
+
+\subsection{State Diagrams}
 
 \section{Product Functions}
-\subsection{Requirements}
-\label{subsec:bbp_requirements}
+The Best Bike Paths (BBP) system supports cyclists in recording their trips and in creating and browsing an inventory of bike paths. It combines manual and automatic data collection to describe path status and obstacles, enriches recorded trips with contextual information when available, and helps users discover suitable bike paths between an origin and a destination. By aggregating contributions from multiple users and ranking alternative paths, the system aims to provide reliable and useful information for planning safe and comfortable bike rides.
 
+\begin{itemize}
+
+    \item \textbf{User Registration and Trip History} \\
+    Users can register as Registered Users to access advanced functionalities such as trip recording and contribution of path information. The system maintains a personal history of recorded trips for each Registered User, enabling them to keep track of their cycling activities over time.
+
+    \item \textbf{Trip Recording and Performance Statistics} \\
+    Registered Users can record their bike trips through the application. During trip recording, BBP collects the data needed to compute performance metrics (such as total distance and average speed). Once a trip is stored, the system computes and presents statistics for that trip, allowing users to analyse their cycling performance.
+
+    \item \textbf{Meteorological Enrichment of Trips} \\
+    When meteorological information is available for the time and area of a recorded trip, BBP retrieves those data from an external service. This information is associated with the trip so that users can review their activities together with the corresponding weather context.
+
+    \item \textbf{Manual Path Information Entry} \\
+    Registered Users can manually insert information about bike paths. In manual mode, users specify the streets that make up a path, indicate the overall status of the path, and report any relevant obstacles such as potholes. This information contributes to the description of bike paths in the system.
+
+    \item \textbf{Automatic Path and Obstacle Detection} \\
+    Registered Users can enable an automated mode in which BBP collects data from their mobile devices while they are biking. The system infers whether the user is biking based on their speed, records GPS data to reconstruct the followed path, and uses accelerometer and gyroscope readings to detect significant movements that may indicate potholes or other problems. Before this automatically acquired information is shared with others, the user is asked to confirm or correct it to reduce the impact of false positives.
+
+    \item \textbf{Publishing Path Information for the Community} \\
+    Information about bike paths collected either manually or automatically (and subsequently confirmed) can be published by its owner. Only published information is included in the inventory of bike paths accessible to the community. In this way, Registered Users can decide which of their contributions are shared with other users of the system.
+
+    \item \textbf{Route Planning and Map Visualisation} \\
+    Any user, whether registered or not, can specify an origin and a destination for an intended trip and ask BBP to display bike paths between these two points. The system visualises the available paths on a map so that users can inspect them and choose the one that best suits their needs.
+
+    \item \textbf{Path Scoring and Ranking} \\
+    When multiple bike paths exist between a given origin and destination, BBP computes a score for each path. The score takes into account the status of the path and how effective it is in letting the user reach the destination from the chosen origin. Paths are then presented in order of their score, helping users identify the most suitable alternatives.
+
+    \item \textbf{Aggregation of Path Information from Multiple Users} \\
+    When BBP receives publishable information about the same bike path from multiple users, it merges these contributions into a single, aggregated description. In doing so, the system considers the freshness of each piece of information and the number of contributions that confirm the same data. This aggregation mechanism allows BBP to maintain a coherent and up-to-date view of bike path conditions, even in the presence of differing user reports.
+\end{itemize}
+
+\subsection{Requirements}
 \begin{enumerate}[label=\textbf{[R\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
     \item Upon request, the system shall allow a User to register as a Registered User by creating a personal account.
     
