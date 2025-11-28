@@ -9,8 +9,86 @@
         \subsection{Software Interfaces}
         
         \subsection{Communication Interfaces}
+
+    \newpage
     
     \section{Functional Requirements}
+    \vspace{1cm}
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=\linewidth]{RASD/images/useCaseDiagram.drawio.png}
+        \caption{Use Case Diagram}
+        \label{fig:my_label}
+    \end{figure}
+    \newpage
+
+    \subsection{Use Cases and Activity Diagrams}
+
+    \newcounter{ucsteps}
+    \setcounter{ucsteps}{1}
+    \newcommand{\cucsteps}{\theucsteps\stepcounter{ucsteps}}
+    \newcommand{\resetucsteps}{\setcounter{ucsteps}{1}}
+    
+    \newcounter{uc}
+    \setcounter{uc}{1}
+    \newcommand{\cuc}{\theuc\stepcounter{uc}\resetucsteps}
+
+    \setlength{\tabcolsep}{10pt}
+    \renewcommand{\arraystretch}{1.4}
+
+    \subsubsection{UC1 - Sign Up}
+    \begin{center}
+        \begin{longtable}{|l|p{0.75\linewidth}|}
+            \hline
+            \textbf{Actor}            & actor name  \\
+            \hline
+            \textbf{Entry Conditions} & entry condition here \\
+            \hline
+            \textbf{Flow of Events}       
+            & \cucsteps. event 1 \\
+            & \cucsteps. event 2 \\
+            & \cucsteps. event 3 \\
+            \hline
+            \textbf{Exit Conditions}   & exit condition here \\       
+            \hline
+            \textbf{Exceptions}       & \begin{itemize}
+                \item List of exception
+            \end{itemize}\\
+            \hline
+        \end{longtable}
+    \end{center}
+    \newpage
+
+    \begin{figure}[H]
+        \begin{center}
+             \includegraphics[width=1\linewidth]{DD/images/logo.png}
+             \caption{caption}
+             \label{fig:signup_company_ad}
+         \end{center}
+    \end{figure}
+    
+    \newpage
+    \subsubsection{UC2 - Login}
+
+    \subsubsection{UC3 - Record Trip}
+
+    \subsubsection{UC4 - Calculate Statistics}
+
+    \subsubsection{UC5 - Retrieve Meteorological Data}
+
+    \subsubsection{UC6 - Insert Path Information Manually}
+    
+    \subsubsection{UC7 - Acquire Path Information Automatically}
+
+    \subsubsection{UC8 - Check Acquired Information}
+
+    \subsubsection{UC9 - Publish Information}
+
+    \subsubsection{UC10 - Visualize Bike Path}
+
+    \subsubsection{UC11 - Compare Path Scores}
+
+    \subsubsection{UC12 - Merge Multi-user Information}
         
     \section{Performance Requirements}
     
