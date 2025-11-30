@@ -2,15 +2,54 @@
     
     \section{External Interface Requirements}
     
-        \subsection{User Interfaces}
-        \begin{figure}[H]
-            \centering
-            \includegraphics[width=\linewidth]{RASD/images/user_interfaces.pdf}
-            \caption{User Interfaces}
-            \label{fig:user_interfaces}
-        \end{figure}
+\subsection{User Interfaces}
+\begin{figure}[H]
+    \centering
+    % Trim: left bottom right top
+    % I used 6cm for the bottom as a starting point, adjust as needed.
+    \includegraphics[width=1\linewidth, trim=0cm 5.1cm 0cm 1.2cm, clip]{RASD/images/user_interfaces.pdf}
+    \caption{User Interfaces}
+    \label{fig:user_interfaces}
+\end{figure}
 
+        BBP is designed for access via a mobile application. The app is built to ensure usability while biking; therefore, the user interface prioritizes high visibility, large text, and big buttons. Also, the application layout adapts to various mobile screen sizes and orientations.
+        A list follows detailing the main user interfaces, according to 
+        Figure 3.1
+
+        \begin{itemize}
+    \item \textbf{Unregistered User Dashboard:} this page serves both as the entry point of the application and the dashboard for the unregistered user. The Unregistered User Dashboard is composed of three pages:
+    \begin{itemize}
+        \item \textbf{Log-In page:} A page through which a registered user can gain access to his or her registered user dashboard.
+        \item \textbf{Sign-Up page:} A page through which unregistered and registered users can create an account and access their registered user dashboard.
+        \item \textbf{Search Path:} A page a users can access in order to search specific paths. The "Search Path" page is composed of these sections:
+        \begin{itemize}
+            \item \textbf{Search Bar:} a section in which users can specify the starting point and the finish point of the path they are searching.
+            \item \textbf{Map:} a satellite map displaying paths.
+            \item \textbf{Paths List:} a list of paths sorted based o the path score assigned by BBP. This list will appear once the user selected a start point and an end point.
+        \end{itemize}
         
+    \end{itemize}
+    \item \textbf{Registered User Dashboard:} this page serves as the main dashboard for logged-in users. It provides access to all of BBP's features. The Registered User Dashboard is composed of two pages and a section:
+    \begin{itemize}
+        \item \textbf{Search Path:} The same page we specified for unregistered users.
+        \item \textbf{Record Trip:} A page a registered user can access in order to record his trips, it is composed of two interactive elements and a section:
+        \begin{itemize}
+            \item \textbf{Live Statistics:} A section displaying live statistics to the registered user while recording a trip.
+            \item \textbf{Start Recording:} A button that the registered user can press to start recording his trip
+            \item \textbf{Stop Recording:} A button that the registered user can press to start recording his trip
+        \end{itemize}
+        \item \textbf{Personal Trips List:} A section displaying all the registered user's stored personal trips. A registered user can select one of these personal trip in order to access a page specific to that trip:
+        \begin{itemize}
+            \item \textbf{Single Personal Trip:} A page specific to a single personal trip that the user stored in BBP, it contains 3 sections and one interactive element:
+            \begin{itemize}
+                \item \textbf{Check Automatically Collected Information:} A section in which a registered user can check if the information that BBP collected automatically about the path he had the trip on is correct and eventually correct it.
+                \item \textbf{Manual Insertion of the Information:} A section in which a registered user can manually insert information about the path he had the trip on.
+                \item \textbf{Trips Statistics} A section containing all the registered user's statistics about that trip.
+                \item \textbf{Publish Information} A button that the registered user can press to publish his information about the path
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
         
         \subsection{Hardware Interfaces}
         
