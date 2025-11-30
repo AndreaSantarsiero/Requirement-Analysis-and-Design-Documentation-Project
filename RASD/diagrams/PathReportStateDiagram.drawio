@@ -1,0 +1,96 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:145.0) Gecko/20100101 Firefox/145.0" version="29.2.1">
+  <diagram name="Page-1" id="58cdce13-f638-feb5-8d6f-7d28b1aa9fa0">
+    <mxGraphModel dx="1595" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Frame -->
+        <mxCell id="frame-1" value="PathReport &amp; StreetSegmentReport [StateMachine]" style="shape=umlFrame;whiteSpace=wrap;html=1;rounded=1;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;align=left;" vertex="1" parent="1">
+          <mxGeometry x="30" y="35" width="1050" height="745" as="geometry" />
+        </mxCell>
+        <!-- Initial state -->
+        <mxCell id="start-1" value="" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#ff0000;rounded=1;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;fontColor=#000000;align=center;direction=south;" vertex="1" parent="frame-1">
+          <mxGeometry x="80" y="140" width="30" height="30" as="geometry" />
+        </mxCell>
+        <!-- State: Generated -->
+        <mxCell id="state-generated" value="Generated&#10;&#10;entry / create PathReport&#10;      create initial StreetSegmentReports&#10;      (from trip data or manual input)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffc0;strokeColor=#ff0000;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;fontColor=#000000;align=center;" vertex="1" parent="frame-1">
+          <mxGeometry x="180" y="120" width="200" height="90" as="geometry" />
+        </mxCell>
+        <!-- State: EditingSegments -->
+        <mxCell id="state-editing" value="EditingSegments&#10;&#10;do / user edits StreetSegmentReports&#10;      (add/remove segments, update status,&#10;       add/remove obstacles)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffc0;strokeColor=#ff0000;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;fontColor=#000000;align=center;" vertex="1" parent="frame-1">
+          <mxGeometry x="440" y="120" width="240" height="110" as="geometry" />
+        </mxCell>
+        <!-- State: Confirmed -->
+        <mxCell id="state-confirmed" value="Confirmed&#10;&#10;entry / freeze StreetSegmentReports&#10;      mark PathReport as confirmed" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffc0;strokeColor=#ff0000;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;fontColor=#000000;align=center;" vertex="1" parent="frame-1">
+          <mxGeometry x="760" y="120" width="220" height="90" as="geometry" />
+        </mxCell>
+        <!-- State: Published -->
+        <mxCell id="state-published" value="Published&#10;&#10;entry / make PathReport and&#10;       StreetSegmentReports visible&#10;       and usable for path scoring" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffc0;strokeColor=#ff0000;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;fontColor=#000000;align=center;" vertex="1" parent="frame-1">
+          <mxGeometry x="440" y="310" width="240" height="110" as="geometry" />
+        </mxCell>
+        <!-- State: Superseded -->
+        <mxCell id="state-superseded" value="Superseded&#10;&#10;entry / keep report for history&#10;       exclude from current path score" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffc0;strokeColor=#ff0000;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;fontColor=#000000;align=center;" vertex="1" parent="frame-1">
+          <mxGeometry x="180" y="310" width="220" height="90" as="geometry" />
+        </mxCell>
+        <!-- Final state -->
+        <mxCell id="end-1" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;rounded=1;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;fontColor=#000000;align=center;" vertex="1" parent="frame-1">
+          <mxGeometry x="260" y="450" width="30" height="30" as="geometry" />
+        </mxCell>
+        <!-- Transitions -->
+        <!-- start -> Generated -->
+        <mxCell id="edge-start-generated" value="createReport&#10;/ user submits path feedback&#10;  or trip analysis completes" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#ff0000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;" edge="1" parent="frame-1" source="start-1" target="state-generated">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Generated -> EditingSegments -->
+        <mxCell id="edge-generated-editing" value="editSegments&#10;[user modifies details]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#ff0000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;" edge="1" parent="frame-1" source="state-generated" target="state-editing">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="165" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- Generated -> Confirmed (direct confirmation without editing) -->
+        <mxCell id="edge-generated-confirmed" value="confirm&#10;[no changes]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#ff0000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;" edge="1" parent="frame-1" source="state-generated" target="state-confirmed">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="100" />
+              <mxPoint x="780" y="100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- EditingSegments -> Confirmed -->
+        <mxCell id="edge-editing-confirmed" value="confirm&#10;[user accepts report]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#ff0000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;" edge="1" parent="frame-1" source="state-editing" target="state-confirmed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- EditingSegments -> Generated (cancel changes / reset) -->
+        <mxCell id="edge-editing-generated" value="discardChanges&#10;/ revert to initial data" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#ff0000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;" edge="1" parent="frame-1" source="state-editing" target="state-generated">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="250" />
+              <mxPoint x="210" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- Confirmed -> Published -->
+        <mxCell id="edge-confirmed-published" value="publish&#10;/ make report public" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#ff0000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;" edge="1" parent="frame-1" source="state-confirmed" target="state-published">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="240" />
+              <mxPoint x="560" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- Published -> Superseded -->
+        <mxCell id="edge-published-superseded" value="supersede&#10;[newer report for same path]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#ff0000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;" edge="1" parent="frame-1" source="state-published" target="state-superseded">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Superseded -> final -->
+        <mxCell id="edge-superseded-final" value="obsolete&#10;/ kept only for history" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#ff0000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;" edge="1" parent="frame-1" source="state-superseded" target="end-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+
