@@ -4,13 +4,14 @@
     Cycling enthusiasts often face challenges in finding safe and well-maintained routes suited to their preferences and performance goals. Similarly, the lack of an organized and up-to-date inventory of bike paths limits both casual riders and professionals in planning efficient trips. 
     \vspace{3mm}
     
-    \noindent \textbf{Best Bike Paths} (BBP) is designed to solve these problems by offering a digital platform where cyclists can record, view, and share their bike trips. The system combines data provided by users or collected automatically from their devices and external weather sources. In this way, BBP helps riders find good routes, stay safe, and work together as a community to improve bike path information.
+    \noindent \textbf{Best Bike Paths} (BBP) is designed to solve these problems by offering a platform where cyclists can record and view their bike trips and share information about bike paths. The system combines data provided by users or collected automatically from their devices and external weather sources. In this way, BBP helps riders find good routes, stay safe, and work together as a community to improve bike path information.
 
 \vspace{5mm}
     
     \subsection{Goals}
     \begin{enumerate}[label=\textbf{[G\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
-        \item Users should be able to register and manage their profiles on the platform
+        \item Unregistered Users should be able to register on the platform
+        \item Registered User should be able to log in and manage their profiles on the platform
         \item Registered Users should be able to record their trips
         \item Registered Users should be able to store their trips
         \item Registered Users should be able to visualize statistics relative to their trips
@@ -24,7 +25,7 @@
     \end{enumerate}
     
     \section{Scope}
-    \noindent \textbf{Best Bike Paths} (BBP) is an interactive platform that enables users to create, browse, and evaluate bike paths. Registered users can manually input or automatically record their trips using GPS and sensor data from mobile devices, while non-registered users can browse available paths. 
+    \noindent \textbf{Best Bike Paths} (BBP) is an interactive platform that enables Users to browse and visualize bike paths. Registered users can also record and store their trips, and they can manually or automatically insert information about bike paths. 
 
     \vspace{3mm}
     \noindent The system computes trip statistics (e.g., distance, speed, weather conditions) and allows users to publish information about path quality and obstacles. BBP integrates community feedback by merging multiple reports to ensure accuracy and freshness of data. Furthermore, it offers a route visualization feature that displays optimal paths between selected points, ranking them by quality and effectiveness, thereby supporting informed route choices for all cyclists.
@@ -56,51 +57,51 @@
         \item Registered User requests to visualize trip meteorological information
         \item Registered User inserts manually information relevant to a specific path
         \item Registered User confirms information collected through automatic mode
-        \item Registered User shares information about a specific path with the community
-        \item Registered User allows or denies Best Bike Paths to access device sensors
+        \item Registered User publish information about a specific path with the community
+        % \item Registered User allows or denies Best Bike Paths to access device sensors
         \item Registered User enables or disables automatic data recording
         \item Registered User manually reports an obstacle
-        \item Sensor sends the system collected metrics
-        \item Weather service sends the system weather data
+        % \item Sensor sends the system collected metrics
+        % \item Weather service sends the system weather data
         \item User specifies origin and destination of an intended trip
-        \item User asks the system to visualize the intended trip on a map
+        % \item User asks the system to visualize the intended trip on a map
     \end{enumerate}
 
 \vspace{1mm}
 
     \paragraph{Machine Controlled}
-    \begin{enumerate}[label=\textbf{[SP\arabic*]}, start=14, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
-        \item The system publishes paths at request
-        \item The system collects information about the path through user input
+    \begin{enumerate}[label=\textbf{[SP\arabic*]}, start=11, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
+        % \item The system publishes paths at request
+        % \item The system collects information about the path through user input
         \item The system automatically understands the user is biking
         \item The system collects metrics through sensors
         \item The system collects weather data from an external weather service.
         \item The system displays a map of a trip based on the start-point and end-point defined by the user
-        \item The system displays statistics to the Registered User
-        \item The system displays trip data to the Registered User
-        \item The system displays recording start confirmation
-        \item The system displays recording end confirmation
-        \item The system confirms that automatic capture is active
+        % \item The system displays statistics to the Registered User
+        % \item The system displays trip data to the Registered User
+        % \item The system displays recording start confirmation
+        % \item The system displays recording end confirmation
+        % \item The system confirms that automatic capture is active
         \item The system asks Registered Users the confirmation of correctness of automatically registered information
-        \item The system shows confirmation of successful publication to Registered Users
-        \item The system visualizes bike paths on a map
+        % \item The system shows confirmation of successful publication to Registered Users
+        % \item The system visualizes bike paths on a map
         \item The system displays routes and their score to Users
         \item The system displays merged results of multiple Registered User data
     \end{enumerate}
 
-
-
-
+    \newpage
     
     \section{Definitions, Acronyms, and Abbreviations}
 
     \paragraph{Definitions}
     \begin{itemize}
         \item \textbf{User:} any person interacting with BBP, who can browse and view existing paths, visualize routes between chosen origins and destinations, and consult information such as path status, obstacles, or statistics.
+
+        \item \textbf{Unregistered User:} a User which is not registered on the platform.
         
         \item \textbf{Registered User:} a User who has created an account on BBP by providing identification and personal information, who can also record and store their own trips, confirm or correct automatically collected data, manually insert or edit path information, and publish their paths for others to access.
 
-        \item \textbf{Owner:} a Registered User who has published a path on BBP. The owner retains control over their data and can approve, modify, or remove their own contributions.
+        % \item \textbf{Owner:} a Registered User who has published a path on BBP. The owner retains control over their data and can approve, modify, or remove their own contributions.
         
         \item \textbf{Path / Bike Path:} a sequence of connected road or trail segments that can be followed by a cyclist to move from one location to another. Each path is characterized by its geographical structure, its physical and environmental properties, and its current condition and status. Paths can be published on BBP by Registered Users.
 
@@ -114,11 +115,12 @@
     
         \item \textbf{Publishable Information:} refers to owner-approved contributions, whether inserted manually or collected automatically, that are made visible to the community. Such information can include path descriptions, status updates, obstacle reports, or trip data, all intended to enrich the shared knowledge within BBP.
                 
-        \item \textbf{Freshness:} indicates the recency and temporal relevance of a contribution. This property is used to weigh the importance of information during merging and ranking processes, ensuring that the most recent and reliable data are prioritized in BBP.
+        % \item \textbf{Freshness:} indicates the recency and temporal relevance of a contribution. This property is used to weigh the importance of information during merging and ranking processes, ensuring that the most recent and reliable data are prioritized in BBP.
     
     \end{itemize}
 
 \vspace{5mm}
+\newpage
 
     \paragraph{Acronyms}
     \begin{itemize}
