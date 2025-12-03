@@ -1,16 +1,16 @@
-<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:145.0) Gecko/20100101 Firefox/145.0" version="29.2.1">
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:145.0) Gecko/20100101 Firefox/145.0" version="29.2.3">
   <diagram name="Page-1" id="58cdce13-f638-feb5-8d6f-7d28b1aa9fa0">
-    <mxGraphModel dx="1402" dy="770" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1100" pageHeight="850" background="none" math="0" shadow="0">
+    <mxGraphModel dx="1160" dy="637" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1100" pageHeight="850" background="none" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="frame-1" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;rounded=1;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;align=left;width=133;height=31;" value="&lt;b&gt;state machine&lt;/b&gt; Trip" vertex="1">
+        <mxCell id="frame-1" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;rounded=1;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;align=left;width=180;height=31;" value="&lt;b&gt;state machine&lt;/b&gt;&amp;nbsp;BikePath" vertex="1">
           <mxGeometry height="745" width="1050" x="30" y="35" as="geometry" />
         </mxCell>
         <mxCell id="start-1" parent="frame-1" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#ff0000;rounded=1;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;fontColor=#000000;align=center;direction=south;" value="" vertex="1">
           <mxGeometry height="30" width="30" x="70" y="170" as="geometry" />
         </mxCell>
-        <mxCell id="state-recording" parent="frame-1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;align=center;fillColor=#FFFFC2;strokeColor=#d6b656;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;Recording&lt;/font&gt;" vertex="1">
+        <mxCell id="state-recording" parent="frame-1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;align=center;fillColor=#FFFFC2;strokeColor=#d6b656;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;Created&lt;/font&gt;" vertex="1">
           <mxGeometry height="110" width="230" x="180" y="130" as="geometry" />
         </mxCell>
         <mxCell id="state-recorded" parent="frame-1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;fillColor=#ffffc0;strokeColor=#ff0000;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;fontColor=#000000;align=center;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;Recorded&lt;/font&gt;" vertex="1">
