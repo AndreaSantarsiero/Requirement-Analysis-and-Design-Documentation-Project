@@ -4,7 +4,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="frame-1" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;rounded=1;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;align=left;width=236;height=37;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b&gt;state machine&lt;/b&gt;&amp;nbsp;PathReport&lt;/font&gt;" vertex="1">
+        <mxCell id="frame-1" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;rounded=1;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;align=left;width=236;height=37;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b&gt;&amp;nbsp;state machine&lt;/b&gt;&amp;nbsp;PathReport&lt;/font&gt;" vertex="1">
           <mxGeometry height="745" width="1050" x="30" y="35" as="geometry" />
         </mxCell>
         <mxCell id="start-1" parent="frame-1" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#000000;rounded=1;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;fontColor=#000000;align=center;direction=south;" value="" vertex="1">
