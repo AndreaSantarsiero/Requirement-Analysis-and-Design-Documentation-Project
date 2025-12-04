@@ -59,7 +59,7 @@
     
     \section{Functional Requirements}
     \vspace{1cm}
-    \begin{figure}[h!]
+    \begin{figure}[H]
         \centering
         \includegraphics[width=\linewidth]{images/useCaseDiagram.pdf}
         \caption{Use Case Diagram}
@@ -85,23 +85,24 @@
     \begin{center}
         \begin{longtable}{|l|p{0.75\linewidth}|}
             \hline
-            \textbf{Actor}            & User  \\
+            \textbf{Actor}            & Unregistered User  \\
             \hline
-            \textbf{Entry Conditions} & The User is not logged into BBP. \\
+            \textbf{Entry Conditions} & The Unregistered User is on the Unregistered User dashboard of BBP. \\
             \hline
             \textbf{Flow of Events}       
-            & \cucsteps. In the homepage, the User clicks the "Sign Up" button, entering the initial registration page. \\
-            & \cucsteps. The Student provides the required details: name, surname, birthdate, email and password.\\
+            & \cucsteps. In the Unregistered User dashboard, the Unregistered User clicks the "Sign Up" button, entering the sign-up page. \\
+            & \cucsteps. The Unregistered User provides the required details: name, surname, birthdate, email and password.\\
             & \cucsteps. The system sends to the indicated mailbox a confirmation email with a link that expires in 24 hours for account verification purposes. \\
-            & \cucsteps. The User clicks the link in the confirmation email before it expires and logs into the platform. \\            
+            & \cucsteps. The Unregistered User clicks the link in the confirmation email before it expires and logs into the platform. \\  
+            & \cucsteps. The system redirects the Unregistered User to the Registered User dashboard page. \\
             \hline
-            \textbf{Exit Conditions}   & The profile is complete and the User has access to Registered User functionalities. \\       
+            \textbf{Exit Conditions}   & The profile is complete and the Unregistered User has access to Registered User functionalities. \\       
             \hline
             \textbf{Exceptions}       & \begin{itemize}
-                \item The email address is already linked to an existing account: an error message is shown, and the User is redirected to the login page.
-                \item The password does not meet the platform’s security requirements: an error message is displayed, and the User is prompted to correct the password.
-                \item Some mandatory fields are missing: the system doesn’t allow the User to complete the procedure until all the mandatory fields are filled out.
-                \item The confirmation link sent to the indicated mailbox expires: all the information previously inserted into the system by the User is discarded, and the link is invalidated.
+                \item The email address is already linked to an existing account: an error message is shown, and the Unregistered User is redirected to the login page.
+                \item The password does not meet the platform’s security requirements: an error message is displayed, and the Unregistered User is prompted to correct the password.
+                \item Some mandatory fields are missing: the system doesn’t allow the Unregistered User to complete the procedure until all the mandatory fields are filled out.
+                \item The confirmation link sent to the indicated mailbox expires: all the information previously inserted into the system by the Unregistered User is discarded, and the link is invalidated.
                 
             \end{itemize}\\
             \hline
@@ -123,22 +124,22 @@
     \begin{center}
         \begin{longtable}{|l|p{0.75\linewidth}|}
             \hline
-            \textbf{Actor}            & User  \\
+            \textbf{Actor}            & Unregistered User  \\
             \hline
-            \textbf{Entry Conditions} & The User is not logged into BBP. \\
+            \textbf{Entry Conditions} & The Unregistered User is on the Unregistered User dahsboard. \\
             \hline
             \textbf{Flow of Events}       
-            & \cucsteps. In the homepage, the User clicks the "Login" button, which displays the login form. \\
-            & \cucsteps. The User enters their email and password into the designated fields. \\
-            & \cucsteps. The User clicks the "Login" button. \\
+            & \cucsteps. In the Unregistered User dashboard, the Unregistered User clicks the "Login" button, which displays the login form. \\
+            & \cucsteps. The Unregistered User enters their email and password into the designated fields. \\
+            & \cucsteps. The Unregistered User clicks the "Login" button. \\
             & \cucsteps. The system validates the provided credentials. \\
-            & \cucsteps. The system redirects the User to the Registered User dashboard page. \\
+            & \cucsteps. The system redirects the Unregistered User to the Registered User dashboard page. \\
             \hline
             \textbf{Exit Conditions}   & The User is successfully logged in. \\       
             \hline
             \textbf{Exceptions}       & \begin{itemize}
-                \item The inserted credentials are incorrect: the system displays an error message indicating that the credentials are invalid and the User remains on the login page.
-                \item The account hasn’t been verified yet: if the User has not confirmed their email and the confirmation link has not expired yet, the system shows a message requesting to complete the verification process.
+                \item The inserted credentials are incorrect: the system displays an error message indicating that the credentials are invalid and the Unregistered User remains on the login page.
+                \item The account hasn’t been verified yet: if the Unregistered User has not confirmed their email and the confirmation link has not expired yet, the system shows a message requesting to complete the verification process.
             \end{itemize}\\
             \hline
         \end{longtable}
@@ -152,10 +153,10 @@
                 \hline
                 \textbf{Actor}            & Registered User  \\
                 \hline
-                \textbf{Entry Conditions} & The User is logged in BBP and he is in the Registered User dashboard page.  \\
+                \textbf{Entry Conditions} & The Registered User is on the Registered User dashboard page.  \\
                 \hline
                 \textbf{Flow of Events}       
-                & \cucsteps.  \\
+                & \cucsteps. The Registered User clicks on Record Trip and gets redirected to the Record Trip page. \\
                 & \cucsteps.  \\
                 & \cucsteps.  \\
                 & \cucsteps.  \\            
@@ -163,7 +164,7 @@
                 \textbf{Exit Conditions}   &   \\       
                 \hline
                 \textbf{Exceptions}       & \begin{itemize}
-                    \item 
+                    \item The Registered User clicks on stop recording
                     \item 
                     \item
                 \end{itemize}\\
@@ -333,12 +334,12 @@
     \begin{center}
             \begin{longtable}{|l|p{0.75\linewidth}|}
                 \hline
-                \textbf{Actor}            &   \\
+                \textbf{Actor}            &  Registered User \\
                 \hline
-                \textbf{Entry Conditions} &  \\
+                \textbf{Entry Conditions} & The Registered User is BBP Registered User dashboard. \\
                 \hline
                 \textbf{Flow of Events}       
-                & \cucsteps.  \\
+                & \theucsteps.1. If the Registered User wants to publish information about a trip he has recorded, he clicks on Personal Trip List and gets redirected to a page section with the list of his trip. \\
                 & \cucsteps.  \\
                 & \cucsteps.  \\
                 & \cucsteps.  \\            
@@ -361,17 +362,16 @@
                 \hline
                 \textbf{Actor}            &  User \\
                 \hline
-                \textbf{Entry Conditions} & The User is in ... \\
+                \textbf{Entry Conditions} & The User is in BBP dashboard. \\
                 \hline
                 \textbf{Flow of Events}       
                 & \cucsteps. User clicks on Search Trip and gets redirected to the Search Trip page. \\
                 & \cucsteps. User insert in the insertion bar the starting and the finishing position of the intended path. \\
-                & \cucsteps. The system retrieves all the existing paths between the two specified positions. \\
-                & \theucsteps. The system computes the score for all the retrieved paths. \\
-                & \cucsteps.1. If multiple paths exist between the two specified positions, the system ranks them, via the \uline{UC. Compare Path Scores}.  \\   
-                & \cucsteps. The systems displays bike path(s) on a map based on their score. \\
+                & \theucsteps. The system retrieves all the existing paths between the two specified positions. \\
+                & \theucsteps.1. If multiple paths exist between the two specified positions, the system computes their score and ranks them, via the \uline{UC. Compare Path Scores}.  \\
+                & \cucsteps.2. If only one path was found the system displays to the User the bike path on a map, associated with its score. \\
                 \hline
-                \textbf{Exit Conditions}   & The User successfully visualizes the path(s) on a map, ranked by score. \\       
+                \textbf{Exit Conditions}   & The User successfully visualizes the path on a map with its associated score. \\       
                 \hline
                 \textbf{Exceptions}       & \begin{itemize}
                     \item If no path exists between the specified origin and destination the system displays a message notifying the User that no path was found.
@@ -385,23 +385,18 @@
     \begin{center}
             \begin{longtable}{|l|p{0.75\linewidth}|}
                 \hline
-                \textbf{Actor}            &   \\
+                \textbf{Actor}            & None  \\
                 \hline
-                \textbf{Entry Conditions} &  \\
+                \textbf{Entry Conditions} & After a path search, multiple paths have been found between the two specified points. \\
                 \hline
                 \textbf{Flow of Events}       
-                & \cucsteps.  \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\            
+                & \cucsteps. The system computes the score for all the paths found. \\
+                & \cucsteps. The system sorts the paths based on their score. \\
+                & \cucsteps. The system displays to the User bike paths ranked by score. \\          
                 \hline
-                \textbf{Exit Conditions}   &   \\       
+                \textbf{Exit Conditions}   &  The User successfully visualizes the paths on a map ranked by score. \\      
                 \hline
-                \textbf{Exceptions}       & \begin{itemize}
-                    \item 
-                    \item 
-                    \item
-                \end{itemize}\\
+                \textbf{Exceptions}       & None \\
                 \hline
             \end{longtable}
         \end{center}
@@ -411,7 +406,7 @@
     \begin{center}
             \begin{longtable}{|l|p{0.75\linewidth}|}
                 \hline
-                \textbf{Actor}            &   \\
+                \textbf{Actor}            & None  \\
                 \hline
                 \textbf{Entry Conditions} &  \\
                 \hline
