@@ -83,7 +83,7 @@
 
     \subsubsection*{UC\cuc. Sign Up}
     \begin{center}
-        \begin{longtable}{|l|p{0.75\linewidth}|}
+        \begin{longtable}{|l|p{0.65\linewidth}|}
             \hline
             \textbf{Actor}            & Unregistered User  \\
             \hline
@@ -122,7 +122,7 @@
     
     \subsubsection*{UC\cuc. Login}
     \begin{center}
-        \begin{longtable}{|l|p{0.75\linewidth}|}
+        \begin{longtable}{|l|p{0.65\linewidth}|}
             \hline
             \textbf{Actor}            & Unregistered User  \\
             \hline
@@ -149,7 +149,7 @@
 
     \subsubsection*{UC\cuc. Record Trip}
     \begin{center}
-            \begin{longtable}{|l|p{0.75\linewidth}|}
+            \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
                 \textbf{Actor}            & Registered User  \\
                 \hline
@@ -157,17 +157,18 @@
                 \hline
                 \textbf{Flow of Events}       
                 & \cucsteps. The Registered User clicks on Record Trip and gets redirected to the Record Trip page. \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\            
+                & \cucsteps. The Registered User clicks on start recording.  \\
+                & \theucsteps. The system starts the recording. \\
+                & \theucsteps.1. The system starts computing and displaying live statistics to the Registered User via the \uline{UC. Calculate Statistics} functionality. \\
+                & \cucsteps.2. If available the system retrieves and dysplays live meteorological information to the Registered User via the \uline{UC. Retrieve meteorological data} functionality. \\
+                & \cucsteps. The Registered User clicks on stop recording. \\
+                & \cucsteps. The system stores the trip in the Personal trip list with its related statics, eventual meteorological information and a map of followed route. \\
                 \hline
-                \textbf{Exit Conditions}   &   \\       
+                \textbf{Exit Conditions}   & The Registered User's new trip, complete with its related statistics, meteorological information, and followed route map, has been successfully recorded and stored in his Personal trip list.  \\      
                 \hline
                 \textbf{Exceptions}       & \begin{itemize}
-                    \item The Registered User clicks on stop recording
-                    \item 
-                    \item
-                \end{itemize}\\
+                    \item The Registered User deletes the trip instead of saving it.
+                \end{itemize} \\
                 \hline
             \end{longtable}
         \end{center}
@@ -175,25 +176,23 @@
         
     \subsubsection*{UC\cuc. Calculate Statistics}
     \begin{center}
-            \begin{longtable}{|l|p{0.75\linewidth}|}
+            \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
-                \textbf{Actor}            & \\
+                \textbf{Actor}            & None \\
                 \hline
-                \textbf{Entry Conditions} &  \\
+                \textbf{Entry Conditions} & A trip recording was started by a Registered User. \\
                 \hline
                 \textbf{Flow of Events}       
-                & \cucsteps.  \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\            
+                & \cucsteps. The system saves the date and time the recording started. \\
+                & \cucsteps. The system samples GPS data from the device.  \\
+                & \cucsteps. The system use the sampled GPS data to compute live statistics: total distance covered, average speed and elevation gain so far.\\
+                & \cucsteps. The system will repeat this operations until the Registered User stops the recording. \\   
+                & \cucsteps. The system computes overall statistics of the trip: total distance covered, average speed and elevation gain.\\ 
+                & \cucsteps. The system creates a map of the followed route with the collected GPS data.\\ 
                 \hline
-                \textbf{Exit Conditions}   &   \\       
+                \textbf{Exit Conditions}   &  The system successfully calculate trip statistics and creates a map of the followed route. \\       
                 \hline
-                \textbf{Exceptions}       & \begin{itemize}
-                    \item 
-                    \item 
-                    \item
-                \end{itemize}\\
+                \textbf{Exceptions}       & None \\
                 \hline
             \end{longtable}
         \end{center}
@@ -201,24 +200,22 @@
         
     \subsubsection*{UC\cuc. Retrieve Meteorological Data}
     \begin{center}
-            \begin{longtable}{|l|p{0.75\linewidth}|}
+            \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
-                \textbf{Actor}            &   \\
+                \textbf{Actor}            & Meteorological Data Provider  \\
                 \hline
-                \textbf{Entry Conditions} &  \\
+                \textbf{Entry Conditions} & A trip recording was started by a Registered User. \\
                 \hline
                 \textbf{Flow of Events}       
-                & \cucsteps.  \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\            
+                & \cucsteps. The system retrieve weather data from the external Meteorological Data Provider. \\
+                & \cucsteps. The system uses the retrieved data to display live meteorological information to the Registered User: weather conditions, temperature, and wind speed. \\
+                & \cucsteps. The system will repeat this operations until the Registered User stops the recording. \\
+                & \cucsteps. The system integrates the retrieved meteorological data into the recorded trip information. \\            
                 \hline
-                \textbf{Exit Conditions}   &   \\       
+                \textbf{Exit Conditions}   &  The system successfully retrieves available meteorological data  and enriches the trip recording with the collected weather information. \\       
                 \hline
                 \textbf{Exceptions}       & \begin{itemize}
-                    \item 
-                    \item 
-                    \item
+                    \item If the Meteorological Data Provider is unavailable, the system notifies the Registered User and omits meteorological information from the trip data.
                 \end{itemize}\\
                 \hline
             \end{longtable}
@@ -227,24 +224,21 @@
 
     \subsubsection*{UC\cuc. Visualize Trip}
     \begin{center}
-            \begin{longtable}{|l|p{0.75\linewidth}|}
+            \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
-                \textbf{Actor}            &   \\
+                \textbf{Actor}            & Registered User  \\
                 \hline
-                \textbf{Entry Conditions} &  \\
+                \textbf{Entry Conditions} & The Registered User is on the Registered User dashboard page. \\
                 \hline
                 \textbf{Flow of Events}       
-                & \cucsteps.  \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\            
+                & \cucsteps. The Registered User clicks on Personal Trip List and gets redirected to the Personal Trip list section. \\
+                & \cucsteps. The Registered User select a trip from the list, clicks on it and gets redirected to the chosen trip page. \\
+                & \cucsteps. The system displays information of the selected trip: date and time of when it was recorded, trip statistics, a map of the followed route, eventual meteorological information.\\    
                 \hline
-                \textbf{Exit Conditions}   &   \\       
+                \textbf{Exit Conditions}   & The Registered User has accessed and viewed the complete details of the selected trip, which are now displayed on the trip page.  \\       
                 \hline
                 \textbf{Exceptions}       & \begin{itemize}
-                    \item 
-                    \item 
-                    \item
+                    \item The Registered User has not recorded any trip yet. The Personal Trip List section displays a message indicating that no trips have been added so far.
                 \end{itemize}\\
                 \hline
             \end{longtable}
@@ -254,7 +248,7 @@
         
     \subsubsection*{UC\cuc. Insert Path Information Manually}
     \begin{center}
-            \begin{longtable}{|l|p{0.75\linewidth}|}
+            \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
                 \textbf{Actor}            &   \\
                 \hline
@@ -280,7 +274,7 @@
         
     \subsubsection*{UC\cuc. Acquire Path Information Automatically}
     \begin{center}
-            \begin{longtable}{|l|p{0.75\linewidth}|}
+            \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
                 \textbf{Actor}            &   \\
                 \hline
@@ -306,7 +300,33 @@
         
     \subsubsection*{UC\cuc. Check Acquired Information}
     \begin{center}
-            \begin{longtable}{|l|p{0.75\linewidth}|}
+            \begin{longtable}{|l|p{0.65\linewidth}|}
+                \hline
+                \textbf{Actor}            &   \\
+                \hline
+                \textbf{Entry Conditions} &  \\
+                \hline
+                \textbf{Flow of Events}       
+                & \cucsteps.  \\
+                & \cucsteps.  \\
+                & \cucsteps.  \\
+                & \cucsteps.  \\            
+                \hline
+                \textbf{Exit Conditions}   &   \\       
+                \hline
+                \textbf{Exceptions}       & \begin{itemize}
+                    \item 
+                    \item 
+                    \item
+                \end{itemize}\\
+                \hline
+            \end{longtable}
+        \end{center}
+        \newpage
+
+    \subsubsection*{UC\cuc. Edit Path Information}
+    \begin{center}
+            \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
                 \textbf{Actor}            &   \\
                 \hline
@@ -330,9 +350,9 @@
         \end{center}
         \newpage
         
-    \subsubsection*{UC\cuc. Publish Information}
+    \subsubsection*{UC\cuc. Publish Path Information}
     \begin{center}
-            \begin{longtable}{|l|p{0.75\linewidth}|}
+            \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
                 \textbf{Actor}            &  Registered User \\
                 \hline
@@ -358,7 +378,7 @@
         
     \subsubsection*{UC\cuc. Visualize Bike Path}
     \begin{center}
-            \begin{longtable}{|l|p{0.75\linewidth}|}
+            \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
                 \textbf{Actor}            &  User \\
                 \hline
@@ -383,7 +403,7 @@
         
     \subsubsection*{UC\cuc. Compare Path Scores}
     \begin{center}
-            \begin{longtable}{|l|p{0.75\linewidth}|}
+            \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
                 \textbf{Actor}            & None  \\
                 \hline
@@ -404,7 +424,7 @@
         
     \subsubsection*{UC\cuc. Merge Multi-user Information}
     \begin{center}
-            \begin{longtable}{|l|p{0.75\linewidth}|}
+            \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
                 \textbf{Actor}            & None  \\
                 \hline
