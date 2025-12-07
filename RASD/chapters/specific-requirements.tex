@@ -162,7 +162,7 @@
                 & \theucsteps.1. The system starts computing and displaying live statistics to the Registered User via the \uline{UC. Calculate Statistics} functionality. \\
                 & \cucsteps.2. If available the system retrieves and dysplays live meteorological information to the Registered User via the \uline{UC. Retrieve meteorological data} functionality. \\
                 & \cucsteps. The Registered User clicks on stop recording. \\
-                & \cucsteps. The system stores the trip in the Personal trip list with its related statics, eventual meteorological information and a map of followed route. \\
+                & \cucsteps. The system stores the trip in the Personal trip list with its related statics, possible meteorological information and a map of followed route. \\
                 \hline
                 \textbf{Exit Conditions}   & The Registered User's new trip, complete with its related statistics, meteorological information, and followed route map, has been successfully recorded and stored in his Personal trip list.  \\      
                 \hline
@@ -250,22 +250,28 @@
     \begin{center}
             \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
-                \textbf{Actor}            &   \\
+                \textbf{Actor}            & Registered User  \\
                 \hline
-                \textbf{Entry Conditions} &  \\
+                \textbf{Entry Conditions} & \begin{itemize}
+                    \item The Registered User is in the Registered User Dashboard, in the Personal Report List section.
+                    \item The Registered User is visualizing information about a trip in the related Single Personal Trip page.
+                \end{itemize} \\
                 \hline
                 \textbf{Flow of Events}       
-                & \cucsteps.  \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\            
+                & \theucsteps.1. If the Registered User is in the Personal Report List section, clicks on Create Report and gets redirected to the Report Path Status page.  \\
+                & \cucsteps.2.  If the Registered User is in the Single Personal Trip page of one of his trips and wants to insert in the system about the bike path followed during the trip, clicks on Manual Insertion of the Information and gets redirected to the Report Path Status page. \\
+                & \cucsteps. The Registered User insert the name of a street segment in the Search Bar and gets redirected to the Street Segment Status page.  \\
+                & \cucsteps. The Registered User insert the status of the street segment in the Add Status page section. \\
+                & \cucsteps. If present on the path, the Registered User adds information about an obstacle on the street segment in the Add Obstacle page section. \\
+                & \cucsteps. The Registered User clicks on Add and gets redirected to the Report Path Status page. \\
+                & \cucsteps. The Registered User may repeat this operations until the path report is complete. \\
+                & \cucsteps. TODO: save the path \\
                 \hline
-                \textbf{Exit Conditions}   &   \\       
+                \textbf{Exit Conditions}   &  The report of the path status is successfully saved in the system. The Registered User can visualize it in the Personal Report List section of his dashboard.\\  
                 \hline
                 \textbf{Exceptions}       & \begin{itemize}
-                    \item 
-                    \item 
-                    \item
+                    \item The Registered User, while on the Street Segment Status page, clicks on remove: the Registered User gets redirected to the Report Path Status page. Moreover the system deletes possibly inserted information about the status of the street segment or about obstacle on it.
+                    \item The Registered User tries to save the path report but one or more street segments are disjunct from the rest of the path: the system displays an error message asking to correct the information and redirects the Registered User to the Report Path Status page.
                 \end{itemize}\\
                 \hline
             \end{longtable}
@@ -388,7 +394,7 @@
                 & \cucsteps. User clicks on Search Trip and gets redirected to the Search Trip page. \\
                 & \cucsteps. User insert in the insertion bar the starting and the finishing position of the intended path. \\
                 & \theucsteps. The system retrieves all the existing paths between the two specified positions. \\
-                & \theucsteps.1. If multiple paths exist between the two specified positions, the system computes their score and ranks them, via the \uline{UC. Compare Path Scores}.  \\
+                & \theucsteps.1. If multiple paths exist between the two specified positions, the system computes their score, ranks and displays on a map them, via the \uline{UC. Compare Path Scores}.  \\
                 & \cucsteps.2. If only one path was found the system displays to the User the bike path on a map, associated with its score. \\
                 \hline
                 \textbf{Exit Conditions}   & The User successfully visualizes the path on a map with its associated score. \\       
@@ -428,7 +434,7 @@
                 \hline
                 \textbf{Actor}            & None  \\
                 \hline
-                \textbf{Entry Conditions} &  \\
+                \textbf{Entry Conditions} & The system collects publishable information about the same path from multiple Registered Users. \\
                 \hline
                 \textbf{Flow of Events}       
                 & \cucsteps.  \\
