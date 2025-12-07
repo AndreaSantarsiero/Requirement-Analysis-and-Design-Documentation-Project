@@ -15,37 +15,60 @@
         Figure 3.1
 
         \begin{itemize}
-    \item \textbf{Unregistered User Dashboard:} this page serves both as the entry point of the application and the dashboard for the unregistered user. The Unregistered User Dashboard is composed of three pages:
+    \item \textbf{Unregistered User Dashboard:} this page serves both as the entry point of the application and the dashboard for the Unregistered User. The Unregistered User Dashboard is composed of three pages:
     \begin{itemize}
-        \item \textbf{Log-In page:} A page through which a registered user can gain access to his or her registered user dashboard.
-        \item \textbf{Sign-Up page:} A page through which unregistered and registered users can create an account and access their registered user dashboard.
-        \item \textbf{Search Path:} A page a users can access in order to search specific paths. The "Search Path" page is composed of these sections:
+        \item \textbf{Log-In page:} A page through which a Registered User can gain access to his or her Registered User Dashboard.
+        \item \textbf{Sign-Up page:} A page through which Unregistered Users and Registered Users can create an account and access their Registered User Dashboard.
+        \item \textbf{Search Path:} A page a User can access in order to search specific paths. The "Search Path" page is composed of these sections:
         \begin{itemize}
-            \item \textbf{Search Bar:} a section in which users can specify the starting point and the finish point of the path they are searching.
+            \item \textbf{Search Bar:} a section in which Users can specify the starting point and the finish point of the path they are searching.
             \item \textbf{Map:} a satellite map displaying paths.
-            \item \textbf{Paths List:} a list of paths sorted based o the path score assigned by BBP. This list will appear once the user selected a start point and an end point.
+            \item \textbf{Paths List:} a list of paths sorted based o the path score assigned by BBP. This list will appear once the User selected a start point and an end point.
         \end{itemize}
         
     \end{itemize}
-    \item \textbf{Registered User Dashboard:} this page serves as the main dashboard for logged-in users. It provides access to all of BBP's features. The Registered User Dashboard is composed of two pages and a section:
+    \item \textbf{Registered User Dashboard:} this page serves as the main dashboard for logged-in Users. It provides access to all of BBP's features. The Registered User Dashboard is composed of two pages, an interactive element, and two sections:
     \begin{itemize}
-        \item \textbf{Search Path:} The same page we specified for unregistered users.
-        \item \textbf{Record Trip:} A page a registered user can access in order to record his trips, it is composed of two interactive elements and a section:
+        \item \textbf{Search Path:} The same page we specified for Unregistered users.
+        \item \textbf{Record Trip:} A page a Registered User can access in order to record his trips, it is composed of a section and an interactive element:
         \begin{itemize}
-            \item \textbf{Live Statistics:} A section displaying live statistics to the registered user while recording a trip.
-            \item \textbf{Start Recording:} A button that the registered user can press to start recording his trip
-            \item \textbf{Stop Recording:} A button that the registered user can press to start recording his trip
+            \item \textbf{Live Statistics:} A section displaying live statistics to the Registered User while recording a trip.
+            \item \textbf{Start/Stop Recording:} A button that the Registered User can press to start recording his trip, if he was not recording already, or to stop recording it, if he was already doing so
         \end{itemize}
-        \item \textbf{Personal Trips List:} A section displaying all the registered user's stored personal trips. A registered user can select one of these personal trip in order to access a page specific to that trip:
+
+        \item \textbf{Personal Report List: } A section from which a Registered User can see all the path reports he did and potentially create new ones. It is composed of an interactive element and a page:
         \begin{itemize}
-            \item \textbf{Single Personal Trip:} A page specific to a single personal trip that the user stored in BBP, it contains 3 sections and one interactive element:
+            \item \textbf{Create Report: } An interactive element that a Registered User can press in order to create a new path report, upon pressing it, he will be redirected to the Report Path Status page.
+            \item  \textbf{Single Personal Report: } A page relative to an already existing path report. The Registered User can either publish it, by pressing the 'publish' interactive element, or modify it, by pressing the 'modify' interactive element. Upon clicking the 'modify' interactive element the User will be redirected to the Report Path Status page.
+        \end{itemize}
+    \end{itemize}
+
+    \begin{itemize}
+    \item \textbf{Report Path Status: } this page serves as the main dashboard for editing path reports. It is composed of a page, two sections and an interactive element:
+    \begin{itemize}
+        \item \textbf{Search Bar: } a section that allow Registered Users to search for specific streets, once he chooses a street he will be redirected to the Street Segment Status page.
+        \item \textbf{Map: } a section displaying to the Registered User a map of of the surroundings, also highlighting the selected streets so far.
+        \item \textbf{Save: } an interactive element that allows the user to save the path report he created.
+    \end{itemize}
+
+    \item \textbf{Street Segment Status: } this page serves the purpose of updating the status of a specific street. It is composed of two sections and two interactive elements:
+    \begin{itemize}
+        \item  \textbf{Add Obstacle: } a section that allows the User to add the presence of an obstacle to the current street.
+        \item  \textbf{Add Status: } a section that allows the User to add a status information to the current street.
+        \item  \textbf{Add: } an interactive element that will add the street to the path and redirect the User to the Report Path Status page.
+        \item  \textbf{Remove: } an interactive element that will remove the street to the path and redirect the User to the Report Path Status page.
+    \end{itemize}
+
+        \item \textbf{Personal Trips List:} A section displaying all the Registered User's stored personal trips. A Registered User can select one of these personal trip in order to access a page specific to that trip:
+        \begin{itemize}
+            \item \textbf{Single Personal Trip:} A page specific to a single personal trip that the User stored in BBP, it contains 3 interactive elements:
             \begin{itemize}
-                \item \textbf{Check Automatically Collected Information:} A section in which a registered user can check if the information that BBP collected automatically about the path he had the trip on is correct and eventually correct it.
-                \item \textbf{Manual Insertion of the Information:} A section in which a registered user can manually insert information about the path he had the trip on.
-                \item \textbf{Trips Statistics} A section containing all the registered user's statistics about that trip.
-                \item \textbf{Publish Information} A button that the registered user can press to publish his information about the path.
+                \item \textbf{Check Automatically Collected Information:} A section in which a Registered User can check if the information that BBP collected automatically about the path he had the trip on is correct. If the information automatically collected is not correct, the User is redirected in the Report Path Status page, where he can manually modify it.
+                \item \textbf{Manual Insertion of the Information:} A section in which a Registered User can see the automatically collected data about the trip and he can manually add information about the path status by being redirected to the Report Path Status page.
+                \item \textbf{Trips Statistics} A section containing all the Registered User's statistics about that trip.
             \end{itemize}
         \end{itemize}
+        \item \textbf{Activate/Deactivate Automatic Mode: } An interactive element that a Registered User can press to activate the automatic collection of information if it was previously turned off, or press to deactivate it, if it was previously turned on.
     \end{itemize}
 \end{itemize}
         
