@@ -110,23 +110,22 @@
             \hline
             \textbf{Actor}            & Unregistered User  \\
             \hline
-            \textbf{Entry Conditions} & The Unregistered User is on the Unregistered User dashboard of BBP. \\
+            \textbf{Entry Conditions} & The Unregistered User is on the Unregistered User Dashboard of BBP. \\
             \hline
             \textbf{Flow of Events}       
-            & \cucsteps. In the Unregistered User dashboard, the Unregistered User clicks the "Sign Up" button, entering the sign-up page. \\
+            & \cucsteps. In the Unregistered User Dashboard, the Unregistered User clicks on "Sign Up", entering the Sign-up Page. \\
             & \cucsteps. The Unregistered User provides the required details: name, surname, birthdate, email and password.\\
             & \cucsteps. The system sends to the indicated mailbox a confirmation email with a link that expires in 24 hours for account verification purposes. \\
-            & \cucsteps. The Unregistered User clicks the link in the confirmation email before it expires and logs into the platform. \\  
-            & \cucsteps. The system redirects the Unregistered User to the Registered User dashboard page. \\
+            & \cucsteps. The Unregistered User clicks the link in the confirmation email before it expires and logs into BBP. \\  
+            & \cucsteps. The system redirects the Unregistered User to the Registered User Dashboard. \\
             \hline
             \textbf{Exit Conditions}   & The profile is complete and the Unregistered User has access to Registered User functionalities. \\       
             \hline
             \textbf{Exceptions}       & \begin{itemize}
-                \item The email address is already linked to an existing account: an error message is shown, and the Unregistered User is redirected to the login page.
-                \item The password does not meet the platform’s security requirements: an error message is displayed, and the Unregistered User is prompted to correct the password.
+                \item The email address is already linked to an existing account: an error message is shown, and the Unregistered User is redirected to the Login Page.
+                \item The password does not meet BBP's security requirements: an error message is displayed, and the Unregistered User is prompted to change the password.
                 \item Some mandatory fields are missing: the system doesn’t allow the Unregistered User to complete the procedure until all the mandatory fields are filled out.
                 \item The confirmation link sent to the indicated mailbox expires: all the information previously inserted into the system by the Unregistered User is discarded, and the link is invalidated.
-                
             \end{itemize}\\
             \hline
         \end{longtable}
@@ -149,11 +148,11 @@
             \hline
             \textbf{Actor}            & Unregistered User  \\
             \hline
-            \textbf{Entry Conditions} & The Unregistered User is on the Unregistered User dahsboard. \\
+            \textbf{Entry Conditions} & The Unregistered User is on the Unregistered User Dahsboard. \\
             \hline
             \textbf{Flow of Events}       
-            & \cucsteps. In the Unregistered User dashboard, the Unregistered User clicks the "Login" button, which displays the login form. \\
-            & \cucsteps. The Unregistered User enters their email and password into the designated fields. \\
+            & \cucsteps. In the Unregistered User Dashboard, the Unregistered User clicks on "Login", which displays the login form. \\
+            & \cucsteps. The Unregistered User enters his email and password into the designated fields. \\
             & \cucsteps. The Unregistered User clicks the "Login" button. \\
             & \cucsteps. The system validates the provided credentials. \\
             & \cucsteps. The system redirects the Unregistered User to the Registered User dashboard page. \\
@@ -161,7 +160,7 @@
             \textbf{Exit Conditions}   & The User is successfully logged in. \\       
             \hline
             \textbf{Exceptions}       & \begin{itemize}
-                \item The inserted credentials are incorrect: the system displays an error message indicating that the credentials are invalid and the Unregistered User remains on the login page.
+                \item The inserted credentials are incorrect: the system displays an error message indicating that the credentials are invalid and the Unregistered User remains on the Login Page.
                 \item The account hasn’t been verified yet: if the Unregistered User has not confirmed their email and the confirmation link has not expired yet, the system shows a message requesting to complete the verification process.
             \end{itemize}\\
             \hline
@@ -176,22 +175,20 @@
                 \hline
                 \textbf{Actor}            & Registered User  \\
                 \hline
-                \textbf{Entry Conditions} & The Registered User is on the Registered User dashboard page.  \\
+                \textbf{Entry Conditions} & The Registered User is on the Registered User Dashboard.  \\
                 \hline
                 \textbf{Flow of Events}       
                 & \cucsteps. The Registered User clicks on Record Trip and gets redirected to the Record Trip page. \\
-                & \cucsteps. The Registered User clicks on start recording.  \\
+                & \cucsteps. The Registered User clicks on Start Recording.  \\
                 & \theucsteps. The system starts the recording. \\
                 & \theucsteps.1. The system starts computing and displaying live statistics to the Registered User via the \uline{UC. Calculate Statistics} functionality. \\
-                & \cucsteps.2. If available the system retrieves and dysplays live meteorological information to the Registered User via the \uline{UC. Retrieve meteorological data} functionality. \\
-                & \cucsteps. The Registered User clicks on stop recording. \\
-                & \cucsteps. The system stores the trip in the Personal trip list with its related statics, possible meteorological information and a map of followed route. \\
+                & \cucsteps.2. If available the system retrieves and displays live meteorological information to the Registered User via the \uline{UC. Retrieve Meteorological Data} functionality. \\
+                & \cucsteps. The Registered User clicks on Stop Recording. \\
+                & \cucsteps. The system stores the trip in the Personal Trip List with its related statics, possible meteorological information and a map of followed route. \\
                 \hline
-                \textbf{Exit Conditions}   & The Registered User's new trip, complete with its related statistics, meteorological information, and followed route map, has been successfully recorded and stored in his Personal trip list.  \\      
+                \textbf{Exit Conditions}   & The Registered User's new trip, complete with its related statistics, meteorological information, and followed route map, has been successfully recorded and stored in his Personal Trip List.  \\      
                 \hline
-                \textbf{Exceptions}       & \begin{itemize}
-                    \item The Registered User deletes the trip instead of saving it.
-                \end{itemize} \\
+                \textbf{Exceptions}       & Non \\
                 \hline
             \end{longtable}
         \end{center}
@@ -206,14 +203,14 @@
                 \textbf{Entry Conditions} & A trip recording was started by a Registered User. \\
                 \hline
                 \textbf{Flow of Events}       
-                & \cucsteps. The system saves the date and time the recording started. \\
+                & \cucsteps. The system saves the date and time when the recording was started. \\
                 & \cucsteps. The system samples GPS data from the device.  \\
                 & \cucsteps. The system use the sampled GPS data to compute live statistics: total distance covered, average speed and elevation gain so far.\\
                 & \cucsteps. The system will repeat this operations until the Registered User stops the recording. \\   
                 & \cucsteps. The system computes overall statistics of the trip: total distance covered, average speed and elevation gain.\\ 
                 & \cucsteps. The system creates a map of the followed route with the collected GPS data.\\ 
                 \hline
-                \textbf{Exit Conditions}   &  The system successfully calculate trip statistics and creates a map of the followed route. \\       
+                \textbf{Exit Conditions}   &  The system have successfully calculated trip statistics and created a map of the followed route. \\       
                 \hline
                 \textbf{Exceptions}       & None \\
                 \hline
@@ -235,7 +232,7 @@
                 & \cucsteps. The system will repeat this operations until the Registered User stops the recording. \\
                 & \cucsteps. The system integrates the retrieved meteorological data into the recorded trip information. \\            
                 \hline
-                \textbf{Exit Conditions}   &  The system successfully retrieves available meteorological data  and enriches the trip recording with the collected weather information. \\       
+                \textbf{Exit Conditions}   &  The system have successfully retrieved available meteorological data and enriches the trip recording with the collected weather information. \\       
                 \hline
                 \textbf{Exceptions}       & \begin{itemize}
                     \item If the Meteorological Data Provider is unavailable, the system notifies the Registered User and omits meteorological information from the trip data.
@@ -254,20 +251,19 @@
                 \textbf{Entry Conditions} & The Registered User is on the Registered User dashboard page. \\
                 \hline
                 \textbf{Flow of Events}       
-                & \cucsteps. The Registered User clicks on Personal Trip List and gets redirected to the Personal Trip list section. \\
+                & \cucsteps. The Registered User clicks on Personal Trip List and gets redirected to the Personal Trip List page section. \\
                 & \cucsteps. The Registered User select a trip from the list, clicks on it and gets redirected to the chosen trip page. \\
-                & \cucsteps. The system displays information of the selected trip: date and time of when it was recorded, trip statistics, a map of the followed route, eventual meteorological information.\\    
+                & \cucsteps. The system displays information of the selected trip: date and time of when it was recorded, trip statistics, a map of the followed route and possible meteorological information.\\  
                 \hline
-                \textbf{Exit Conditions}   & The Registered User has accessed and viewed the complete details of the selected trip, which are now displayed on the trip page.  \\       
+                \textbf{Exit Conditions}   & The Registered User has accessed and viewed the complete details of the selected trip, which are now displayed on the Single Personal Trip page.  \\       
                 \hline
                 \textbf{Exceptions}       & \begin{itemize}
-                    \item The Registered User has not recorded any trip yet. The Personal Trip List section displays a message indicating that no trips have been added so far.
+                    \item The Registered User has not recorded any trip yet. The Personal Trip List section displays a message indicating that no trips have been recorded so far.
                 \end{itemize}\\
                 \hline
             \end{longtable}
         \end{center}
         \newpage
-        
         
     \subsubsection*{UC\cuc. Insert Path Information Manually}
     \begin{center}
@@ -276,19 +272,20 @@
                 \textbf{Actor}            & Registered User  \\
                 \hline
                 \textbf{Entry Conditions} & \begin{itemize}
-                    \item The Registered User is in the Registered User Dashboard, in the Personal Report List section.
-                    \item The Registered User is visualizing information about a trip in the related Single Personal Trip page.
+                    \item The Registered User is on the Registered User Dashboard, in the Personal Report List section.
+                    \item The Registered User is visualizing information about a trip on the related Single Personal Trip page.
                 \end{itemize} \\
                 \hline
                 \textbf{Flow of Events}       
                 & \theucsteps.1. If the Registered User is in the Personal Report List section, clicks on Create Report and gets redirected to the Report Path Status page.  \\
-                & \cucsteps.2.  If the Registered User is in the Single Personal Trip page of one of his trips and wants to insert in the system about the bike path followed during the trip, clicks on Manual Insertion of the Information and gets redirected to the Report Path Status page. \\
+                & \cucsteps.2.  If the Registered User is in the Single Personal Trip page of one of his trips, clicks on Manual Insertion of the Information and gets redirected to the Report Path Status page. \\
                 & \cucsteps. The Registered User insert the name of a street segment in the Search Bar and gets redirected to the Street Segment Status page.  \\
-                & \cucsteps. The Registered User insert the status of the street segment in the Add Status page section. \\
-                & \cucsteps. If present on the path, the Registered User adds information about an obstacle on the street segment in the Add Obstacle page section. \\
-                & \cucsteps. The Registered User clicks on Add and gets redirected to the Report Path Status page. \\
+                & \cucsteps. The Registered User insert the status of the street segment through the Add Status page section. \\
+                & \cucsteps. If present on the path, the Registered User adds information about an obstacle on the street segment through the Add Obstacle page section. \\
+                & \cucsteps. The Registered User clicks on Add, the system saves information about the added street segment and its status, the Registered User gets redirected to the Report Path Status page. \\
                 & \cucsteps. The Registered User may repeat this operations until the path report is complete. \\
-                & \cucsteps. TODO: save the path \\
+                & \cucsteps. The Registered User clicks on Save, the system checks validity of the path, stores the information about the inserted path and its status.  \\
+                & \cucsteps. The Registered User is redirected to the Single Personal Report page. \\
                 \hline
                 \textbf{Exit Conditions}   &  The report of the path status is successfully saved in the system. The Registered User can visualize it in the Personal Report List section of his dashboard.\\  
                 \hline
@@ -305,23 +302,23 @@
     \begin{center}
             \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
-                \textbf{Actor}            &   \\
+                \textbf{Actor}            &  Registered User \\
                 \hline
-                \textbf{Entry Conditions} &  \\
+                \textbf{Entry Conditions} & The Registered User has activated by clicking on Activate Automatic Mode in the Registered User Dashboard the automated path information acquiring mode. \\
                 \hline
                 \textbf{Flow of Events}       
-                & \cucsteps.  \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\
-                & \cucsteps.  \\            
+                & \cucsteps. The system starts acquiring data from the Registered User's device.\\
+                & \theucsteps. The system guesses that the Registered User is biking given his speed.\\
+                & \theucsteps.1. The system samples GPS data to reconstruct the followed path. \\
+                & \theucsteps.2. The system acquires data from the mobile device’s accelerometer and gyroscope. \\
+                & \cucsteps.3. The system detect possible potholes or other problems along the path from data collected by the accelerometer and the gyroscope.  \\
+                & \cucsteps. The system should repeat this operations until he can infer from the Registered User speed that he has stopped cycling. \\
+                & \cucsteps. When the system guesses the Registered User stopped cycling, it flags the automatically acquired information as \textit{"Requires Check"}. \\ 
+                & \cucsteps. The system allows the Registered User to check the automatically acquired information via the \uline{UC. Check Acquired Information} functionality. \\
                 \hline
-                \textbf{Exit Conditions}   &   \\       
+                \textbf{Exit Conditions}   & The report of the path status is successfully saved in the system. The Registered User can visualize it in the Personal Report List section of his dashboard. \\       
                 \hline
-                \textbf{Exceptions}       & \begin{itemize}
-                    \item 
-                    \item 
-                    \item
-                \end{itemize}\\
+                \textbf{Exceptions}       & None \\
                 \hline
             \end{longtable}
         \end{center}
@@ -331,13 +328,16 @@
     \begin{center}
             \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
-                \textbf{Actor}            &   \\
+                \textbf{Actor}            &  None \\
                 \hline
-                \textbf{Entry Conditions} &  \\
+                \textbf{Entry Conditions} & The system guessed the Registered User has stopped cycling and has stopped acquiring device data automatically. Moreover one of the following holds: \begin{itemize}
+                    \item The Registered User is on the Registered User Dashboard, in the Personal Report List section.
+                    \item The Registered User is visualizing information about a trip on the related Single Personal Trip page. 
+                    \end{itemize} \\
                 \hline
                 \textbf{Flow of Events}       
-                & \cucsteps.  \\
-                & \cucsteps.  \\
+                & \theucsteps.1. If the Registered User is in the Personal Report List section, clicks on the report he wants to check acquired information of, then clicks on Modify Report and gets redirected to the Report Path Status page.\\
+                & \cucsteps.2. If the Registered User is in the Single Personal Trip page of one of his trips, clicks on Check Automatically Collected Information and gets redirected to the Report Path Status page. \\
                 & \cucsteps.  \\
                 & \cucsteps.  \\            
                 \hline
@@ -385,10 +385,10 @@
                 \hline
                 \textbf{Actor}            &  Registered User \\
                 \hline
-                \textbf{Entry Conditions} & The Registered User is BBP Registered User dashboard. \\
+                \textbf{Entry Conditions} & The Registered User is on the Registered User dashboard. \\
                 \hline
                 \textbf{Flow of Events}       
-                & \theucsteps.1. If the Registered User wants to publish information about a trip he has recorded, he clicks on Personal Trip List and gets redirected to a page section with the list of his trip. \\
+                & \theucsteps \\
                 & \cucsteps.  \\
                 & \cucsteps.  \\
                 & \cucsteps.  \\            
