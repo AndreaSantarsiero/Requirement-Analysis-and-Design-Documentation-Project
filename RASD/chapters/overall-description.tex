@@ -105,13 +105,13 @@
     \label{fig:trip-state-diagram}
 \end{figure}
 
-\noindent The state machine models the life cycle of a Trip within the system. The initial state precedes any action. When the user initiates startRecording, the Trip enters the Recording state. In this state, the system collects motion data, such ad GPS, and sensors samples, and eventually retrieves weather samples from a third party weather service if the area is covered. In this state the user can also visualize live statistics about the trip.
+\noindent The state machine models the life cycle of a Trip within the system. The initial state precedes any action. When the user initiates startRecording, the Trip enters the Recording state. In this state, the system collects motion data, such ad GPS and sensors samples, and eventually retrieves weather samples from a third party weather service if the area is covered. In this state the user can also visualize live statistics about the trip.
 \vspace{3mm}
 
-\noindent When the user issues stopRecording, the Trip transitions to the Recorded state. In this state the trip has ended, and the user can visualize all the statistics that were collected during that activity. From the Recorded state two transitions are possible. The user may trigger deleteTrip, which removes the trip and brings the lifecycle to its final state. Alternatively, the user may issue saveTrip, which stores the trip permanently.
+\noindent When the user issues stopRecording, the Trip transitions to the Recorded state. In this state the trip has ended, and the user can visualize all the statistics that were collected during that activity.
 \vspace{3mm}
 
-\noindent When saveTrip occurs, the Trip moves to the Saved state. The user can now access it from his personal trip list and visualize all the data collected. From Saved, only one outgoing transition exists: the user may again issue deleteTrip, causing the Trip to reach the final state. Once a Trip reaches this terminal point, no further transitions are possible.
+\noindent From the Recorded state the user will then issue saveTrip, which stores the trip permanently. The user can now access it from his personal trip list and visualize all the data collected. From Saved, only one outgoing transition exists, leading the Trip to reach the final state.
 \vspace{3mm}
 
 
@@ -122,13 +122,13 @@
     \label{fig:bike-path-state-diagram}
 \end{figure}
 
-\noindent The state machine describes the lifecycle of a BikePath as it is created, updated through user contributions, and eventually marked as no longer reliable. The initial state leads to the Created state when the system receives the first PathReport referring to a previously unknown bike path. In the Created state the path has been introduced into the system, but only one report contributes to its definition.
+\noindent The state machine describes the lifecycle of a BikePath as it is created and updated through user contributions. The initial state leads to the Created state when the system receives the first PathReport referring to a previously unknown bike path. In the Created state the path has been introduced into the system, but only one report contributes to its definition.
 \vspace{3mm}
 
-\noindent When additional reports concerning the same path are received, the BikePath transitions from Created to Updated. In the Updated state the system consolidates multiple contributions and may refine the path structure or its assessed condition based on incoming information. The Updated state is not terminal: whenever further reports about the same path arrive, the state machine loops within Updated, capturing the idea that path information may evolve over time as more users provide feedback.
+\noindent When additional reports concerning the same path are received, the BikePath transitions from Created to Updated. In the Updated state the system consolidates multiple contributions and may refine the path structure or its assessed condition based on incoming information. 
 \vspace{3mm}
 
-\noindent A BikePath may eventually become outdated or unreliable. When this event occurs, the BikePath enters the Deprecated state. From this state the only possible transition is to the final state, representing that the system no longer considers the path valid for future use or routing decisions. Once the BikePath reaches this terminal state, no further transitions or updates are allowed.
+\noindent  The Updated state is not terminal: whenever further reports about the same path arrive, the state machine loops within Updated, capturing the idea that path information may evolve over time as more users provide feedback. A BikePath may eventually transition is to the final state, in which no further transitions or updates are allowed.
 \vspace{3mm}
 
 
@@ -151,7 +151,7 @@
 \noindent Once the user is satisfied with the content of the report, they may confirm it. This moves the PathReport to the Confirmed state. A confirmed report represents information that the user acknowledges as correct and complete.
 \vspace{3mm}
 
-\noindent From the Confirmed state the user may proceed to publication, causing a transition to the Published state. A published report becomes part of the shared information used by the system to assess and score bike paths.
+\noindent From the Confirmed state the user may proceed to publication, causing a transition to the Published state. A published report becomes part of the shared information used by the system to assess and score bike paths. The user may also choose to not publish the report: this case is considered as a transition to the final state.
 \vspace{3mm}
 
 \noindent The Published state has a single outgoing transition to the final state. Once the PathReport reaches this terminal point, it is considered concluded and cannot be edited, confirmed or republished.
