@@ -1,26 +1,26 @@
-<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:145.0) Gecko/20100101 Firefox/145.0" version="29.2.1">
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:145.0) Gecko/20100101 Firefox/145.0" version="29.2.4">
   <diagram name="Page-1" id="58cdce13-f638-feb5-8d6f-7d28b1aa9fa0">
     <mxGraphModel dx="1595" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1100" pageHeight="850" background="none" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="frame-1" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;rounded=1;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12;align=left;width=178;height=33;fillColor=light-dark(#ffffff, #ededed);" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b&gt;&amp;nbsp;state machine&lt;/b&gt; Trip&lt;/font&gt;" vertex="1">
-          <mxGeometry height="745" width="1050" x="30" y="35" as="geometry" />
+          <mxGeometry height="745" width="1050" x="250" y="51" as="geometry" />
         </mxCell>
         <mxCell id="start-1" parent="frame-1" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#000000;rounded=1;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;fontColor=#000000;align=center;direction=south;" value="" vertex="1">
           <mxGeometry height="30" width="30" x="40" y="170" as="geometry" />
         </mxCell>
         <mxCell id="state-recording" parent="frame-1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;align=center;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Recording&lt;/font&gt;" vertex="1">
-          <mxGeometry height="110" width="230" x="200" y="130" as="geometry" />
+          <mxGeometry height="110" width="230" x="220" y="130" as="geometry" />
         </mxCell>
         <mxCell id="state-recorded" parent="frame-1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;align=center;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Recorded&lt;/font&gt;" vertex="1">
           <mxGeometry height="130" width="250" x="711" y="120" as="geometry" />
         </mxCell>
         <mxCell id="state-enriched" parent="frame-1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=24;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;align=center;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Saved&lt;/font&gt;" vertex="1">
-          <mxGeometry height="140" width="280" x="175" y="479" as="geometry" />
+          <mxGeometry height="140" width="280" x="696" y="479" as="geometry" />
         </mxCell>
         <mxCell id="end-1" parent="frame-1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;rounded=1;shadow=0;comic=0;labelBackgroundColor=none;fontFamily=Verdana;fontSize=12;fontColor=#000000;align=center;" value="" vertex="1">
-          <mxGeometry height="30" width="30" x="710" y="534" as="geometry" />
+          <mxGeometry height="30" width="30" x="460" y="534" as="geometry" />
         </mxCell>
         <mxCell id="edge-start-recording" edge="1" parent="frame-1" source="start-1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#000000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;exitX=0.501;exitY=0.139;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="state-recording" value="">
           <mxGeometry relative="1" as="geometry">
@@ -36,38 +36,25 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge-recorded-enriched" edge="1" parent="frame-1" source="state-recorded" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#000000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" target="state-enriched" value="">
+        <mxCell id="edge-recorded-enriched" edge="1" parent="frame-1" source="state-recorded" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#000000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="state-enriched" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="774" y="364" />
-              <mxPoint x="315" y="364" />
+              <mxPoint x="836" y="421" />
+              <mxPoint x="836" y="421" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge-recorded-final" edge="1" parent="frame-1" source="state-recorded" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#000000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="end-1" value="">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="899" y="549" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="edge-enriched-final" edge="1" parent="frame-1" source="state-enriched" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#000000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="end-1" value="">
+        <mxCell id="edge-enriched-final" edge="1" parent="frame-1" source="state-enriched" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=8;strokeColor=#000000;fontFamily=Verdana;fontSize=11;align=left;labelBackgroundColor=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="end-1" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="mFqCmx4Sdo_p02RSO-NT-1" parent="frame-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;stopRecording&lt;/font&gt;" vertex="1">
-          <mxGeometry height="22" width="110" x="500" y="163" as="geometry" />
-        </mxCell>
-        <mxCell id="mFqCmx4Sdo_p02RSO-NT-2" parent="frame-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;deleteTrip&lt;/font&gt;" vertex="1">
-          <mxGeometry height="22" width="100" x="768" y="527" as="geometry" />
+          <mxGeometry height="22" width="110" x="510" y="163" as="geometry" />
         </mxCell>
         <mxCell id="mFqCmx4Sdo_p02RSO-NT-5" parent="frame-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;saveTrip&lt;/font&gt;" vertex="1">
-          <mxGeometry height="22" width="80" x="515" y="342" as="geometry" />
+          <mxGeometry height="22" width="66" x="769" y="354" as="geometry" />
         </mxCell>
         <mxCell id="mFqCmx4Sdo_p02RSO-NT-6" parent="frame-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;startRecording&lt;/font&gt;" vertex="1">
-          <mxGeometry height="22" width="100" x="81" y="163" as="geometry" />
-        </mxCell>
-        <mxCell id="z6uQ-Bmo395CtixEQ-jQ-1" parent="frame-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;deleteTrip&lt;/font&gt;" vertex="1">
-          <mxGeometry height="22" width="100" x="533" y="527" as="geometry" />
+          <mxGeometry height="22" width="100" x="91" y="163" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
