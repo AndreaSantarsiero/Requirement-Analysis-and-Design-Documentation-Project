@@ -10,12 +10,8 @@
     
     \subsection{Goals}
     \begin{enumerate}[label=\textbf{[G\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
-        % \item Unregistered Users should be able to register on the platform
-        % \item Registered User should be able to log in and manage their profiles on the platform
         \item Registered Users should be able to record and store their trips
-        % \item Registered Users should be able to store their trips
         \item Registered Users should be able to visualize statistics relative to their trips and access weather information when those are present
-        % \item Registered Users should be able to access weather information when those are present
         \item Registered Users should be able to insert information about bike paths manually
         \item Registered Users should be able to let BBP collect information about paths automatically
         \item Registered Users should be able to correct and confirm the automatically collected information
@@ -51,6 +47,8 @@
     \begin{enumerate}[label=\textbf{[WP\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
         \item The cyclist rides along a path
         \item The cyclist has a specific performance 
+        % proposta miglioramento WP2: The cyclist’s physical effort and behavior during the trip result in measurable performance metrics (e.g. speed, duration, distance)
+        % o comunque rendiamolo un po' meno vago
         \item Weather conditions may vary
         \item Bike paths are in certain conditions which change over time
         \item Obstacles may appear or disappear on a path
@@ -58,7 +56,7 @@
         \item The cyclist's speed, acceleration, and direction vary as they move
         \item Sensors in a device detect the cyclist's movement
         \item The device records raw signals corresponding to bumps, stops, and turns
-        \item Device state affects data capture
+        \item Device state affects data capture % possiamo riscriverlo meglio?
     \end{enumerate}
 
 \vspace{5mm}
@@ -73,35 +71,35 @@
         \item Registered User inserts manually information relevant to a specific path
         \item Registered User confirms information collected through automatic mode
         \item Registered User publish information about a specific path with the community
-        % \item Registered User allows or denies Best Bike Paths to access device sensors
+        % \item Registered User allows or denies Best Bike Paths to access device sensors (ci sta rimuoverlo)
         \item Registered User enables or disables automatic data recording
         \item Registered User manually reports an obstacle
-        % \item Sensor sends the system collected metrics
-        % \item Weather service sends the system weather data
+        % \item Sensor sends the system collected metrics (ci sta tenerlo)
+        % \item Weather service sends the system weather data (ci sta tenerlo)
         \item User specifies origin and destination of an intended trip
-        % \item User asks the system to visualize the intended trip on a map
+        % \item User asks the system to visualize the intended trip on a map (questo boh, magari mergiamo con quello sopra)
     \end{enumerate}
 
 \vspace{1mm}
 
     \paragraph{Machine Controlled}
     \begin{enumerate}[label=\textbf{[SP\arabic*]}, start=11, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
-        % \item The system publishes paths at request
-        % \item The system collects information about the path through user input
-        \item The system automatically understands the user is biking
+        % \item The system publishes paths at request (boh magari lo riformuliamo e lo teniamo)
+        % \item The system collects information about the path through user input (ci sta rimuoverlo)
+        \item The system automatically understands the user is biking % a me questo sembra più interno al sistema che shared
         \item The system collects metrics through sensors
         \item The system collects weather data from an external weather service.
         \item The system displays a map of a trip based on the start-point and end-point defined by the user
-        % \item The system displays statistics to the Registered User
-        % \item The system displays trip data to the Registered User
-        % \item The system displays recording start confirmation
-        % \item The system displays recording end confirmation
-        % \item The system confirms that automatic capture is active
+        % \item The system displays statistics to the Registered User (ci sta rimuoverlo)
+        % \item The system displays trip data to the Registered User (ci sta rimuoverlo)
+        % \item The system displays recording start confirmation (ci sta rimuoverlo)
+        % \item The system displays recording end confirmation (ci sta rimuoverlo)
+        % \item The system confirms that automatic capture is active (ci sta rimuoverlo)
         \item The system asks Registered Users the confirmation of correctness of automatically registered information
-        % \item The system shows confirmation of successful publication to Registered Users
-        % \item The system visualizes bike paths on a map
+        % \item The system shows confirmation of successful publication to Registered Users (ci sta rimuoverlo)
+        % \item The system visualizes bike paths on a map (ci sta rimuoverlo)
         \item The system displays routes and their score to Users
-        \item The system displays merged results of multiple Registered User data
+        \item The system displays merged results of multiple Registered User data % (ci sta mergiarlo con quello sopra)
     \end{enumerate}
 
     \newpage
@@ -117,6 +115,7 @@
         \item \textbf{Registered User:} a User who has created an account on BBP by providing identification and personal information, who can also record and store their own trips, confirm or correct automatically collected data, manually insert or edit path information, and publish their paths for others to access.
 
         % \item \textbf{Owner:} a Registered User who has published a path on BBP. The owner retains control over their data and can approve, modify, or remove their own contributions.
+        % secondo me ci sta rimuovere Owner e non usare mai questa parola nel RASD. Una volta pubblicati, i report non si possono rimuovere dal sistema
         
         \item \textbf{Path / Bike Path:} a sequence of connected road or trail segments that can be followed by a cyclist to move from one location to another. Each path is characterized by its geographical structure, its physical and environmental properties, and its current condition and status. Paths can be published on BBP by Registered Users.
 
@@ -124,13 +123,15 @@
         
         \item \textbf{Path Status:} indicates the current usability of a path and may take qualitative values such as optimal, medium, sufficient, or requires maintenance. The status summarizes the collective assessment of physical conditions and safety of a path at a given time.
         
-        \item \textbf{Obstacle:} any physical or environmental condition along a path that hinders or endangers a cyclist’s movement, such as potholes, debris, or temporary hazards, which may appear or disappear over time.
+        \item \textbf{Obstacle:} any physical or environmental condition along a path that hinders or endangers a cyclist's movement, such as potholes, debris, or temporary hazards, which may appear or disappear over time.
         
         \item \textbf{Path Score:} a numerical value computed based on the status of a path and on how effective the path is to let the user reach the destination from the given origin.
-    
+        
         \item \textbf{Publishable Information:} refers to owner-approved contributions, whether inserted manually or collected automatically, that are made visible to the community. Such information can include path descriptions, status updates, obstacle reports, or trip data, all intended to enrich the shared knowledge within BBP.
-                
+        % se togliamo la definizione di Owner qua potremmo dire "the Registered User who has published it"
+        
         % \item \textbf{Freshness:} indicates the recency and temporal relevance of a contribution. This property is used to weigh the importance of information during merging and ranking processes, ensuring that the most recent and reliable data are prioritized in BBP.
+        % questa avrebbe senso tenerla, ma io non l'ho mai usata quindi vedete voi
     
     \end{itemize}
 
@@ -182,6 +183,3 @@
         \item \textbf{Effort Spent:} Section five outlines the individual contributions made by each group member to compose this document.    
         \item \textbf{References:} The final section serves as a bibliography, listing the references and additional resources used in creating this document.
     \end{itemize}
-`
-
-
