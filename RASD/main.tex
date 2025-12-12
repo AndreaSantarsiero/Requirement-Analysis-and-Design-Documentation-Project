@@ -18,6 +18,27 @@
 \usepackage{moreenum}
 \usepackage{longtable}
 \usepackage{ulem}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstdefinelanguage{alloy}{
+  morekeywords={module,open,sig,abstract,extends,one,lone,some,set,var,fact,pred,assert,check,run,always,eventually,once,implies,iff,all,disj,in,not},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+}
+
+\lstset{
+  language=alloy,
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny,
+  showstringspaces=false,
+  tabsize=2
+}
+
 
 \titleformat{\chapter}[hang]
   {\normalfont\huge\bfseries} 
