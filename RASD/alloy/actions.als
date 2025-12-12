@@ -1,129 +1,156 @@
-// This module defines high-level actions and scenarios corresponding to the main functional behaviours of BBP
-// Each predicate describes a possible configuration of the domain that results from executing a given operation
-
-
 module actions
 
 open domain
+open util/temporal
 
 
 
 // 1. Recording a Trip
 //
-// Scenario corresponding to a Registered User recording and storing a trip.
-// This abstracts away the detailed sampling of motion data and weather,
-// and focuses on the structural effect: a Trip associated with its owner,
-// optionally linked to a BikePath.
+// Scenario corresponding to a Registered User recording and storing a trip
+// As a result, the Trip is associated with its owner and optionally linked to a BikePath
+// In case the Trip is associated with a BikePath, we require that this path exists in the model
 pred RecordTripScenario {
   some u: RegisteredUser, t: Trip |
     t.owner = u
-    // The trip may or may not be associated with a known BikePath.
-    // If it is, we simply require that this path exists in the model.
     and (no t.path or t.path in BikePath)
 }
 
 
 
-// 2. Manual insertion of path information
+// 2. Path reporting (manual or automatic)
 //
-// Scenario corresponding to manual creation of a path report by a Registered User,
-// e.g. after a trip or based on prior knowledge.
-// The report refers to an existing BikePath and introduces segment-level assessments.
-pred ManualPathReportingScenario {
-  some u: RegisteredUser, p: BikePath, pr: PathReport |
+// Scenario corresponding to the creation of a path report by a Registered User
+// The report may refer to an existing BikePath or to a BikePath that will be created later by the system
+// The report may also be associated with a related Trip
+pred PathReportingScenario {
+  some u: RegisteredUser, pr: PathReport |
     pr.author = u
-    and pr.path = p
-    and no pr.relatedTrip  // manual report not tied to a specific recorded trip
     and some pr.segmentReports
-    // All segment reports refer to segments that belong to the path (enforced by facts).
+    and (no pr.relatedTrip or pr.relatedTrip.owner = u)
 }
 
 
-
-// 3. Automatic acquisition of path information
-//
-// Scenario corresponding to automatic acquisition of path information
-// from a device while a Registered User is biking.
-// The resulting PathReport is associated with the Trip on which it is based.
-pred AutomaticPathReportingScenario {
-  some u: RegisteredUser, t: Trip, p: BikePath, pr: PathReport |
+// 3. Coverage: at least one trip-based path report exists
+pred SomeReportIsTripBasedScenario {
+  some u: RegisteredUser, t: Trip, pr: PathReport |
     t.owner = u
     and pr.author = u
     and pr.relatedTrip = t
-    and pr.path = p
     and some pr.segmentReports
-    // Segment reports reflect information inferred from sensors;
-    // structurally, they are indistinguishable from manually entered ones.
 }
 
 
 
-// 4. Checking and correcting automatically acquired information
-//
-// Scenario in which a Registered User reviews and corrects information
-// previously acquired automatically for a given path.
-// We model this as the existence of a PathReport whose segmentReports
-// have been brought to a consistent state with the underlying network.
-pred CheckAndCorrectAutomaticInformationScenario {
-  // Start from an automatically generated report as in the previous scenario.
-  AutomaticPathReportingScenario
 
-  // After checking, we require that:
-  // 1) all segment reports still refer to valid segments of the path (already enforced);
-  // 2) there is at least one segment report whose status or obstacles differ
-  //    from how they were initially inferred (captured here in an abstract way by
-  //    requiring at least 2 distinct segment reports).
+// 4. Checking and correcting acquired information
+//
+// Scenario in which a Registered User reviews and corrects information previously acquired for a given path
+pred CheckAndCorrectInformationScenario {
   some pr: PathReport |
-    some sr1, sr2: pr.segmentReports | sr1 != sr2
+    some pr.relatedTrip
+    and pr.author = pr.relatedTrip.owner
+    and pr.status = Draft
+    and eventually (pr.status = Confirmed)
+    and some pr.segmentReports
 }
 
 
 
 // 5. Public Path information
 //
-// Scenario in which a Registered User publishes a path report.
-// Published reports are those that become visible to the whole community
-// and can be used for aggregation and scoring.
+// Scenario in which a Registered User publishes a path report
+// Published reports are those that become visible to the whole community and can be used for aggregation and scoring
 pred PublishPathInformationScenario {
   some pr: PathReport |
-    pr.status = Published
-    // A published report must have at least one segment report
-    and some pr.segmentReports
+    pr.status = Confirmed
+    and eventually (pr.status = Published)
 }
 
 
 
-// 6. Visualizing and ranking bike paths between two points
+// 6. Published report with a coherent obstacle
+//
+// Objective: ensure that at least one Obstacle is reported in a Published report.
+// Coherence is enforced by domain facts: if the report is Published, then for every
+// obstacle mentioned in a StreetSegmentReport we must have o.locatedOn = sr.segment.
+pred PublishedReportWithObstacleScenario {
+  some pr: PathReport, sr: StreetSegmentReport |
+    pr.status = Published
+    and sr in pr.segmentReports
+    and some sr.obstacles
+}
 
-// Scenario in which a User specifies an origin and destination,
-// and the system provides one or more BikePaths connecting them,
-// ranked by score.
-// We abstract origin and destination as two street segments belonging
-// to each returned path.
+
+
+// 7. Confirmed report with detected path but not published
+//
+// Scenario in which a PathReport is Confirmed, already associated with an existing BikePath, but it never becomes Published
+pred ConfirmedWithDetectedPathNotPublishedScenario {
+  some pr: PathReport |
+    pr.status = Draft
+    and eventually (pr.status = Confirmed and some pr.path)
+    and always (pr.status != Published)
+}
+
+
+
+// 8. Trip associated to a BikePath a posteriori
+//
+// Scenario in which a Trip starts with no associated BikePath and a PathReport tied to that Trip becomes Public
+// From that publication point on, the Trip is associated to the BikePath reported in the PathReport
+pred TripAssociatedToBikePathAPosterioriScenario {
+  some t: Trip, pr: PathReport |
+    pr.relatedTrip = t
+    and no t.path
+
+    // The report is eventually published and at that time it has an associated BikePath
+    and eventually (pr.status = Published and some pr.path)
+
+    // When the report becomes Published, the Trip gets associated to that same BikePath
+    and always (
+      (pr.status != Published and pr.status' = Published)
+        implies (t.path' = pr.path')
+    )
+}
+
+
+
+
+// 9. Visualizing and ranking bike paths between two points
+//
+// Scenario in which a User specifies an origin and destination, and the
+// system provides multiple BikePaths connecting them, ranked by score
+// We abstract origin and destination as two street segments belonging to each returned path
 pred VisualizeAndRankPathsScenario {
   some origin, destination: StreetSegment |
     origin != destination
     and some paths: set BikePath |
-      // Each returned path must include both origin and destination among its segments
-      all p: paths | origin in p.segments and destination in p.segments
-      // Paths are associated with PathScore instances (enforced by facts),
-      // and we require that scores allow a strict ranking within this set.
-      and all p: paths | some p.scores
+      #paths >= 2
+      and all p: paths | origin in p.segments and destination in p.segments
+
+      // Each returned path must have exactly one score (simulates the system's choice between multiple ones)
+      and all p: paths | one p.scores
+
+      // All scores are pairwise different (in the real domain, score is of type Double)
       and all disj p1, p2: paths |
-        some s1: p1.scores, s2: p2.scores | s1.value != s2.value
+        (let s1 = (p1.scores), s2 = (p2.scores) |
+          s1.value != s2.value)
+
+      // Existence of a best path (strictly higher score than all others)
+      and some best: paths |
+        all other: paths - best |
+          (best.scores).value > (other.scores).value
 }
 
 
 
-// 7. Merging multi-user information about the same path
+// 10. Merging multi-user information about the same path
 //
-// Scenario in which the system merges contributions from multiple
-// Registered Users about the same BikePath.
-// We capture the idea that at least two distinct PathReports exist
-// for the same path with possibly differing segment-level assessments.
+// Scenario in which the system merges contributions from multiple Registered Users about the same BikePath
+// We capture the idea that at least two distinct PathReports exist for the same path with possibly differing segment-level assessments
 pred MergeMultiUserInformationScenario {
   some p: BikePath |
-    // At least two different authors have published reports on the same path
     some disj pr1, pr2: PathReport |
       pr1.path = p
       and pr2.path = p
@@ -139,15 +166,17 @@ pred MergeMultiUserInformationScenario {
 
 
 
-// Convenience predicate to require the existence of all main scenarios at once.
-// This can be used from main.als to ask Alloy to generate a single instance
-// where all these aspects coexist.
+// Convenience predicate to require the existence of all main scenarios at once
+// It can be used to generate a single instance where all these aspects coexist
 pred FullSystemScenario {
   RecordTripScenario
-  and ManualPathReportingScenario
-  and AutomaticPathReportingScenario
-  and CheckAndCorrectAutomaticInformationScenario
+  and PathReportingScenario
+  and SomeReportIsTripBasedScenario
+  and CheckAndCorrectInformationScenario
   and PublishPathInformationScenario
+  and PublishedReportWithObstacleScenario
+  and ConfirmedWithDetectedPathNotPublishedScenario
+  and TripAssociatedToBikePathAPosterioriScenario
   and VisualizeAndRankPathsScenario
   and MergeMultiUserInformationScenario
 }

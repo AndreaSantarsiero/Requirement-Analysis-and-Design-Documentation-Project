@@ -99,9 +99,6 @@ fact TripsHaveOwnersAndOptionalPaths {
 
   // if a Trip is associated with a BikePath, that path must exist
   always (all t: Trip | t.path in BikePath or no t.path)
-
-  // once a Trip becomes associated with a BikePath, the association is kept and does not change
-  always (all t: Trip | (some t.path implies t.path' = t.path))
 }
 
 
