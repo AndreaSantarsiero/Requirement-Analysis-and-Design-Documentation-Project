@@ -227,6 +227,9 @@
                 & \theucsteps.1. The system starts computing and displaying live statistics to the Registered User via the \uline{UC. Calculate Statistics} functionality. \\
                 & \cucsteps.2. If available the system retrieves and displays live meteorological information to the Registered User via the \uline{UC. Retrieve Meteorological Data} functionality. \\
                 & \cucsteps. The Registered User clicks on Stop Recording. \\
+                & \cucsteps. The system computes overall statistics of the trip: total distance covered, average speed and elevation gain.\\ 
+                & \cucsteps. The system creates a map of the followed route with the collected GPS data.\\ 
+                & \cucsteps. The system possibly integrates the retrieved meteorological data into the recorded trip information. \\
                 & \cucsteps. The system stores the trip in the Personal Trip List with its related statics, possible meteorological information and a map of followed route. \\
                 \hline
                 \textbf{Exit Conditions}   & The Registered User's new trip, complete with its related statistics, meteorological information, and followed route map, has been successfully recorded and stored in his Personal Trip List.  \\      
@@ -235,6 +238,15 @@
                 \hline
             \end{longtable}
         \end{center}
+        \newpage
+
+        
+         \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=0.85\linewidth]{images/activity-diagrams/recordTrip.pdf}
+                 \caption{Record Trip}
+             \end{center}
+        \end{figure}
         \newpage
         
     \subsubsection*{UC\cuc. Calculate Statistics}
@@ -248,18 +260,26 @@
                 \textbf{Flow of Events}       
                 & \cucsteps. The system saves the date and time when the recording was started. \\
                 & \cucsteps. The system samples GPS data from the device.  \\
-                & \cucsteps. The system use the sampled GPS data to compute live statistics: total distance covered, average speed and elevation gain so far.\\
+                & \cucsteps. The system use the sampled GPS data to compute and display live statistics: total distance covered, average speed and elevation gain so far.\\
                 & \cucsteps. The system will repeat this operations until the Registered User stops the recording. \\   
-                & \cucsteps. The system computes overall statistics of the trip: total distance covered, average speed and elevation gain.\\ 
-                & \cucsteps. The system creates a map of the followed route with the collected GPS data.\\ 
                 \hline
-                \textbf{Exit Conditions}   &  The system have successfully calculated trip statistics and created a map of the followed route. \\       
+                \textbf{Exit Conditions}   &  The system have successfully calculated trip statistics. \\       
                 \hline
                 \textbf{Exceptions}       & None \\
                 \hline
             \end{longtable}
         \end{center}
         \newpage
+
+        \begin{figure}[H]
+            \begin{center}
+                 \includegraphics{images/activity-diagrams/calculateStatistics.pdf}
+                 \caption{Calculate Statistics}
+             \end{center}
+        \end{figure}
+        \newpage
+
+        
         
     \subsubsection*{UC\cuc. Retrieve Meteorological Data}
     \begin{center}
@@ -272,10 +292,9 @@
                 \textbf{Flow of Events}       
                 & \cucsteps. The system retrieve weather data from the external Meteorological Data Provider. \\
                 & \cucsteps. The system uses the retrieved data to display live meteorological information to the Registered User: weather conditions, temperature, and wind speed. \\
-                & \cucsteps. The system will repeat this operations until the Registered User stops the recording. \\
-                & \cucsteps. The system integrates the retrieved meteorological data into the recorded trip information. \\            
+                & \cucsteps. The system will repeat this operations until the Registered User stops the recording. \\            
                 \hline
-                \textbf{Exit Conditions}   &  The system have successfully retrieved available meteorological data and enriches the trip recording with the collected weather information. \\       
+                \textbf{Exit Conditions}   &  The system have successfully retrieved available meteorological data. \\       
                 \hline
                 \textbf{Exceptions}       & \begin{itemize}
                     \item If the Meteorological Data Provider is unavailable, the system notifies the Registered User and omits meteorological information from the trip data.
@@ -283,6 +302,15 @@
                 \hline
             \end{longtable}
         \end{center}
+        \newpage
+
+
+        \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=0.85\linewidth]{images/activity-diagrams/retrieveMeteo.pdf}
+                 \caption{Retrieve Meteorological Data}
+             \end{center}
+        \end{figure}
         \newpage
 
     \subsubsection*{UC\cuc. Visualize Trip}
@@ -306,6 +334,14 @@
                 \hline
             \end{longtable}
         \end{center}
+        \newpage
+
+         \begin{figure}[H]
+            \begin{center}
+                 \includegraphics{images/activity-diagrams/visualizeTrip.pdf}
+                 \caption{Visualize Trip}
+             \end{center}
+        \end{figure}
         \newpage
         
     \subsubsection*{UC\cuc. Insert Path Information Manually}
@@ -339,6 +375,14 @@
                 \hline
             \end{longtable}
         \end{center}
+        \newpage
+
+        \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=0.85\linewidth]{images/activity-diagrams/manualInsertion.pdf}
+                 \caption{Insert Path Information Manually}
+             \end{center}
+        \end{figure}
         \newpage
         
     \subsubsection*{UC\cuc. Acquire Path Information Automatically}
@@ -451,6 +495,7 @@
                 & \cucsteps. The Registered User clicks on Publish. \\
                 & \cucsteps. The system flags the path report as \textit{"Published"}. \\
                 & \cucsteps. The system adds the path report to the inventory of the published path reports of BBP. \\
+                & \cucsteps. If other path reports about the same path where published in the same time frame, the system merges information via the \uline{UC. Merge Multi-user Information} functionality. \\
                 \hline
                 \textbf{Exit Conditions}   & The Registered User has successfully published the selected path report, the system has added it to the BBP inventory of published path reports, making it visible to all Users.  \\       
                 \hline
@@ -461,6 +506,14 @@
                 \hline
             \end{longtable}
         \end{center}
+        \newpage
+
+        \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=0.85\textwidth]{images/activity-diagrams/publish.pdf}
+                 \caption{Publish Path Information}
+             \end{center}
+        \end{figure}
         \newpage
         
     \subsubsection*{UC\cuc. Visualize Bike Path}
@@ -487,6 +540,14 @@
             \end{longtable}
         \end{center}
         \newpage
+
+        \begin{figure}[H]
+            \begin{center}
+                 \includegraphics{images/activity-diagrams/searchPath.pdf}
+                 \caption{Visualize Bike Path}
+             \end{center}
+        \end{figure}
+        \newpage
         
     \subsubsection*{UC\cuc. Compare Path Scores}
     \begin{center}
@@ -507,7 +568,17 @@
                 \hline
             \end{longtable}
         \end{center}
+    
+
+        \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[scale=1.5]{images/activity-diagrams/compareScore.pdf}
+                 \caption{Compare Path Scores}
+             \end{center}
+        \end{figure}
         \newpage
+
+        
         
     \subsubsection*{UC\cuc. Merge Multi-user Information}
     \begin{center}
@@ -530,6 +601,14 @@
                 \hline
             \end{longtable}
         \end{center}
+        \newpage
+
+        \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[scale=1.1]{images/activity-diagrams/mergeMultiuser.pdf}
+                 \caption{Merge Multi-user Information}
+             \end{center}
+        \end{figure}
         \newpage
         
     \section{Performance Requirements}
