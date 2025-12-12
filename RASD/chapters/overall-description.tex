@@ -20,10 +20,10 @@
     Marco adds every street he rode in order to compose the full path. Moreover, during his trip Marco noticed that the path needs maintenance, as a specific road is degrading. He also notices that on the same road there is a fallen branch of a tree in the middle of the road. For these reasons Marco sets the status of the specific degrading road as "requiring maintenance" and signals the presence of the tree's branch on the same road.
 
     \item \textbf{$5^{th}$ Scenario: Manual insertion of information relative to a path without a prior trip on that path}\\
-    Angelo Angelini is an experienced biker, he installed BBP after a friend told him how useful it is. Angelo, being so experienced, knows all the paths near his house, including their status and the obstacles in them. Angelo also wants to share his knowledge with beginners, in order to help them select the best path for them. For these two reasons, Angelo decides to manually insert information about a path he rode before installing BBP. He does so directly form his registered user dashboard, by adding all the street segments that compose the path and enriching them with their status. Moreover Angelo notifies the presence of a specific obstacle, a pothole, in a specific steers.
+    Angelo Angelini is an experienced biker, he installed BBP after a friend told him how useful it is. Angelo, being so experienced, knows all the paths near his house, including their status and the obstacles in them. Angelo also wants to share his knowledge with beginners, in order to help them select the best path for them. For these two reasons, Angelo decides to manually insert information about a path he rode before installing BBP. He does so directly form his registered user dashboard, by adding all the street segments that compose the path and enriching them with their status. Moreover Angelo notifies the presence of a specific obstacle, a pothole, in a specific street.
     
     \item \textbf{$6^{th}$ Scenario: Automatic Insertion of Information Relative to a Path}\\
-    A friend of Marco Marchini, Luca Luchini, decides to go on a trip on the same path as Marco. Luca lets BBP automatically collect the information about the path so he can focus on riding his bike. Once Luca is biking BBP immediately notices it given his speed. While Luca is on his trip BBP uses the data collected from the gyroscope and the accelerometer in order to gather information about the status of the path. The GPS continuously tracks Luca's position so that BBP can compose the full path by adding every street Luca rode, moreover, due to a sudden spike in vertical acceleration, BBP assumes that there is a pothole at a specific point of the path. Also, frequent and sudden changes in vertical acceleration at the same point of the path are interpreted by BBP as a degrading road. The status of that road is therefore automatically set to "requiring maintenance".
+    A friend of Marco Marchini, Luca Luchini, decides to go on a trip on the same path as Marco. Luca lets BBP automatically collect information about the path so he can focus on riding his bike. Once Luca is biking BBP immediately notices it given his speed. While Luca is on his trip BBP uses the data collected from the gyroscope and the accelerometer in order to gather information about the status of the path. The GPS continuously tracks Luca's position so that BBP can compose the full path by adding every street Luca rode. Moreover, based on the sensor readings, BBP assumes that there is a pothole in a specific street segment of the path and also that the same segment is degrading, therefore BBP sets it's status to "requiring maintenance".
     Once the trip is over BBP will save this information and make it available to Luca.
     
     \item \textbf{$7^{th}$ Scenario: Correction of the Automatically Collected Information performed by a Registered User}\\
@@ -53,13 +53,13 @@
 \noindent The domain model defines the core concepts of the system and their relationships, focusing on users, trips, bike paths, the underlying street network, and user-generated information about paths and obstacles.
 \vspace{3mm}
 
-\noindent The system distinguishes between two categories of users: UnregisteredUser and RegisteredUser, both conceptually derived from the common abstraction User. An UnregisteredUser represents a user who has not created an account. They can access all publicly visible information collected by BBP but cannot contribute new data, record trips, or submit reports. Although UnregisteredUser does not directly participate in any of the domain relationships, it is included to explicitly model the state of a user before registration. A RegisteredUser represents a user who has completed the registration process and therefore has an associated profile containing personal information such as name, surname, date of birth, and email. RegisteredUsers inherit all publicly accessible capabilities from User and additionally gain access to privileged functionalities: they may record and store trips, submit manual or automatic feedback on bike paths, confirm or correct automatically inferred information, and publish path reports to the community.
+\noindent The system distinguishes between two categories of users: UnregisteredUser and RegisteredUser, both conceptually derived from the common abstraction User. An UnregisteredUser represents a user who has not created an account. They can access all publicly visible information collected by BBP but cannot record trips or contribute new data. Although UnregisteredUser does not directly participate in any of the domain relationships, it is included to explicitly model the state of a user before registration. A RegisteredUser is a User who has completed the registration process and has an associated profile containing basic personal information such as name, date of birth, and email. RegisteredUsers inherit all publicly accessible capabilities from User and can additionally perform all operations that create or modify domain data, such as recording and storing trips and submitting, confirming, correcting, or publishing path reports.
 \vspace{3mm}
 
-\noindent A Trip represents a single concrete activity performed by a specific RegisteredUser at a certain time. Each Trip contains information about the specific instants in which it began and ended, together with aggregate metrics such as total distance, average speed and total ascent. A RegisteredUser can record many trips over time, while each Trip is always recorded by exactly one RegisteredUser. This captures the idea that trips are personal, time-bounded experiences and constitute the primary source of motion and trajectory data within the system.
+\noindent A Trip represents a single concrete activity performed by a specific RegisteredUser at a certain time. Each Trip contains information about the specific instants in which it began and ended, together with aggregate metrics such as total distance, average speed and total ascent. A RegisteredUser can record many trips over time, while each Trip is always recorded by exactly one RegisteredUser. In this way, trips model personal, time-bounded rides and provide the main representation of how a cyclist moved during a specific activity.
 \vspace{3mm}
 
-\noindent The system also models a BikePath, which is a distinct concept from Trip. A BikePath represents a determined cycling route that exists independently of any individual user traversal. It is defined at infrastructure level and has a current status of type MaintenanceStatus, which summarizes its perceived quality or usability. A Trip may optionally be associated with one BikePath, meaning that a trip can follow at most one defined path when the user explicitly selects it or when the system infers the corresponding path from recorded motion data. Trips that do not correspond to any known or official bike path are still allowed and represented in the model. A BikePath, conversely, may be followed by many different trips.
+\noindent The system also models a BikePath, which is a distinct concept from Trip. A BikePath represents a determined cycling route that exists independently of any individual user traversal. It is defined at infrastructure level and has a current status of type MaintenanceStatus, which summarizes its perceived quality or usability. A Trip may optionally be associated with one BikePath. This models the case in which a ride is clearly recognised as following a particular cycling route, either because the user explicitly selects it or because the system infers a unique matching path from the recorded data. Trips that traverse streets not yet organised into a BikePath, or that do not clearly correspond to a single path, remain unassociated; they can still be used later as the basis for introducing a new BikePath through a PathReport. A BikePath, conversely, may be followed by many different trips.
 \vspace{3mm}
 
 \noindent The structure of the underlying street or trail network is modeled through the class StreetSegment. Each StreetSegment represents a physical portion of a specific street in a specific city, and is associated with a status of type MaintenanceStatus. A StreetSegment is defined by two or more Position instances, which represent the geometric shape of that segment. This reflects the idea that street segments are stable components of the built environment and can be shared by multiple paths.
@@ -80,7 +80,7 @@
 \noindent PathReports play a central role in introducing or enriching information about the cycling network. When a RegisteredUser describes a path that is not yet present in BBP, the corresponding BikePath (and any missing StreetSegments it uses) is conceptually created before the PathReport is linked to it. In this way, the domain model maintains the invariant that every PathReport always refers to an existing BikePath, regardless of whether that path already existed or was introduced as part of the reporting action.
 \vspace{3mm}
 
-\noindent To capture fine-grained feedback at the level of individual streets, the system includes the class StreetSegmentReport. A PathReport is composed of zero or more StreetSegmentReports, each referring to exactly one StreetSegment. Each StreetSegmentReport contains two attributes (from and to), used to identify the specific portion of the StreetSegment to which the report refers, and a status of type MaintenanceStatus, representing either automatically inferred information or explicit user assessment of that segment. This structure allows the system to introduce the corresponding StreetSegment in case it is not yet present in the model. The composition between PathReport and StreetSegmentReport expresses that segment-level evaluations do not exist independently of a PathReport in the domain.
+\noindent To capture fine-grained feedback at the level of individual streets, the system includes the class StreetSegmentReport. A PathReport is composed of zero or more StreetSegmentReports, each referring to exactly one StreetSegment. Each StreetSegmentReport contains two attributes (from and to), used to identify the specific portion of the StreetSegment to which the report refers, and a status of type MaintenanceStatus, representing either automatically inferred information or explicit user assessment of that segment. The from and to positions in a StreetSegmentReport are intended to locate the reported portion of the street in the underlying network, even when it is not yet represented as a StreetSegment. When this happens, these positions provide enough information to introduce the corresponding StreetSegment into the model. The composition between PathReport and StreetSegmentReport expresses that segment-level evaluations do not exist independently of a PathReport in the domain.
 \vspace{3mm}
 
 \noindent The model also includes the class Obstacle to represent physical obstacles that may be encountered along a StreetSegment. An Obstacle has a type, a description and a position, and is always located within exactly one StreetSegment. A StreetSegmentReport may refer to zero or more Obstacles, while each Obstacle may appear in zero or more StreetSegmentReports. This allows the system to reference the same physical obstacle across multiple reports or over time, distinguishing between the obstacle itself and the observations made about it. The type of an obstacle is expressed through the enumeration ObstacleType, which contains a controlled vocabulary for physical, persistent impediments such as potholes, surface damage, loose material, mud, standing water, ice or snow, debris, vegetation and an open category for any other relevant physical obstacle not captured by the predefined types.
@@ -105,13 +105,13 @@
     \label{fig:trip-state-diagram}
 \end{figure}
 
-\noindent The state machine models the life cycle of a Trip within the system. The initial state precedes any action. When the user initiates startRecording, the Trip enters the Recording state. In this state, the system collects motion data, such ad GPS, and sensors samples, and eventually retrieves weather samples from a third party weather service if the area is covered. In this state the user can also visualize live statistics about the trip.
+\noindent The state machine models the life cycle of a Trip within the system. The initial state precedes any action. When the user initiates startRecording, the Trip enters the Recording state. In this state, the system collects motion data, such as GPS and sensor samples, and eventually retrieves weather samples from a third-party weather service if the area is covered. In this state the user can also visualize live statistics about the trip.
 \vspace{3mm}
 
-\noindent When the user issues stopRecording, the Trip transitions to the Recorded state. In this state the trip has ended, and the user can visualize all the statistics that were collected during that activity. From the Recorded state two transitions are possible. The user may trigger deleteTrip, which removes the trip and brings the lifecycle to its final state. Alternatively, the user may issue saveTrip, which stores the trip permanently.
+\noindent When the user issues stopRecording, the Trip transitions to the Recorded state. In this state the trip has ended, and the user can visualize all the statistics that were collected during that activity.
 \vspace{3mm}
 
-\noindent When saveTrip occurs, the Trip moves to the Saved state. The user can now access it from his personal trip list and visualize all the data collected. From Saved, only one outgoing transition exists: the user may again issue deleteTrip, causing the Trip to reach the final state. Once a Trip reaches this terminal point, no further transitions are possible.
+\noindent From the Recorded state the user may issue saveTrip, which stores the trip permanently. Once in the Saved state, the Trip has completed its lifecycle: it remains available for later consultation, and no further state transitions occur.
 \vspace{3mm}
 
 
@@ -122,13 +122,13 @@
     \label{fig:bike-path-state-diagram}
 \end{figure}
 
-\noindent The state machine describes the lifecycle of a BikePath as it is created, updated through user contributions, and eventually marked as no longer reliable. The initial state leads to the Created state when the system receives the first PathReport referring to a previously unknown bike path. In the Created state the path has been introduced into the system, but only one report contributes to its definition.
+\noindent The state machine describes the lifecycle of a BikePath as it is created and updated through user contributions. The initial state leads to the Created state when the system receives the first PathReport referring to a previously unknown bike path. In the Created state the path has been introduced into the system, but only one report contributes to its definition.
 \vspace{3mm}
 
-\noindent When additional reports concerning the same path are received, the BikePath transitions from Created to Updated. In the Updated state the system consolidates multiple contributions and may refine the path structure or its assessed condition based on incoming information. The Updated state is not terminal: whenever further reports about the same path arrive, the state machine loops within Updated, capturing the idea that path information may evolve over time as more users provide feedback.
+\noindent When additional reports concerning the same path are received, the BikePath transitions from Created to Updated. In the Updated state the system consolidates multiple contributions and may refine the path structure or its assessed condition based on incoming information.
 \vspace{3mm}
 
-\noindent A BikePath may eventually become outdated or unreliable. When this event occurs, the BikePath enters the Deprecated state. From this state the only possible transition is to the final state, representing that the system no longer considers the path valid for future use or routing decisions. Once the BikePath reaches this terminal state, no further transitions or updates are allowed.
+\noindent The Updated state is not terminal: whenever further reports about the same path arrive, the state machine loops within Updated, capturing the idea that path information may evolve over time as more users provide feedback. Since no deletion or archival behaviour is modeled in the domain, Updated represents the stable long-term state of a BikePath, and no further transitions are defined.
 \vspace{3mm}
 
 
@@ -139,19 +139,19 @@
     \label{fig:path-report-state-diagram}
 \end{figure}
 
-\noindent The state machine describes the lifecycle of a PathReport from its creation to its eventual publication and termination. The initial state leads to the Generated state when the system creates a new report, either automatically or through user action. In the Generated state the report exists in its initial form, containing the basic information provided or inferred at creation time.
+\noindent The state machine describes the lifecycle of a PathReport from its creation to its eventual publication and termination. The initial state leads to the Draft state when the system creates a new report, either automatically or through user action. In the Draft state the report exists in its initial form, containing the basic information provided or inferred at creation time.
 \vspace{3mm}
 
-\noindent From Generated, two transitions are possible. The user may refine the report by adding or modifying segment-level information, which moves the PathReport to the Edited state. Alternatively, the user may confirm the automatically inferred information without performing any edits, which moves the report directly to the Confirmed state.
+\noindent From Draft, two transitions are possible. The user may refine the report by adding or modifying segment-level information, which moves the PathReport to the Edited state. Alternatively, the user may confirm the automatically inferred information without performing any edits, which moves the report directly to the Confirmed state.
 \vspace{3mm}
 
-\noindent In the Edited state the user may continue adjusting segment-level entries. The state machine allows changes to be saved, bringing the report back to the Generated state, or discarded, which also returns the report to Generated. In both cases the report is treated as newly generated after the user's modifications have been resolved.
+\noindent In the Edited state the user may continue adjusting segment-level entries. The state machine allows changes to be saved, bringing the report back to the Draft state, or discarded, which also returns the report to Draft. In both cases the report is treated as newly drafted after the user's modifications have been resolved.
 \vspace{3mm}
 
 \noindent Once the user is satisfied with the content of the report, they may confirm it. This moves the PathReport to the Confirmed state. A confirmed report represents information that the user acknowledges as correct and complete.
 \vspace{3mm}
 
-\noindent From the Confirmed state the user may proceed to publication, causing a transition to the Published state. A published report becomes part of the shared information used by the system to assess and score bike paths.
+\noindent From the Confirmed state the user may proceed to publication, causing a transition to the Published state. A published report becomes part of the shared information used by the system to assess and score bike paths. The user may also choose to not publish the report: this case is considered as a transition to the final state.
 \vspace{3mm}
 
 \noindent The Published state has a single outgoing transition to the final state. Once the PathReport reaches this terminal point, it is considered concluded and cannot be edited, confirmed or republished.
@@ -267,7 +267,16 @@ All users rely on a clear user interface and expect the information about path, 
     
     \item The GPS data provided by mobile devices is sufficiently accurate to reconstruct the followed path.
     
+    % manca la parte che dice che i dati sono sufficienti per rilevare buche e condizioni della strada. Possibile proposta:
+    %\item Significant patterns in sensor readings (e.g., repeated bumps) correlate with the presence of potholes or degrading road segments with a reasonable probability.
+
+    % lo scenario 6 dice: "BBP immediately notices it given his speed" riferendosi al fatto che Luca sta andando in bici, dunque dovremmo aggiungere anche questa DA:
+    %\item The typical speed profile of a cyclist is sufficiently distinguishable from walking or driving a car, so that BBP can reasonably infer when a user is biking based on speed and movement patterns.
+    
     \item An external meteorological service is available and can provide weather conditions, temperature, and wind speed for the geographic area and time of a recorded trip whenever such information is said to be ``available''.
+    
+    % altra assunzione che ci potrebbe stare sulla sincronizzazione temporale, anche se non ne vedo molto la necessità
+    % \item The time used by BBP and the time reported by mobile devices and the weather service are sufficiently synchronized to correctly associate trips, sensor readings and weather data.
     
     \item The map data (street names and layout) used by Best Bike Paths is available and reasonably accurate, so that streets specified manually by users can be matched to the map and reconstructed GPS paths can be projected onto the map.
     
@@ -277,6 +286,3 @@ All users rely on a clear user interface and expect the information about path, 
     
     \item Contributions about a given bike path from different Registered Users can be associated with the same physical path (for example, through geographic matching), so that the system can merge them as information about a single path.
 \end{enumerate}
-
-
-

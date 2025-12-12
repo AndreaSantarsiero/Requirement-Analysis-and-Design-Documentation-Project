@@ -1,1 +1,100 @@
 \chapter{Formal Analysis Using Alloy}
+
+\section{Objectives}
+
+\noindent The formal modeling activity is carried out using Alloy 6 and aims to validate the internal consistency of the system's conceptual design. The objective is not to reconstruct every operational detail of Best Bike Paths (BBP), but rather to verify that the core domain structures, relationships, and invariants described in the previous chapters give rise to coherent and meaningful configurations.  
+
+\noindent To this end, the Alloy model focuses on:
+\begin{itemize}
+    \item ensuring the structural soundness of bike paths, street segments, trips, reports, and obstacles;
+    \item representing the main functional scenarios (e.g., trip recording, manual and automatic reporting, publishing, ranking, merging), abstracting away low-level procedural details;
+    \item verifying the basic temporal behaviour of path reports through a simplified state machine (Draft → Confirmed → Published), encoded using Alloy's relational temporal operators;
+    \item checking key semantic properties of the domain through assertions, such as consistency between reports and paths, coherence of obstacles, validity of published information, and correctness of ranking or merging processes;
+    \item generating examples of small ``worlds'' that illustrate possible configurations of the system.
+\end{itemize}
+
+\noindent This formal analysis provides confidence that the domain assumptions and relationships defined in the RASD are not contradictory and that the main operations of the system can coexist without violating structural or temporal constraints.
+\vspace{5mm}
+
+
+
+\section{The Model}
+
+\subsection{Domain}
+
+\noindent The \textit{domain} module defines the structural backbone of the BBP system. It formalizes the main concepts of the application---users, trips, bike paths, street segments, obstacles, path reports, segment reports, and scoring---together with their relationships and key invariants.  
+
+\noindent In this model:
+\begin{itemize}
+    \item each \texttt{BikePath} may have zero or more associated \texttt{PathScore} instances, reflecting that scores depend on specified origin-destination pairs rather than being intrinsic to paths;
+    \item each \texttt{PathReport} includes a \texttt{status} attribute, whose evolution is constrained by a small temporal state machine (Draft → Confirmed → Published);
+    \item the temporal behaviour of reports is expressed through relational temporal operators (\texttt{always}, \texttt{once}, \texttt{eventually}), without introducing explicit time steps or full transition modeling.
+\end{itemize}
+
+\noindent Core structural facts ensure, among other things, that:
+\begin{itemize}
+    \item bike paths contain valid street segments;
+    \item street adjacency forms a consistent, undirected network;
+    \item segment reports refer only to segments belonging to the corresponding path;
+    \item obstacles mentioned in reports lie on the referenced street segment;
+    \item trips have exactly one owner and may refer to at most one bike path.
+\end{itemize}
+
+\noindent This module provides the static and temporal foundations upon which all scenarios and validations are built.
+\vspace{5mm}
+
+
+\subsection{Actions}
+
+\noindent The \textit{actions} module models high-level functional scenarios inspired by the use cases described earlier in the document. Rather than simulating procedural execution, each predicate captures a possible system configuration after a specific operation has occurred.  
+
+\noindent The modeled actions include:
+\begin{itemize}
+    \item recording a trip,
+    \item creating path reports manually or automatically,
+    \item correcting automatically acquired data,
+    \item publishing information (now represented through the \texttt{status} field rather than a separate \texttt{PublishedPathReport} type),
+    \item visualizing and ranking bike paths,
+    \item merging contributions from multiple users.
+\end{itemize}
+
+\noindent These scenarios allow Alloy to construct examples demonstrating whether the domain supports the intended functionalities and integrates them consistently with the report state machine.
+\vspace{5mm}
+
+
+\subsection{Assertions}
+
+\noindent The \textit{assertions} module formalizes key properties that the system must always satisfy. These assertions encode expectations from the domain and the functional requirements, such as:
+\begin{itemize}
+    \item structural correctness of paths, reports, and segment reports;
+    \item consistency between segment reports and the paths they describe;
+    \item validity of published path reports through their temporal status evolution;
+    \item correct behaviour in ranking and merging scenarios.
+\end{itemize}
+
+\noindent Each assertion is checked by Alloy to discover potential counterexamples. This helps ensure both the static integrity of the model and the temporal soundness of path report lifecycles.
+\vspace{5mm}
+
+
+\subsection{Main}
+
+\noindent The \textit{main} module serves as the entry point for executing the Alloy model. It imports all components of the specification and provides a set of \texttt{run} commands to explore individual scenarios, as well as a combined \texttt{FullSystemScenario} that requires multiple functional interactions to coexist.  
+
+\noindent This setup enables targeted validation (scenario by scenario) and holistic validation (an entire system snapshot), while remaining compatible with the temporal constraints embedded in the domain.
+\vspace{5mm}
+
+
+
+\section{Validation through the Model}
+
+\subsection{Instance of the Large Static World}
+
+\noindent A static instance generated by Alloy illustrates a complete snapshot of a possible BBP world, consisting of street segments, bike paths, users, trips, obstacles, and reports. This instance is used to validate whether the foundational domain relations are satisfiable under the constraints defined in the domain module. It provides confidence that the static structure of BBP is internally consistent and free from contradictions.
+\vspace{5mm}
+
+
+\subsection{Instance of the Example Dynamic World}
+
+\noindent A second instance showcases the dynamic aspects of the system by enabling Alloy to generate a configuration satisfying the \texttt{FullSystemScenario}. This world includes elements produced by multiple high-level actions: a recorded trip, a manual report, an automatically generated report, a corrected report, published information (via the \texttt{Published} status), computed scores, and a set of bike paths suitable for ranking or merging.  
+
+\noindent Such a dynamic instance demonstrates that the various functionalities of BBP can coexist in a single consistent model, validating both the structural constraints and the simplified state evolution of path reports.
