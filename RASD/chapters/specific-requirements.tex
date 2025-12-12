@@ -73,10 +73,47 @@
 \end{itemize}
         
         \subsection{Hardware Interfaces}
+        The system directly interacts with specific hardware components of the users mobile device. This is necessary in order to satisfy fundamental requirements of BBP, like path reconstruction, obstacles detections and path status assessments.
+        \begin{itemize}
+            \item \textbf{GPS:} the applications must use the devices GPS to collect positional data and reconstruct paths.
+            \item \textbf{Accelerometer and Gyroscope: } the application must use the devices accelerometer and gyroscope to detect movement and vibrations. This type of data is essential to asses a path status and the presence of obstacles.
+            \item \textbf{Network Interface Card (NIC): } the application must use the devices NIC to collect meteorological data from athird party service, share path reports, view shared paths and their status (TODO: altro da aggiungere? facciamo la lsita completa? per me sarebbe meglio)
+        \end{itemize}
         
         \subsection{Software Interfaces}
+        The BBP application has to interact with many software components and external services to guarantee to the user all it's functionalities.
+        \begin{itemize}
+            \item \textbf{Operation Systems: } the application must be compatible with major mobile operating systems, specifically:
+                    \begin{itemize}
+                        \item \textbf{iOS: } Version 18.0 and newer, including the latest stable release, iOS 19.
+                        \item \textbf{Android: } Version 14.0 and newer, including the latest stable release, Android 16.
+                    \end{itemize}
+            \item \textbf{External Meteorological Services: } the application must interact with the API of a third party meteorological service. This will allow BBP to retrieve real time meteorological information.
+            \item \textbf{Data Base Management System: } BBP's server must interact with a DBMS to persistently store and retrieve users profiles, their trips statistics, path reports and much more data.
+            % TODO: ora che ci penso la  mappa (di tutto il mondo) non è una cosa banale. Magari serve interfacciarsi alla API di un altro servizio esterno che ha le mappe? 
+        \end{itemize}
         
         \subsection{Communication Interfaces}
+        The system must support standard communication protocols in order to achieve reliable communication between the server, the clients and third party services.
+        \begin{itemize}
+            \item \textbf{Internet Connectivity: } The application must operate on standard mobile connections (4G/5G) and Wi-Fi networks, in order to grant the synchronization of data between the mobile app and the server.
+            \item \textbf{Secure Communication Protocols: } the communication between the mobile application and the server must be encrypted using the HTTPS protocol and TLS sessions, in order to protect users sensitive data during transmission.
+            \item The system shall not require users to install additional software to facilitate communication.
+        \end{itemize}
+            
+        \subsection{User Devices}
+        TELEFONO E BASTA LOL
+        %The system is specifically designed to be used in mobile systems, %this is due to the nature of the activity it tracks. For this %reason the BBP application must be supported by smartphones
+        % boooooooh, un po' corto e self explainatory
+
+        \subsection{Hosting Infrastructure}
+        The system must be deployed on an infrastructure capable of:
+        \begin{itemize}
+            \item \textbf{Data Elaboration: } the server must be able to elaborate raw sensor data to detect obstacles and assess paths statuses, merge conflicting path reports from different users and calculate paths scores. 
+            \item \textbf{Data Storage: } the server must provide sufficient storage in order to persistently save trip data, path reports and the growing inventory of bike paths.
+        \end{itemize}
+        The hosting infrastructure must be scalable to account for possible growth in usage of BBP, while also maintaining  service availability.
+        
 
     \newpage
     
