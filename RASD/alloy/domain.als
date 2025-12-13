@@ -132,6 +132,13 @@ fact PathReportsAreConsistentWithPaths {
 }
 
 
+// Bidirectional association between PathReport and StreetSegmentReport
+fact PathReportStreetSegmentReportBidirectional {
+  all pr: PathReport, sr: StreetSegmentReport |
+    (sr in pr.segmentReports) iff (sr.report = pr)
+}
+
+
 fact NoDuplicateStreetSegmentReportsPerPathReport {
   // no two StreetSegmentReports of the same PathReport can refer to the same StreetSegment
   all pr: PathReport, s: StreetSegment | lone { sr: pr.segmentReports | sr.segment = s }

@@ -101,6 +101,7 @@ pred ConfirmedWithDetectedPathNotPublishedScenario {
 pred TripAssociatedToBikePathAPosterioriScenario {
   some t: Trip, pr: PathReport |
     pr.relatedTrip = t
+    and pr.author = t.owner
     and no t.path
 
     // The report is eventually published and at that time it has an associated BikePath

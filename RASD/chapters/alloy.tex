@@ -32,7 +32,7 @@
     \item If a report is Confirmed and already has a detected/assigned BikePath, then the segment reports are also required to be compatible with that path.
 \end{itemize}
 
-\noindent Obstacles are modeled as physical entities with a type and a location. A StreetSegmentReport may mention zero or more obstacles. Coherence between an obstacle and the segment it is reported on is required only for Published reports: if the report is published, every obstacle referenced in a segment report must be located on the same segment. This reflects the idea that before publication, data may still be incomplete, incorrect, or subject to review.
+\noindent Obstacles are modeled as physical entities with a type and a location. A StreetSegmentReport may mention zero or more obstacles. Coherence between an obstacle and the segment it is reported on is required only for Published reports: if the report is published, every obstacle referenced in a segment report must be located on the same segment. This reflects the idea that before publication, data may still be incomplete, incorrect, or subject to review and that new obstacles may still be introduced into the system and associated with the appropriate street segment.
 
 \noindent Finally, the report lifecycle is modeled through a temporal fact enforcing monotonic status evolution: a report can move from Draft to Confirmed, and from Confirmed to Published, and once Published it remains Published. We also require that publication is meaningful: if a report becomes Published, then at that time it has a non-null associated BikePath. Additionally, the model includes the domain-level constraint that, within the same path report, two segment reports cannot refer to the same street segment.
 \vspace{5mm}

@@ -7,7 +7,7 @@ open assertions
 
 
 
---- Example runs for individual scenarios ---
+// --- Example runs for individual scenarios ---
 
 run RecordTripScenario for 5 but 8 Int
 
@@ -15,7 +15,7 @@ run PathReportingScenario for 5 but 8 Int
 
 run SomeReportIsTripBasedScenario for 5 but 8 Int
 
-run CheckAndCorrectInformationScenario for 5 but 8 Int
+run CheckAndCorrectPathReportScenario for 5 but 8 Int
 
 run PublishPathInformationScenario for 5 but 8 Int
 
@@ -31,7 +31,7 @@ run MergeMultiUserInformationScenario for 6 but 8 Int
 
 
 
---- Full system scenario ---
+// --- Full system scenario ---
 
 // Generate a richer instance where all the main scenarios are required to hold at the same time
 run FullSystemScenario for 8 but 8 Int
