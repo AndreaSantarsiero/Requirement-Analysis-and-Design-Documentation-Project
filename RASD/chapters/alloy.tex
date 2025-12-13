@@ -1,9 +1,10 @@
 \chapter{Formal Analysis Using Alloy}
 \section{Objectives}
 
-\noindent The formal modeling activity is carried out using Alloy 6 and aims to validate the internal consistency of the system's conceptual design. The goal is not to reconstruct every operational detail of Best Bike Paths (BBP), but to verify that the domain concepts and invariants described in the RASD admit coherent configurations and do not introduce contradictions.
+\noindent The formal modeling activity is carried out using Alloy 6 and aims to validate the internal consistency of the system's conceptual design. The goal is not to reconstruct every operational detail of Best Bike Paths, but to verify that the domain concepts and invariants described in this document admit coherent configurations and do not introduce contradictions.
+\vspace{3mm}
 
-\noindent In particular, the Alloy model is used to (i) validate the core structure of the domain (paths, segments, trips, reports, obstacles), (ii) represent key functional situations through high-level scenarios, and (iii) check the temporal evolution of path reports through a simplified state machine (Draft $\rightarrow$ Confirmed $\rightarrow$ Published), encoded using Alloy's temporal operators. The analysis also supports exploration: by generating small example instances, Alloy helps us understand whether the intended constraints are satisfiable and how different concepts can coexist in the same world.
+\noindent In particular, the Alloy model is used to validate the core structure of the domain, represent key functional situations through high-level scenarios and check the temporal evolution of path reports through a simplified state machine. The analysis also supports exploration: by generating small example instances, Alloy helps us understand whether the intended constraints are satisfiable and how different concepts can coexist in the same world.
 \vspace{5mm}
 
 
@@ -11,28 +12,29 @@
 \section{The Model}
 \subsection{Domain}
 
-\noindent The \textit{domain} module provides the structural backbone of BBP. It introduces the key domain entities (Users, Trips, BikePaths, StreetSegments, PathReports, StreetSegmentReports, Obstacles, PathScores) and the relationships among them. The model is deliberately abstract: it does not represent low-level data such as GPS samples, weather samples, or detailed statistics, because the purpose of the formalization is to validate the conceptual consistency of the domain and of the report lifecycle.
+\noindent The \textit{domain} module provides the structural backbone of BBP. It introduces the key domain entities and the relationships among them. The model is deliberately abstract: it does not represent low-level data such as GPS samples, weather samples, or detailed statistics, because the purpose of the formalization is to validate the conceptual consistency of the domain and of the report lifecycle.
+\vspace{3mm}
 
-\noindent Users are represented through an abstract \texttt{User} type and two specializations, \texttt{RegisteredUser} and \texttt{UnregisteredUser}. Unregistered users are modeled explicitly to preserve the domain distinction, but they do not participate in the relations that create or modify domain data.
+\noindent Users are represented through an abstract User type and two specializations, RegisteredUser and UnregisteredUser. Unregistered users are modeled explicitly to preserve the domain distinction, but they do not participate in the relations that create or modify domain data.
 
-\noindent The road network is modeled with \texttt{StreetSegment}. Each segment has a \texttt{status} (enumeration \texttt{MaintenanceStatus}) and an adjacency relation \texttt{connectedTo}. We assume adjacency is undirected and irreflexive, so it behaves like a symmetric graph without self-loops.
+\noindent The road network is modeled with StreetSegment. Each segment has a status and an adjacency relation connectedTo. We assume adjacency is undirected and irreflexive, so it behaves like a symmetric graph without self-loops.
 
-\noindent A \texttt{BikePath} is a collection of one or more street segments. Scores are modeled through \texttt{PathScore}: we keep a separate class to highlight that scores are computed values. Since Alloy only supports integers natively, the score is abstracted as an \texttt{Int}. This is sufficient for reasoning about comparisons and rankings, which is what matters in the requirements.
+\noindent A BikePath is a collection of one or more street segments. Scores are modeled through PathScore: we keep a separate class to highlight that scores are computed values. Since Alloy only supports integers natively, the score is abstracted as an Int. This is sufficient for reasoning about comparisons and rankings, which is what matters in the requirements.
 
-\noindent Trips are represented through \texttt{Trip}. Each trip has exactly one owner (\texttt{RegisteredUser}). The association between a trip and a bike path is optional and modeled as \texttt{var path: lone BikePath}: this reflects the fact that a trip may initially have no recognized bike path, but later it can be associated to a newly created (or detected) bike path, e.g., after a related report becomes public and the system consolidates the route into the inventory. We also assume that whenever a trip is associated with a bike path, that bike path exists in the model.
+\noindent Trips are represented through Trip. Each trip has exactly one owner (RegisteredUser). The association between a trip and a bike path is optional and may vary: this reflects the fact that a trip may initially have no recognized bike path, but later it can be associated to a newly created (or detected) bike path. We also assume that whenever a trip is associated with a bike path, that bike path exists in the model.
 
-\noindent Reporting is captured through \texttt{PathReport}, which has an author, an optional related trip, a set of \texttt{StreetSegmentReport}, and a \texttt{status} evolving over time. Importantly, \texttt{PathReport} has a \texttt{var path: lone BikePath}: during Draft/Confirmed phases, the report may still describe a route that is not yet represented as a \texttt{BikePath} in the inventory. The model therefore distinguishes clearly between \emph{draft-like information} (which may be incomplete or not yet linked to the shared representation) and \emph{published information} (which must be fully consistent with the shared domain).
+\noindent Reporting is captured through PathReport, which has an author, an optional related trip, a set of StreetSegmentReport, and a status evolving over time. Importantly, PathReport has also a variable asttribute BikePath: during Draft/Confirmed phases, the report may still describe a route that is not yet represented as a BikePath in the inventory. The model therefore distinguishes clearly between draft-like information, which may be incomplete or not yet linked to the shared representation, and published information, which must be fully consistent with the shared domain.
 
 \noindent This design choice leads to a key modeling assumption: \textbf{inconsistencies are tolerated in Draft (and partially in Confirmed)}, while \textbf{Published reports must satisfy stricter structural constraints}. Concretely:
 \begin{itemize}
-    \item If a report is \texttt{Confirmed}, we only require that it contains at least one \texttt{StreetSegmentReport}. We intentionally do not force full correctness, because confirmation in our model represents user approval rather than a system-level guarantee of consistency.
-    \item If a report is \texttt{Published}, then it must be associated with a \texttt{BikePath} and contain at least one \texttt{StreetSegmentReport}, and each segment report must refer to a segment that belongs to that bike path.
-    \item If a report is \texttt{Confirmed} and already has a detected/assigned \texttt{BikePath}, then the segment reports are also required to be compatible with that path.
+    \item If a report is Confirmed, we only require that it contains at least one StreetSegmentReport. We intentionally do not force full correctness, because confirmation in our model represents user approval rather than a system-level guarantee of consistency.
+    \item If a report is Published, then it must be associated with a BikePath and contain at least one StreetSegmentReport, and each segment report must refer to a segment that belongs to that bike path.
+    \item If a report is Confirmed and already has a detected/assigned BikePath, then the segment reports are also required to be compatible with that path.
 \end{itemize}
 
-\noindent Obstacles are modeled as physical entities (\texttt{Obstacle}) with a type (\texttt{ObstacleType}) and a location (\texttt{locatedOn: one StreetSegment}). A \texttt{StreetSegmentReport} may mention zero or more obstacles. Coherence between an obstacle and the segment it is reported on is required only for \texttt{Published} reports: if the report is published, every obstacle referenced in a segment report must be located on the same segment. This reflects the idea that before publication, data may still be incomplete, incorrect, or subject to review.
+\noindent Obstacles are modeled as physical entities with a type and a location. A StreetSegmentReport may mention zero or more obstacles. Coherence between an obstacle and the segment it is reported on is required only for Published reports: if the report is published, every obstacle referenced in a segment report must be located on the same segment. This reflects the idea that before publication, data may still be incomplete, incorrect, or subject to review.
 
-\noindent Finally, the report lifecycle is modeled through a temporal fact enforcing monotonic status evolution: a report can move from Draft to Confirmed, and from Confirmed to Published, and once Published it remains Published. We also require that publication is meaningful: if a report becomes Published, then at that time it has a non-null associated \texttt{BikePath}. Additionally, the model includes the domain-level constraint that, within the same path report, two segment reports cannot refer to the same street segment (no duplicates).
+\noindent Finally, the report lifecycle is modeled through a temporal fact enforcing monotonic status evolution: a report can move from Draft to Confirmed, and from Confirmed to Published, and once Published it remains Published. We also require that publication is meaningful: if a report becomes Published, then at that time it has a non-null associated BikePath. Additionally, the model includes the domain-level constraint that, within the same path report, two segment reports cannot refer to the same street segment.
 \vspace{5mm}
 
 \lstinputlisting[caption={domain.als},label={lst:domain}]{alloy/domain.als}
@@ -41,11 +43,13 @@
 
 \subsection{Actions}
 
-\noindent The \textit{actions} module captures high-level functional scenarios as Alloy predicates. Each predicate describes a \emph{possible configuration} of the domain that corresponds to a relevant situation in BBP. The intent is not to simulate detailed sequences of UI interactions, but to express the existence of states that are compatible with the requirements and with the temporal evolution of reports.
+\noindent The \textit{actions} module captures high-level functional scenarios as Alloy predicates. Each predicate describes a possible configuration of the domain that corresponds to a relevant situation in BBP. The intent is not to simulate detailed sequences of UI interactions, but to express the existence of states that are compatible with the requirements and with the temporal evolution of reports.
+\vspace{3mm}
 
-\noindent The scenarios cover both isolated functionalities and combined behaviours. For example, we model that trips can be recorded by registered users; that registered users can create path reports (with segment-level data) either with or without an associated trip; that a trip-based report can evolve from Draft to Confirmed (representing the checking/correction step); that confirmed reports can eventually become published; and that publication can have effects on the shared inventory (e.g., enabling aggregation or allowing trip-to-path association later).
+\noindent The scenarios cover both isolated functionalities and combined behaviours. For example, we model that trips can be recorded by registered users; that registered users can create path reports either with or without an associated trip; that a trip-based report can evolve from Draft to Confirmed (representing the checking/correction step); that confirmed reports can eventually become published; and that publication can have effects on the shared inventory (e.g., enabling aggregation or allowing trip-to-path association later).
+\vspace{3mm}
 
-\noindent The actions module also contains scenarios aimed at coverage: at least one trip-based report exists; at least one published report mentions an obstacle; at least one confirmed report has a detected path but never gets published; and a scenario where a trip becomes associated to a bike path \emph{a posteriori} when a related report becomes public. This last scenario is intentionally expressed in a causal way: the trip starts without a path, the report becomes published and acquires a bike path, and at the publication transition the trip is associated to that same bike path.
+\noindent The actions module also contains scenarios aimed at coverage: at least one trip-based report exists; at least one published report mentions an obstacle; at least one confirmed report has a detected path but never gets published; and a scenario where a trip becomes associated to a bike path a posteriori when a related report becomes public. This last scenario is intentionally expressed in a causal way: the trip starts without a path, the report becomes published and acquires a bike path, and at the publication transition the trip is associated to that same bike path.
 \vspace{5mm}
 
 \lstinputlisting[caption={actions.als},label={lst:actions}]{alloy/actions.als}
@@ -54,7 +58,8 @@
 
 \subsection{Assertions}
 
-\noindent The \textit{assertions} module encodes properties that we expect the model to satisfy. Some assertions restate domain facts (to make invariants explicit), while others connect action scenarios to expected semantic outcomes. Importantly, assertions are aligned with the chosen abstraction level: they do not force Draft reports to be fully consistent, and they check stronger invariants only when the report is Published (or when a Confirmed report already has a detected bike path).
+\noindent The \textit{assertions} module encodes properties that we expect the model to satisfy. Some assertions restate domain facts, while others connect action scenarios to expected semantic outcomes. Importantly, assertions are aligned with the chosen abstraction level: they do not force Draft reports to be fully consistent, and they check stronger invariants only when the report is Published (or when a Confirmed report already has a detected bike path).
+\vspace{3mm}
 
 \noindent For example, we check that bike paths are well-formed and scores are associated correctly; that trips always have a single owner and an optional path; that street adjacency is symmetric and irreflexive; that published reports contain segment reports compatible with their bike path; that obstacles referenced by published segment reports are coherent with the segment they are reported on; and that in the ranking scenario there exist at least two candidate paths with exactly one score each, pairwise different scores, and a uniquely best path.
 \vspace{5mm}
@@ -65,9 +70,9 @@
 
 \subsection{Main}
 
-\noindent The \textit{main} module serves as the entry point of the Alloy project. It imports the domain, actions, and assertions modules and provides \texttt{run} commands to explore individual scenarios, as well as a \texttt{run} on \texttt{FullSystemScenario} to generate a richer world in which multiple functionalities coexist.
+\noindent The \textit{main} module serves as the entry point of the Alloy project. It imports the domain, actions, and assertions modules and provides run commands to explore individual scenarios, as well as a run on FullSystemScenario to generate a richer world in which multiple functionalities coexist.
 
-\noindent The scopes are kept small to make exploration feasible and readable, but large enough to allow non-trivial structures (e.g., multiple bike paths, multiple reports, obstacles, and distinct scores). This setup supports both targeted debugging (scenario by scenario) and holistic validation through a combined snapshot.
+\noindent The scopes are kept small to make exploration feasible and readable, but large enough to allow non-trivial structures. This setup supports both targeted debugging (scenario by scenario) and holistic validation through a combined snapshot.
 \vspace{5mm}
 
 \lstinputlisting[caption={main.als},label={lst:main}]{alloy/main.als}
