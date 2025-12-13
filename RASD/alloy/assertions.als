@@ -20,7 +20,7 @@ assert TripsHaveSingleOwnerAndOptionalPath {
     and (no t.path or t.path in BikePath)
 }
 
-// Street adjacency represents an undirected, irreflexive relation.
+// Street adjacency represents an undirected, irreflexive relation
 assert StreetAdjacencyIsWellFormed {
   all s: StreetSegment | s not in s.connectedTo
   all s, t: StreetSegment | s in t.connectedTo iff t in s.connectedTo
@@ -43,8 +43,8 @@ assert PathReportStatusImpliesMinimalWellFormedness {
     and (pr.status = Published implies some pr.path and some pr.segmentReports)
 }
 
-// SegmentReports refer only to path segments when the report is Published or Confirmed with a detected path
-assert SegmentReportsReferOnlyToPathSegmentsWhenRequired {
+// SegmentReports refer to path segments when the report is Published or Confirmed with a detected path
+assert SegmentReportsReferToPathSegmentsWhenRequired {
   all sr: StreetSegmentReport |
     (sr.report.status = Published implies sr.segment in sr.report.path.segments)
     and ((sr.report.status = Confirmed and some sr.report.path) implies
@@ -57,13 +57,13 @@ assert NoDuplicateStreetSegmentReportsPerPathReportHolds {
     lone { sr: pr.segmentReports | sr.segment = s }
 }
 
-// Obstacles coherence is required only for Published reports (we're alowing errors and new obstacles in Draft/Confirmed)
+// Obstacles coherence is required only for Published reports (we allow errors and new obstacles in Draft/Confirmed)
 assert ObstaclesConsistentWithSegmentsWhenPublished {
   all sr: StreetSegmentReport, o: sr.obstacles |
     (sr.report.status = Published implies o.locatedOn = sr.segment)
 }
 
-// If a report is based on a Trip and the report is Published, then the Trip path (if any) must match the report path
+// If a report is based on a Trip and the report is Published, then the Trip path must match the report path
 assert ReportsBasedOnTripsMatchPathsWhenPublished {
   all pr: PathReport |
     (pr.status = Published and some pr.relatedTrip and some pr.relatedTrip.path)
@@ -112,7 +112,7 @@ check StreetAdjacencyIsWellFormed for 5 but 8 Int
 
 check PathReportsHaveSingleAuthor for 5 but 8 Int
 check PathReportStatusImpliesMinimalWellFormedness for 5 but 8 Int
-check SegmentReportsReferOnlyToPathSegmentsWhenRequired for 5 but 8 Int
+check SegmentReportsReferToPathSegmentsWhenRequired for 5 but 8 Int
 check NoDuplicateStreetSegmentReportsPerPathReportHolds for 5 but 8 Int
 check ObstaclesConsistentWithSegmentsWhenPublished for 5 but 8 Int
 check ReportsBasedOnTripsMatchPathsWhenPublished for 5 but 8 Int

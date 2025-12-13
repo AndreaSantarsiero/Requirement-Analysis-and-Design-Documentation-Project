@@ -31,7 +31,10 @@ pred PathReportingScenario {
 }
 
 
-// 3. Coverage: at least one trip-based path report exists
+
+// 3. Path reporting based on a Trip
+//
+// Scenario corresponding to the creation of a path report based on a Trip by a Registered User
 pred SomeReportIsTripBasedScenario {
   some u: RegisteredUser, t: Trip, pr: PathReport |
     t.owner = u
@@ -42,14 +45,12 @@ pred SomeReportIsTripBasedScenario {
 
 
 
-
-// 4. Checking and correcting acquired information
+// 4. Checking, correcting and confirming a path report
 //
-// Scenario in which a Registered User reviews and corrects information previously acquired for a given path
-pred CheckAndCorrectInformationScenario {
+// Scenario in which a Registered User checks, corrects and confirms information previously submitted in a draft path report
+pred CheckAndCorrectPathReportScenario {
   some pr: PathReport |
-    some pr.relatedTrip
-    and pr.author = pr.relatedTrip.owner
+    (no pr.relatedTrip or pr.author = pr.relatedTrip.owner)
     and pr.status = Draft
     and eventually (pr.status = Confirmed)
     and some pr.segmentReports
@@ -71,9 +72,7 @@ pred PublishPathInformationScenario {
 
 // 6. Published report with a coherent obstacle
 //
-// Objective: ensure that at least one Obstacle is reported in a Published report.
-// Coherence is enforced by domain facts: if the report is Published, then for every
-// obstacle mentioned in a StreetSegmentReport we must have o.locatedOn = sr.segment.
+// Scenario in which at least one Obstacle is reported in a Published report
 pred PublishedReportWithObstacleScenario {
   some pr: PathReport, sr: StreetSegmentReport |
     pr.status = Published
@@ -148,7 +147,6 @@ pred VisualizeAndRankPathsScenario {
 // 10. Merging multi-user information about the same path
 //
 // Scenario in which the system merges contributions from multiple Registered Users about the same BikePath
-// We capture the idea that at least two distinct PathReports exist for the same path with possibly differing segment-level assessments
 pred MergeMultiUserInformationScenario {
   some p: BikePath |
     some disj pr1, pr2: PathReport |
@@ -161,7 +159,7 @@ pred MergeMultiUserInformationScenario {
       and some pr2.segmentReports
       // The system will conceptually aggregate this information into
       // a coherent view of the path; the precise aggregation logic
-      // is captured in assertions rather than in this structural scenario.
+      // is captured in assertions rather than in this structural scenario
 }
 
 
@@ -172,7 +170,7 @@ pred FullSystemScenario {
   RecordTripScenario
   and PathReportingScenario
   and SomeReportIsTripBasedScenario
-  and CheckAndCorrectInformationScenario
+  and CheckAndCorrectPathReportScenario
   and PublishPathInformationScenario
   and PublishedReportWithObstacleScenario
   and ConfirmedWithDetectedPathNotPublishedScenario
