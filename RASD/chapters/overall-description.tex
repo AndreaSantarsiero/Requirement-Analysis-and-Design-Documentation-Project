@@ -165,28 +165,34 @@ The Best Bike Paths (BBP) system supports cyclists in recording their trips and 
 \begin{itemize}
 
     \item \textbf{User Registration and Trip History} \\
-    Unregistered Users can register as Registered Users to access advanced functionalities such as trip recording and contribution of path information. The system maintains a personal history of recorded trips for each Registered User, enabling them to keep track of their cycling activities over time.
+    Unregistered Users can register and login as Registered Users to access advanced functionalities such as trip recording and contribution of path information. The system maintains a personal history of recorded trips for each Registered User, enabling them to keep track of their cycling activities over time.
 
     \item \textbf{Trip Recording and Performance Statistics} \\
-    Registered Users can record their bike trips through the application. During trip recording, BBP collects the data needed to compute performance metrics (such as total distance and average speed). Once a trip is stored, the system computes and presents statistics for that trip, allowing users to analyze their cycling performance.
+    Registered Users can record their bike trips through the application. During trip recording, BBP collects GPS and sensors data. Thourgh sensor data the system computes live statistics. When the trip is stored, the system computes and presents overall statistics for that trip, allowing users to analyze their cycling performance. The system also present a map of the followed route.
 
     \item \textbf{Meteorological Enrichment of Trips} \\
-    When meteorological information is available for the time and area of a recorded trip, BBP retrieves those data from an external service. This information is associated with the trip so that users can review their activities together with the corresponding weather context.
+    When meteorological information is available for the time and area of a recorded trip, BBP retrieves those data from an external service and displays them live. When the trip is stored the weather data are associated with the trip so that users can review their activities together with the corresponding weather context.
 
     \item \textbf{Manual Path Information Entry} \\
-    Registered Users can manually insert information about bike paths. In manual mode, users specify the streets that make up a path, indicate the overall status of the path, and report any relevant obstacles such as potholes. This information contributes to the description of bike paths in the system.
-
+    Registered Users can manually insert information about bike paths. In manual mode, users specify the streets that make up a path, their status and possibly the presence of obstacles. The system determines overall status and stores information.
+    
     \item \textbf{Automatic Path and Obstacle Detection} \\
-    Registered Users can enable an automated mode in which BBP collects data from their mobile devices while they are biking. The system infers whether the user is biking based on their speed, records GPS data to reconstruct the followed path, and uses accelerometer and gyroscope readings to detect significant movements that may indicate potholes or other problems. Before this automatically acquired information is shared with others, the user is asked to confirm or correct it to reduce the impact of false positives.
+    Registered Users can enable automated mode in which BBP collects data from their mobile devices while they are biking. The system infers whether the user is biking based on their speed, records GPS data to reconstruct the followed path, and uses accelerometer and gyroscope readings to detect significant movements that may indicate potholes or other problems. 
+
+    \item \textbf{Validation of Automatically Collected Information} \\
+    Information about bike paths and obstacles that is automatically collected by BBP is subject to a validation step before it can be published. Registered Users can review the paths and events detected during their trips, confirm their correctness, edit details if necessary, or discard inaccurate information. Only validated information can be marked as publishable and shared with the community.
+
+    \item \textbf{Editing and Updating Bike Path Information} \\
+    Registered Users can edit previously inserted or collected bike path information, whether created manually or automatically. Users may update the status of a path, modify associated attributes such as obstacles or conditions, or refine the set of streets that compose the path. Edits can't be performed on yet to check paths or already publlished paths.
 
     \item \textbf{Publishing Path Information for the Community} \\
-    Information about bike paths collected either manually or automatically (and subsequently confirmed) can be published by its owner. Only published information is included in the inventory of bike paths accessible to the community. In this way, Registered Users can decide which of their contributions are shared with other users of the system.
+    Information about bike paths collected either manually or automatically (and subsequently confirmed) can be published by the related Registered User. Only published information is included in the inventory of bike paths accessible to the community. In this way, Registered Users can decide which of their contributions are shared with other users of the system.
 
     \item \textbf{Route Planning and Map Visualisation} \\
-    Users can specify an origin and a destination for an intended trip and ask BBP to display bike paths between these two points. The system visualises the available paths on a map so that users can inspect them and choose the one that best suits their needs.
+    Users can specify an origin and a destination for an intended biking activity and ask BBP to display bike paths between these two points. The system visualises the available paths on a map so that users can inspect them and choose the one that best suits their needs.
 
     \item \textbf{Path Scoring and Ranking} \\
-    When multiple bike paths exist between a given origin and destination, BBP computes a score for each path. The score takes into account the status of the path and how effective it is in letting the user reach the destination from the chosen origin. Paths are then presented in order of their score, helping users identify the most suitable alternatives.
+    When multiple bike paths exist between a given origin and destination, BBP computes a score for each path. The score takes into account the status of the path and how effective it is in letting the User reach the destination from the chosen origin. Paths are then presented in order of their score, helping Users identify the most suitable alternatives.
 
     \item \textbf{Aggregation of Path Information from Multiple Users} \\
     When BBP receives publishable information about the same bike path from multiple Registered Users, it merges these contributions into a single, aggregated description. In doing so, the system considers the freshness of each piece of information and the number of contributions that confirm the same data. This aggregation mechanism allows BBP to maintain a coherent and up-to-date view of bike path conditions, even in the presence of differing user reports.
@@ -196,35 +202,43 @@ The Best Bike Paths (BBP) system supports cyclists in recording their trips and 
 \begin{enumerate}[label=\textbf{[R\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
     \item Upon request, the system shall allow an Unregistered User to register as a Registered User by creating a personal account.
     
-    \item Upon request, the system shall allow a Registered User to authenticate and access the functionalities reserved to Registered Users.
+    \item Upon request, the system shall allow an Unregistered User who already created an account, to login and access the functionalities reserved to Registered Users.
     
     \item Upon request, the system shall allow a Registered User to start the recording of one of their bike trips.
 
     \item Upon request, the system shall allow a Registered User to stop the recording of one of their bike trips.
 
+    \item Whenever a recording is started, the system shall compute and make available to its owner live statistics, including the total distance covered and the average speed.
+
+    \item Whenever a recording is started, if available for the time and geographic area of the trip, the system should retrieve meteorological data from an external meteorological service and display them live.
+
     \item Whenever a recording is stopped, the system should store the recorded trip in the Registered User personal history.
     
     \item Whenever a trip is stored, the system shall compute and make available to its owner statistics about that trip, including the total distance covered and the average speed.
 
-    \item Whenever meteorological information is available for the time and geographic area of a recorded trip, the system should retrieve them from an external meteorological service.
+    \item Whenever a trip is stored, the system shall create and make available to its owner a map of the followed route of the trip.
     
     \item Whenever meteorological information is available for the time and geographic area of a recorded trip, the system should include them in the information of the recorded trip.
 
-    \item Upon request, the system shall allow a Registered User to view, for any of their recorded trips, the stored statistics and any associated meteorological information.
+    \item Upon request, the system shall allow a Registered User to view, for any of their recorded trips, the stored statistics, the map of the followed route and any associated meteorological information.
     
     \item Upon request, the system shall allow a Registered User to manually insert information about a bike path by specifying the streets that compose the path, their status, and the presence of relevant obstacles along the path.
-    
-    \item If activated, the system start an automated acquisition session in which the system collects data from the User’s mobile device while they are moving.
-    
-    \item During an automated acquisition session, the system shall infer whether the Registered User is biking on the basis of their speed.
-    
-    \item During an automated acquisition session in which the User is inferred to be biking, the system shall collect GPS data from the mobile device in order to reconstruct the bike path followed by the Registered User.
 
-    \item During an automated acquisition session in which trip recording is active, the system shall continuously collect from the Registered User’s device the data needed to compute trip performance metrics.
+    \item Whenever path information about a path is manually inserted, the system shall determine its overall status.
     
-    \item During an automated acquisition session in which the User is inferred to be biking, the system shall collect accelerometer and gyroscope data from the mobile device and derive from them indications of significant movements that suggest the presence of potholes or other problems along the path.
+    \item If automatic mode is activated, the system continuously collects data from the Registered User’s mobile device.
+    
+    \item If automatic mode is activated, the system shall infer whether the Registered User is biking on the basis of his speed.
+    
+    \item Whenever the automatic mode infers the Registered User is biking, the system shall collect GPS data from the mobile device in order to reconstruct the bike path followed by the Registered User.
+    
+    \item Whenever the automatic mode infers the Registered User is biking, the system shall collect accelerometer and gyroscope data from the mobile device and derive from them indications of significant movements that suggest the presence of potholes or other problems along the path.
+
+    \item Whenever the automatic mode infers the Registered User stopped biking, the system shall store information about the followed path, the status of its streets, and the presence of any obstacle on them.
     
     \item Whenever the system acquires bike path information and potential obstacles automatically, it shall require the corresponding Registered User to confirm, correct, or discard such information before it is eventually made available to other users.
+
+    \item Upon request, the system shall allow a Registered User to edit bike path information by modifying the status of the streets that compose the path, and adding or removing any relevant obstacle along them.
     
     \item Upon request, the system shall allow a Registered User to publish or refrain from publishing the bike path information they have provided (either manually inserted or automatically acquired and confirmed).
 
@@ -242,7 +256,7 @@ The Best Bike Paths (BBP) system supports cyclists in recording their trips and 
     
     \item When merging publishable information about a bike path from multiple Registered Users, the system shall take into account the freshness of each piece of information and the number of contributions that confirm the same characteristics of the path.
     
-    \item When merging conflicting publishable status information about the same bike path introduced within the same timeframe, the system shall select as the current aggregated status the one supported by the highest number of contributions, until newer information is provided.
+    \item When merging conflicting publishable status information about the same bike path introduced within the same time frame, the system shall select as the current aggregated status the one supported by the highest number of contributions, until newer information is provided.
 \end{enumerate}
 
 \section{User Characteristics}
@@ -250,35 +264,28 @@ The Best Bike Paths (BBP) system supports cyclists in recording their trips and 
 The Best Bike Paths (BBP) system is designed for two main categories of users:
 
 \begin{itemize}
-    \item \textbf{Registered Users}: Registered users are cyclists who want to keep track of their cycling activities by recording trips and viewing statistics, and who contribute to the community by inserting information about bike paths, their status, and obstacles. They typically use a mobile device (e.g., smartphone) while biking to let BBP automatically acquire GPS and motion data, and they later review and confirm the detected path information. Their technical proficiency is generally sufficient to use mobile applications, interact with maps, and manage basic account functions. They may interact with the system frequently, potentially at each ride.
+    \item \textbf{Registered Users}: Registered Uers are cyclists who want to keep track of their cycling activities by recording trips and viewing statistics, and who contribute to the community by inserting information about bike paths, their status, and obstacles. They use their smartphone while biking to let BBP automatically acquire GPS and motion data, and they later review and confirm the detected path information. Their technical proficiency is generally sufficient to use mobile applications, interact with maps, and manage basic account functions. They may interact with the system frequently, potentially at each ride.
     
-    \item \textbf{Unregistered Users}: Unregistered users are people interested in finding bike paths between an origin and a destination and in benefiting from the information collected by the community about path status and obstacles, without necessarily recording their own trips or contributing data. Their technical proficiency is generally sufficient to use mobile applications and interact with maps. Their interaction with the system is usually occasional and focused on browsing available bike paths.
+    \item \textbf{Unregistered Users}: Unregistered Users are people interested in finding bike paths between an origin and a destination and in benefiting from the information collected by the community about path status and obstacles, without necessarily recording their own trips or contributing data. Their technical proficiency is generally sufficient to use mobile applications and interact with maps. Their interaction with the system is usually occasional and focused on browsing available bike paths.
 \end{itemize}
 
-All users rely on a clear user interface and expect the information about path, their status and eventual obstacles to be understandable and usable for planning safe and comfortable bike trips.
+All Users rely on a clear user interface and expect the information about path, their status and eventual obstacles to be understandable and usable for planning safe and comfortable bike trips.
 
 
 \section{Assumptions, Dependencies, and Constraints}
 \subsection{Domain Assumptions}
 \begin{enumerate}[label=\textbf{[DA\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
-    \item Users access Best Bike Paths through devices (such as smartphones or computers) with a reliable connection to the Internet.
+    \item Users access Best Bike Paths through smartphones with a reliable connection to the Internet.
     
-    \item Registered Users who want to use automated trip and path acquisition carry a mobile device equipped with GPS, an accelerometer, and a gyroscope while biking.
+    \item Registered Users who want to use automated trip and path acquisition carry a smartphone equipped with GPS, an accelerometer, and a gyroscope while biking.
     
     \item The GPS data provided by mobile devices is sufficiently accurate to reconstruct the followed path.
-    
-    % manca la parte che dice che i dati sono sufficienti per rilevare buche e condizioni della strada. Possibile proposta:
-    %\item Significant patterns in sensor readings (e.g., repeated bumps) correlate with the presence of potholes or degrading road segments with a reasonable probability.
+  
+    \item Significant patterns in sensor readings (e.g., repeated bumps) are correlated with the presence of potholes or degrading road segments with a reasonable probability.
 
-    % lo scenario 6 dice: "BBP immediately notices it given his speed" riferendosi al fatto che Luca sta andando in bici, dunque dovremmo aggiungere anche questa DA:
-    %\item The typical speed profile of a cyclist is sufficiently distinguishable from walking or driving a car, so that BBP can reasonably infer when a user is biking based on speed and movement patterns.
+    \item The typical speed of a cyclist is sufficiently distinguishable from walking or driving a car, so that BBP can reasonably infer when a user is biking based on speed and movement patterns.
     
-    \item An external meteorological service is available and can provide weather conditions, temperature, and wind speed for the geographic area and time of a recorded trip whenever such information is said to be ``available''.
-    
-    % altra assunzione che ci potrebbe stare sulla sincronizzazione temporale, anche se non ne vedo molto la necessità
-    % \item The time used by BBP and the time reported by mobile devices and the weather service are sufficiently synchronized to correctly associate trips, sensor readings and weather data.
-    
-    \item The map data (street names and layout) used by Best Bike Paths is available and reasonably accurate, so that streets specified manually by users can be matched to the map and reconstructed GPS paths can be projected onto the map.
+    \item The map data (street names and layout) used by Best Bike Paths is available and reasonably accurate, so that streets specified manually by Registered Users can be matched to the map and reconstructed GPS paths can be projected onto the map.
     
     \item The notion of "bike path" used within Best Bike Paths corresponds to routes where either a proper bike track exists, or car traffic is rare and speed limits are compatible with the average speed of a bike.
     
