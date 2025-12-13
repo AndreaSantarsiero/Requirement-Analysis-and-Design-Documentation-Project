@@ -1,7 +1,6 @@
 module domain
 
 open util/integer
-open util/temporal
 
 
 
