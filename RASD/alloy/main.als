@@ -17,10 +17,8 @@ run SomeReportIsTripBasedScenario for 6 but 8 Int
 
 run CheckAndCorrectPathReportScenario for 6 but 8 Int
 
-// no instance found
 run PublishPathInformationScenario for 6 but 8 Int
 
-// no instance found
 run PublishedReportWithObstacleScenario for 6 but 8 Int
 
 run ConfirmedWithDetectedPathNotPublishedScenario for 6 but 8 Int
@@ -29,7 +27,6 @@ run TripAssociatedToBikePathAPosterioriScenario for 6 but 8 Int
 
 run VisualizeAndRankPathsScenario for 6 but 8 Int
 
-// no instance found
 run MergeMultiUserInformationScenario for 6 but 8 Int
 
 

@@ -62,21 +62,25 @@ pred CheckAndCorrectPathReportScenario {
 // Scenario in which a Registered User publishes a path report
 // Published reports are those that become visible to the whole community and can be used for aggregation and scoring
 pred PublishPathInformationScenario {
-  some pr: PathReport |
-    pr.status = Confirmed
-    and eventually (pr.status = Published)
+  eventually (
+    some pr: PathReport |
+      pr.status = Confirmed
+      and eventually (pr.status = Published)
+  )
 }
 
 
 
-// 6. Published report with a coherent obstacle
+// 6. Public report with an Obstacle
 //
 // Scenario in which at least one Obstacle is reported in a Published report
 pred PublishedReportWithObstacleScenario {
-  some pr: PathReport, sr: StreetSegmentReport |
-    pr.status = Published
-    and sr in pr.segmentReports
-    and some sr.obstacles
+  eventually (
+    some pr: PathReport, sr: StreetSegmentReport |
+      pr.status = Published
+      and sr in pr.segmentReports
+      and some sr.obstacles
+  )
 }
 
 
@@ -148,18 +152,20 @@ pred VisualizeAndRankPathsScenario {
 //
 // Scenario in which the system merges contributions from multiple Registered Users about the same BikePath
 pred MergeMultiUserInformationScenario {
-  some p: BikePath |
-    some disj pr1, pr2: PathReport |
-      pr1.path = p
-      and pr2.path = p
-      and pr1.author != pr2.author
-      and pr1.status = Published
-      and pr2.status = Published
-      and some pr1.segmentReports
-      and some pr2.segmentReports
-      // The system will conceptually aggregate this information into
-      // a coherent view of the path; the precise aggregation logic
-      // is captured in assertions rather than in this structural scenario
+  eventually (
+    some p: BikePath |
+      some disj pr1, pr2: PathReport |
+        pr1.path = p
+        and pr2.path = p
+        and pr1.author != pr2.author
+        and pr1.status = Published
+        and pr2.status = Published
+        and some pr1.segmentReports
+        and some pr2.segmentReports
+        // The system will conceptually aggregate this information into
+        // a coherent view of the path; the precise aggregation logic
+        // is captured in assertions rather than in this structural scenario
+  )
 }
 
 
