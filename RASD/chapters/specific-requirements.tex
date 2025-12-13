@@ -39,7 +39,7 @@
         \item \textbf{Personal Report List: } A section from which a Registered User can see all the path reports he did and potentially create new ones. It is composed of an interactive element and a page:
         \begin{itemize}
             \item \textbf{Create Report: } An interactive element that a Registered User can press in order to create a new path report, upon pressing it, he will be redirected to the Report Path Status page.
-            \item  \textbf{Single Personal Report: } A page relative to an already existing path report. The Registered User can either publish it, by pressing the 'publish' interactive element, or modify it, by pressing the 'modify' interactive element. Upon clicking the 'modify' interactive element the User will be redirected to the Report Path Status page.
+            \item  \textbf{Single Personal Report: } A page relative to an already existing path report. The Registered User can either publish it, by pressing the 'publish' interactive element, modify it, by pressing the 'modify' interactive element, or check the automatically collected information, if necessary, by pressing the 'check automatically collected information' interactive element. Upon clicking the 'modify' interactive element the User will be redirected to the Report Path Status page.
         \end{itemize}
     \end{itemize}
 
@@ -77,7 +77,7 @@
         \begin{itemize}
             \item \textbf{GPS:} the applications must use the devices GPS to collect positional data and reconstruct paths.
             \item \textbf{Accelerometer and Gyroscope: } the application must use the devices accelerometer and gyroscope to detect movement and vibrations. This type of data is essential to asses a path status and the presence of obstacles.
-            \item \textbf{Network Interface Card (NIC): } the application must use the devices NIC to collect meteorological data from athird party service, share path reports, view shared paths and their status (TODO: altro da aggiungere? facciamo la lsita completa? per me sarebbe meglio)
+            \item \textbf{Network Interface Card (NIC): } the application must use the devices NIC to collect meteorological data from a third party service, share path reports, view shared paths and their status and many more actions that require an internet connection.
         \end{itemize}
         
         \subsection{Software Interfaces}
@@ -102,9 +102,7 @@
         \end{itemize}
             
         \subsection{User Devices}
-        TELEFONO E BASTA LOL
-        %The system is specifically designed to be used in mobile systems, %this is due to the nature of the activity it tracks. For this %reason the BBP application must be supported by smartphones
-        % boooooooh, un po' corto e self explainatory
+        The system is specifically designed to be used in mobile systems, this is due to the nature of the activity it tracks and the fact that it needs to collect movement data. To fully support BBP functionalities the device must be equipped with an internet connection, a GPS, an accelerometer and a gyroscope.
 
         \subsection{Hosting Infrastructure}
         The system must be deployed on an infrastructure capable of:
