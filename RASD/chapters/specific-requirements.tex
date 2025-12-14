@@ -690,23 +690,72 @@ UC14 & G9 & R27, R28, R29, R30 & DA1, DA8, DA9 \\
 
         
     \section{Performance Requirements}
+    Given the real-time data acquisition and processing necessary to track the cycling activity, BBP must be able to adhere to strict performance benchmarks to ensure usability.
+
+    \begin{itemize}
+        \item \textbf{Real-Time Sensor Processing: }
+        when automatic mode is active, the mobile application must process accelerometer and gyroscope data within a sampling rate sufficient to detect sudden movements spikes, indicating obstacles and street conditions. For this reason the sampling rate must be lower than 0.1 seconds (higher than $10 Hz$)
+
+        \item \textbf{Location Tracking Accuracy: }
+        the system shall sample GPS data at a frequency that allows to accurately reconstruct the follows path with an error not greater than 10 meters. Considering a maximal speed of $30m/s$, the sampling rate must be lower than 0.34 seconds (higher than $2.9 Hz$)
+
+        \item \textbf{Response Time}
+        \begin{itemize}
+            \item Whenever a user interacts with the application the system must respond within 2 seconds. This constraint does not apply to rendering bike paths on the map.
+            \item Rendering bike paths on the map after a search query must take no longer than 5 seconds.
+        \end{itemize}
+
+        \item \textbf{Path Merging Efficiency: }
+        The system must execute the merging algorithm (TODO: nome corretto? non mi ricordo) periodically. When a user requests path information, the system must retrieve the most recent aggregated results within a latency of 2 seconds.
+
+        \item \textbf{System Capacity: } The system must support concurrent data uploads from at least 100.000 users simultaneously during peak hours without degrading service performances.
+
+        \item \textbf{Battery Consumption: } The application must optimize the usage of sensors in order to ensure that a 1 hour trip does not consume more than 30\% of the batter of an average modern smartphone (TODO: devo essere più preciso?).
+    
+    \end{itemize}
     
     \section{Design Constraints}
     
         \subsection{Standards Compliance}
+        The system must adhere to the following standards to ensure legality and accessibility:
+        \begin{itemize}
+            \item \textbf{GDPR (General Data Protection Regulation): } given the fact that the system collects precise location data it must comply to GDPR. This includes requesting explicit consent for location tracking, provide the possibility for users to download or delete their data and anonymizing data when aggregating path reports.
+            \item \textbf{WCAG (Web Content Accessibility Guidelines):} the mobile application interface must adhere to WCAG 2.1 Level A standards, ensuring accessibility for disabled users and also high contrast and readable text sizes, which ar crucial for viewing screens outdoors
+        \end{itemize}
         
         \subsection{Hardware Limitations}
+        \begin{itemize}
+            \item \textbf{Sensors Dependencies: } The Automatic Mode functionality is highly dependent on the hardware capabilities of the user's device (see 3.1.2). Therefore this feature must be automatically disabled if the device is lacking those hardware capabilities.
+
+            \item \textbf{Resource Constraints: } The BBP application runs on mobile devices powered over battery. The system must be designed giving priority to energy-efficient algorithms for sensors and data collection, in order to excessive battery draining and overheating.
+        \end{itemize}
         
         \subsection{Other Constraints}
+        \textbf{Unstable Internet Connections: } the system must remain fully functional under the assumption of an unreliable internet connection, which is likely in a scenario like outdoor cycling. For this reason the data relative to the trip recording and the sensors must be buffered in the device and synchronized when the connection is restored.
     
     \section{Software System Attributes}
     
         \subsection{Reliability}
+        The system must ensure zero data loss in the event of an application crush or battery failure during the recording of a trip. To achieve this, collected data must be persisted in real-time during the recording phase.
         
         \subsection{Availability}
+        \begin{itemize}
+            \item \textbf{Service Up-time: } the backend services must achieve 99.9\% availability during daytime hours (6:00-22:00), which is the time of the day in which the use of the application common, and 99\% during night hours.
+
+            \item \textbf{Offline Functionality: } The trip recording functionality must have 100\% availability from the user's perspective independently of server status or network connection.
+        \end{itemize}
         
         \subsection{Security}
+        \begin{itemize}
+            \item \textbf{Data Encryption: } All communications between the client and the server must encrypted using the protocols defined in 3.1.4.
+
+            \item \textbf{Privacy: } ???
+
+        \end{itemize}
         
         \subsection{Maintainability}
+        The system architecture must be modular, ensuring that the data acquisition layer (mobile client) and the data aggregation layer (backend) are separated. This ensures that Updates on one layer do not affect the other and can be deployed without the need of updating both layers.
+        The code must also be documented and versioned, in order to facilitate future extensions.
         
         \subsection{Portability}
+        The client application must be designed to be portable across the operating systems described in section 3.1.3, ideally utilizing cross-platform frameworks to maintain a single codebase.
