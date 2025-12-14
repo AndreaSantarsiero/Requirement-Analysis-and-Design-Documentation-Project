@@ -89,8 +89,8 @@
                         \item \textbf{Android: } Version 14.0 and newer, including the latest stable release, Android 16.
                     \end{itemize}
             \item \textbf{External Meteorological Services: } the application must interact with the API of a third party meteorological service. This will allow BBP to retrieve real time meteorological information.
+            \item \textbf{External Mapping Service: } the application must interact with the API of an external mapping service in order to display accurate maps to the users. OpenStreetMap is the designated mapping service that BBP will use to acquire and display spacial data to users.
             \item \textbf{Data Base Management System: } BBP's server must interact with a DBMS to persistently store and retrieve users profiles, their trips statistics, path reports and much more data.
-            % TODO: ora che ci penso la  mappa (di tutto il mondo) non è una cosa banale. Magari serve interfacciarsi alla API di un altro servizio esterno che ha le mappe? 
         \end{itemize}
         
         \subsection{Communication Interfaces}
@@ -107,7 +107,7 @@
         \subsection{Hosting Infrastructure}
         The system must be deployed on an infrastructure capable of:
         \begin{itemize}
-            \item \textbf{Data Elaboration: } the server must be able to elaborate raw sensor data to detect obstacles and assess paths statuses, merge conflicting path reports from different users and calculate paths scores. 
+            \item \textbf{Data Elaboration: } the server must be able to merge conflicting path reports from different users and calculate paths scores. 
             \item \textbf{Data Storage: } the server must provide sufficient storage in order to persistently save trip data, path reports and the growing inventory of bike paths.
         \end{itemize}
         The hosting infrastructure must be scalable to account for possible growth in usage of BBP, while also maintaining  service availability.
