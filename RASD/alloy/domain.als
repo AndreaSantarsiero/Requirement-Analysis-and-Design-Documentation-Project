@@ -93,6 +93,12 @@ fact BikePathsHaveSegmentsAndScores {
 }
 
 
+fact NoBikePathSegmentsSubsetOfAnother {
+  all a, b: BikePath |
+    a != b implies not (a.segments in b.segments)
+}
+
+
 fact TripsHaveOwnersAndOptionalPaths {
   all t: Trip | one t.owner
 
