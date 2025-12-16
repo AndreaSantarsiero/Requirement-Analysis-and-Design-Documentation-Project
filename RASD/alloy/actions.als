@@ -92,6 +92,7 @@ pred ConfirmedWithDetectedPathNotPublishedScenario {
   some pr: PathReport |
     pr.status = Draft
     and eventually (pr.status = Confirmed and some pr.path)
+    and always (some pr.path implies some pr.path')
     and always (pr.status != Published)
 }
 

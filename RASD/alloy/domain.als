@@ -30,7 +30,7 @@ one sig Draft, Confirmed, Published extends ReportStatus {}
 // --- Path level ---
 sig StreetSegment {
   connectedTo: set StreetSegment,   // adjacent street segments in the underlying network
-  status: one MaintenanceStatus
+  var status: one MaintenanceStatus
 }
 
 sig BikePath {
@@ -86,10 +86,23 @@ fact StreetAdjacencyIsSymmetricAndIrreflexive {
 }
 
 
+fact StreetSegmentsExistOnlyIfInSomeBikePath {
+  all s: StreetSegment |
+    some p: BikePath | s in p.segments
+}
+
+
 fact BikePathsHaveSegmentsAndScores {
   all p: BikePath | some p.segments
   all ps: PathScore | one ps.path
   all p: BikePath | p.scores = { ps: PathScore | ps.path = p }
+}
+
+
+fact NoDuplicatePathScoreValuesPerBikePath {
+  all p: BikePath |
+    all ps1, ps2: p.scores |
+      ps1 != ps2 implies ps1.value != ps2.value
 }
 
 
@@ -147,6 +160,13 @@ fact PathReportStreetSegmentReportBidirectional {
 fact NoDuplicateStreetSegmentReportsPerPathReport {
   // no two StreetSegmentReports of the same PathReport can refer to the same StreetSegment
   all pr: PathReport, s: StreetSegment | lone { sr: pr.segmentReports | sr.segment = s }
+}
+
+
+fact StreetSegmentStatusChosenFromPublishedReports {
+  always all s: StreetSegment |
+    let pubSR = { sr: StreetSegmentReport | sr.segment = s and sr.report.status = Published } |
+      no pubSR or s.status in pubSR.segStatus
 }
 
 
