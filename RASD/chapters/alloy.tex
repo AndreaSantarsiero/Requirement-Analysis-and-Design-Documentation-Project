@@ -84,9 +84,66 @@
 \subsection{Static consistency}
 
 \noindent The first level of validation is structural: Alloy can generate instances that satisfy the domain facts. This provides evidence that the chosen invariants (e.g., graph-like street adjacency, well-formed bike paths, uniqueness of segment reports within a report, constraints on publication) are mutually satisfiable and do not overconstrain the domain.
+\vspace{3mm}
+
+\noindent TODO: descrivere l'immagine relativa a RecordTripScenario dicendo che l'utente ha registrato un trip relativo ad un bikepath già presente nel sistema (grazie ad un report pubblico) e che tutto il resto torna (sta generando un secondo pathreport che è in draft ecc..)
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{images/alloy/RecordTripScenario.png}
+  \caption{Record trip scenario.}
+  \label{fig:alloy-record-trip-scenario}
+\end{figure}
+
 \vspace{5mm}
 
 
 \subsection{Dynamic consistency}
 
 \noindent The second level of validation concerns dynamics: through temporal constraints and scenario predicates, Alloy can generate traces where reports evolve through Draft, Confirmed, and Published, and where publication triggers stricter consistency requirements. In particular, the presence of scenarios such as ``confirmed but not published'', ``published with obstacle'', and ``trip associated to a bike path after publication'' demonstrates that the model supports the intended lifecycle and the coexistence of core functionalities within the same consistent world.
+\vspace{3mm}
+
+\noindent TODO: spiegare che il report è in draft e che non è ancora visibile nel dominio (ad esempio lo status pubblico del segmento è diverso da quello che sta riportare l'utente)
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{images/alloy/PublishedReportWithObstacleScenario1.png}
+  \caption{Published report with obstacle scenario 1.}
+  \label{fig:alloy-published-report-with-obstacle-scenario-1}
+\end{figure}
+
+
+\noindent TODO: spiegare che ora il report è in stato di confirmed e dunque l'utente ha finito di farlo, ma le modifiche non sono ancora pubbliche (oltre allo status non so se cambia altro, nel caso sono modifiche che ha fatto l'utente quindi ci sta)
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{images/alloy/PublishedReportWithObstacleScenario2.png}
+  \caption{Published report with obstacle scenario 2.}
+  \label{fig:alloy-published-report-with-obstacle-scenario-2}
+\end{figure}
+
+
+\noindent TODO: spiegare che il report è ora pubblico, infatti lo status del segmento ora è cambiato ed è diventato uguale a quello del segmentreport ecc...
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{images/alloy/PublishedReportWithObstacleScenario3.png}
+  \caption{Published report with obstacle scenario 3.}
+  \label{fig:alloy-published-report-with-obstacle-scenario-3}
+\end{figure}
+
+\vspace{5mm}
+
+
+\subsection{Overall consistency} % decidete voi se tenere sta sezione, non è fondamentale però ci sta per flexare che funziona tutto insieme
+
+\noindent TODO: dire semplicemente che se runniamo tutti gli scenari insieme alloy trova un'istanza, dunque non ci sono inconsistenze ecc..
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{images/alloy/FullSystemScenario.png}
+  \caption{Full system scenario.}
+  \label{fig:alloy-full-system-scenario}
+\end{figure}
+
+\vspace{5mm}
