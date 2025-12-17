@@ -7,7 +7,7 @@ open assertions
 
 
 
-// --- Example runs for individual scenarios ---
+// Example runs for individual scenarios
 
 run RecordTripScenario for 6 but 8 Int
 
@@ -31,7 +31,6 @@ run MergeMultiUserInformationScenario for 6 but 8 Int
 
 
 
-// --- Full system scenario ---
+// Full system scenario: all the scenarios are required to hold at the same time
 
-// Generate a richer instance where all the main scenarios are required to hold at the same time
 run FullSystemScenario for 8 but 8 Int

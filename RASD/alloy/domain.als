@@ -4,7 +4,7 @@ open util/integer
 
 
 
-// --- Users ---
+// Users
 abstract sig User {}
 
 sig RegisteredUser extends User {}
@@ -15,7 +15,7 @@ sig UnregisteredUser extends User {}
 
 
 
-// --- Enumerations ---
+// Enumerations
 abstract sig MaintenanceStatus {}
 one sig Optimal, Medium, Sufficient, RequiresMaintenance extends MaintenanceStatus {}
 
@@ -27,7 +27,7 @@ one sig Draft, Confirmed, Published extends ReportStatus {}
 
 
 
-// --- Path level ---
+// Paths
 sig StreetSegment {
   connectedTo: set StreetSegment,   // adjacent street segments in the underlying network
   var status: one MaintenanceStatus
@@ -47,7 +47,7 @@ sig PathScore {
 
 
 
-// --- Trip level ---
+// Trips
 sig Trip {
   owner: one RegisteredUser,
   var path: lone BikePath
@@ -56,7 +56,7 @@ sig Trip {
 
 
 
-// --- Report level ---
+// Reports and Obstacles
 sig Obstacle {
   locatedOn: one StreetSegment,
   kind: one ObstacleType
@@ -79,7 +79,7 @@ sig StreetSegmentReport {
 
 
 
-// --- Structural facts ---
+// Structural facts
 fact StreetAdjacencyIsSymmetricAndIrreflexive {
   all s: StreetSegment | s not in s.connectedTo
   all s, t: StreetSegment | s in t.connectedTo iff t in s.connectedTo
@@ -163,6 +163,15 @@ fact NoDuplicateStreetSegmentReportsPerPathReport {
 }
 
 
+fact StreetSegmentsExistOnlyIfAlwaysEventuallyReportedInSomePublishedPathReport {
+  always all s: StreetSegment |
+    eventually (
+      some sr: StreetSegmentReport |
+        sr.segment = s and sr.report.status = Published
+    )
+}
+
+
 fact StreetSegmentStatusChosenFromPublishedReports {
   always all s: StreetSegment |
     let pubSR = { sr: StreetSegmentReport | sr.segment = s and sr.report.status = Published } |
@@ -183,7 +192,7 @@ fact ObstaclesAreLocatedOnReportedSegments {
 
 
 
-// --- PathReport state machine ---
+// PathReport state machine
 fact PathReportStatusTransitions {
   // PathReports can only move along the sequence Draft -> Confirmed -> Published
   always (
