@@ -168,16 +168,16 @@ The Best Bike Paths (BBP) system supports cyclists in recording their trips and 
 
 \begin{itemize}
 
-    \item \textbf{User Registration and Trip History} \\
+    \item \textbf{User Registration and Access to Trip History} \\
     Unregistered Users can register and login as Registered Users to access advanced functionalities such as trip recording and contribution of path information. The system maintains a personal history of recorded trips for each Registered User, enabling them to keep track of their cycling activities over time.
 
-    \item \textbf{Trip Recording and Performance Statistics} \\
+    \item \textbf{Trip Recording and Performance Statistics Collection} \\
     Registered Users can record their bike trips through the application. During trip recording, BBP collects GPS and sensors data. Thourgh sensor data the system computes live statistics. When the trip is stored, the system computes and presents overall statistics for that trip, allowing users to analyze their cycling performance. The system also present a map of the followed route.
 
     \item \textbf{Meteorological Enrichment of Trips} \\
     When meteorological information is available for the time and area of a recorded trip, BBP retrieves those data from an external service and displays them live. When the trip is stored the weather data are associated with the trip so that users can review their activities together with the corresponding weather context.
 
-    \item \textbf{Manual Path Information Entry} \\
+    \item \textbf{Manual Path Information Insertion} \\
     Registered Users can manually insert information about bike paths. In manual mode, users specify the streets that make up a path, their status and possibly the presence of obstacles. The system determines overall status and stores information.
     
     \item \textbf{Automatic Path and Obstacle Detection} \\
@@ -189,7 +189,7 @@ The Best Bike Paths (BBP) system supports cyclists in recording their trips and 
     \item \textbf{Editing and Updating Bike Path Information} \\
     Registered Users can edit previously inserted or collected bike path information, whether created manually or automatically. Users may update the status of a path, modify associated attributes such as obstacles or conditions, or refine the set of streets that compose the path. Edits can't be performed on yet to check paths or already publlished paths.
 
-    \item \textbf{Publishing Path Information for the Community} \\
+    \item \textbf{Publishing Path Information} \\
     Information about bike paths collected either manually or automatically (and subsequently confirmed) can be published by the related Registered User. Only published information is included in the inventory of bike paths accessible to the community. In this way, Registered Users can decide which of their contributions are shared with other users of the system.
 
     \item \textbf{Route Planning and Map Visualisation} \\
@@ -236,7 +236,9 @@ The Best Bike Paths (BBP) system supports cyclists in recording their trips and 
     
     \item Whenever the automatic mode infers the Registered User is biking, the system shall collect GPS data from the mobile device in order to reconstruct the bike path followed by the Registered User.
     
-    \item Whenever the automatic mode infers the Registered User is biking, the system shall collect accelerometer and gyroscope data from the mobile device and derive from them indications of significant movements that suggest the presence of potholes or other problems along the path.
+    \item Whenever the automatic mode infers the Registered User is biking, the system shall collect accelerometer and gyroscope data from the mobile device.
+
+    \item Whenever the automatic mode collects accelerometer and gyroscope data from the mobile device, it derives indicators of significant movements that may suggest the presence of potholes or other irregularities along the path.
 
     \item Whenever the automatic mode infers the Registered User stopped biking, the system shall store information about the followed path, the status of its streets, and the presence of any obstacle on them.
     
