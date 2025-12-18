@@ -17,7 +17,7 @@
 
 \noindent Users are represented through an abstract User type and two specializations, RegisteredUser and UnregisteredUser. Unregistered users are modeled explicitly to preserve the domain distinction, but they do not participate in the relations that create or modify domain data.
 
-\noindent The road network is modeled with StreetSegment. Each segment has a status and an adjacency relation connectedTo. We assume adjacency is undirected and irreflexive, so it behaves like a symmetric graph without self-loops.
+\noindent The road network is modeled with StreetSegment. Each segment has an adjacency relation connectedTo: we assume adjacency is undirected and irreflexive, so it behaves like a symmetric graph without self-loops.
 
 \noindent A BikePath is a collection of one or more street segments. Scores are modeled through PathScore: we keep a separate class to highlight that scores are computed values. Since Alloy only supports integers natively, the score is abstracted as an Int. This is sufficient for reasoning about comparisons and rankings, which is what matters in the requirements.
 
@@ -86,7 +86,7 @@
 \noindent The first level of validation is structural: Alloy can generate instances that satisfy the domain facts. This provides evidence that the chosen invariants (e.g., graph-like street adjacency, well-formed bike paths, uniqueness of segment reports within a report, constraints on publication) are mutually satisfiable and do not overconstrain the domain.
 \vspace{3mm}
 
-\noindent TODO: descrivere l'immagine relativa a RecordTripScenario dicendo che l'utente ha registrato un trip relativo ad un bikepath già presente nel sistema (grazie ad un report pubblico) e che tutto il resto torna (sta generando un secondo pathreport che è in draft ecc..)
+\noindent Figure~\ref{fig:alloy-record-trip-scenario} shows an instance of RecordTripScenario. A registered user has recorded a trip that is linked to a BikePath already present in the system. In this instance, the bike path can be interpreted as one that was previously introduced into the shared inventory through the publication of a report. All other relations in the snapshot remain consistent with the domain constraints, providing a concrete example that the static structure of trips, users, and paths can coexist without contradictions.
 
 \begin{figure}[htbp]
   \centering
@@ -103,7 +103,7 @@
 \noindent The second level of validation concerns dynamics: through temporal constraints and scenario predicates, Alloy can generate traces where reports evolve through Draft, Confirmed, and Published, and where publication triggers stricter consistency requirements. In particular, the presence of scenarios such as ``confirmed but not published'', ``published with obstacle'', and ``trip associated to a bike path after publication'' demonstrates that the model supports the intended lifecycle and the coexistence of core functionalities within the same consistent world.
 \vspace{3mm}
 
-\noindent TODO: spiegare che il report è in draft e che non è ancora visibile nel dominio (ad esempio lo status pubblico del segmento è diverso da quello che sta riportare l'utente)
+\noindent Figure~\ref{fig:alloy-published-report-with-obstacle-scenario-1} captures an early point in the lifecycle: the PathReport is still in Draft. At this stage the report is not yet part of the shared, community-visible representation: in particular, it may not yet be associated with a corresponding BikePath, and its content can still be incomplete or contain inaccuracies that will be reviewed before publication.
 
 \begin{figure}[htbp]
   \centering
@@ -113,7 +113,7 @@
 \end{figure}
 
 
-\noindent TODO: spiegare che ora il report è in stato di confirmed e dunque l'utente ha finito di farlo, ma le modifiche non sono ancora pubbliche (oltre allo status non so se cambia altro, nel caso sono modifiche che ha fatto l'utente quindi ci sta)
+\noindent Figure~\ref{fig:alloy-published-report-with-obstacle-scenario-2} shows the report after it has been moved to Confirmed. This represents the point at which the author has completed the checking/correction phase: the report content is considered finalized by the user, but it is still not publicly available. Additional edits or refinements may have occurred during the transition from Draft to Confirmed, but the information is not yet exposed to the wider community.
 
 \begin{figure}[htbp]
   \centering
@@ -123,7 +123,7 @@
 \end{figure}
 
 
-\noindent TODO: spiegare che il report è ora pubblico, infatti lo status del segmento ora è cambiato ed è diventato uguale a quello del segmentreport ecc...
+\noindent Figure~\ref{fig:alloy-published-report-with-obstacle-scenario-3} shows the final stage: the report becomes Published. In this snapshot the report is now linked to a BikePath (an association that was not required in earlier phases), and the reported information becomes part of the shared representation that is visible and usable by the community (e.g., for aggregation and scoring). The model also enforces the stronger consistency conditions required at publication time.
 
 \begin{figure}[htbp]
   \centering
@@ -135,9 +135,9 @@
 \vspace{5mm}
 
 
-\subsection{Overall consistency} % decidete voi se tenere sta sezione, non è fondamentale però ci sta per flexare che funziona tutto insieme
+\subsection{Overall consistency}
 
-\noindent TODO: dire semplicemente che se runniamo tutti gli scenari insieme alloy trova un'istanza, dunque non ci sono inconsistenze ecc..
+\noindent In addition to validating each capability in isolation, we also assess global coherence by running FullSystemScenario, which requires all the main scenarios to hold simultaneously. Alloy is able to generate an instance satisfying the combined predicate (Figure~\ref{fig:alloy-full-system-scenario}), which provides evidence that the modeled features are compatible with each other and that the constraints do not introduce contradictions when the system is considered as a whole.
 
 \begin{figure}[htbp]
   \centering

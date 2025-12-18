@@ -29,8 +29,7 @@ one sig Draft, Confirmed, Published extends ReportStatus {}
 
 // Paths
 sig StreetSegment {
-  connectedTo: set StreetSegment,   // adjacent street segments in the underlying network
-  var status: one MaintenanceStatus
+  connectedTo: set StreetSegment   // adjacent street segments in the underlying network
 }
 
 sig BikePath {
@@ -169,13 +168,6 @@ fact StreetSegmentsExistOnlyIfAlwaysEventuallyReportedInSomePublishedPathReport 
       some sr: StreetSegmentReport |
         sr.segment = s and sr.report.status = Published
     )
-}
-
-
-fact StreetSegmentStatusChosenFromPublishedReports {
-  always all s: StreetSegment |
-    let pubSR = { sr: StreetSegmentReport | sr.segment = s and sr.report.status = Published } |
-      no pubSR or s.status in pubSR.segStatus
 }
 
 
