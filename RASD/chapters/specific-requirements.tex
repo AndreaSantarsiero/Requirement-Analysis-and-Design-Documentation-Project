@@ -398,7 +398,7 @@
                 & \theucsteps.2. The system acquires data from the mobile device’s accelerometer and gyroscope. \\
                 & \cucsteps.3. The system detect possible potholes or other problems along the path from data collected by the accelerometer and the gyroscope.  \\
                 & \cucsteps. The system should repeat this operations until he can infer from the Registered User speed that he has stopped cycling. \\
-                & \cucsteps. When the system guesses the Registered User stopped cycling, it flags the path report and each street segment report of the path as \textit{"Requires Check"}, computes the overall path score and stores the path report in the Personal Report List of the Registered User. \\ 
+                & \cucsteps. When the system guesses the Registered User stopped cycling, it flags the path report and each street segment report of the path as \textit{"Draft"}, computes the overall path score and stores the path report in the Personal Report List of the Registered User. \\ 
                 & \cucsteps. The system allows the Registered User to check the automatically acquired information via the \uline{UC. Check Acquired Information} functionality. \\
                 \hline
                 \textbf{Exit Conditions}   & The path report is successfully saved in the system. The Registered User can visualize it in the Personal Report List section of his dashboard. \\       
@@ -435,10 +435,10 @@
                 & \theucsteps.1. The Registered User checks the correctness of the status and the presence of obstacles for the selected street segment.  \\
                 & \theucsteps.2. If the status is incorrect the Registered User corrects it by clicking on Add Status, overwriting the previous.\\
                 & \theucsteps.3. If the presence/absence of an obstacle is wrong, the Registered User corrects it by clicking on Remove/Add Obstacle. \\
-                & \cucsteps.4. The Registered User clicks on Add. The system saves possible changes and removes the flag \textit{"Requires Check"} from the checked street segment report. \\
+                & \cucsteps.4. The Registered User clicks on Add. The system saves possible changes and removes the flag \textit{"Draft"} from the checked street segment report. \\
                 & \cucsteps. The Registered User will repeat this operations for each of the street segments of the path. \\
                 & \cucsteps. The Registered User clicks on Save, the system checks validity of the path, updates the overall path status and stores the information about the path. \\
-                & \cucsteps. The system removes the \textit{"Requires Check"} flag from the path report. \\
+                & \cucsteps. The system removes the \textit{"Draft"} flag from the path report. \\
                 \hline
                 & \cucsteps. The Registered User is redirected to the Single Personal Report page. \\ 
                 \hline
@@ -447,11 +447,11 @@
                 \textbf{Exceptions}       & \begin{itemize}
                     \item The Registered User, while on the Street Segment Status page, clicks on remove: the Registered User gets redirected to the Report Path Status page. Moreover the system deletes possibly inserted information about the status of the street segment or about obstacle on it.
                     \item The Registered User tries to save the path report but one or more street segments are disjunct from the rest of the path: the system displays an error message asking to correct the information and redirects the Registered User to the Report Path Status page.
-                    \item The Registered User tries to save the path report but one or more street segments are still flagged as \textit{"Requires Check"}: the Registered User can either \begin{itemize}
+                    \item The Registered User tries to save the path report but one or more street segments are still flagged as \textit{"Draft"}: the Registered User can either \begin{itemize}
                         \item keep checking street segment reports.
-                        \item save the path report anyway. The system will keep the flag \textit{"Requires Check"} for the related path report.
+                        \item save the path report anyway. The system will keep the flag \textit{"Draft"} for the related path report.
                     \end{itemize}
-                    \item The Registered User while on the Single Personal Report page clicks on Check Automatically Acquired Information but the path report is not flagged as \textit{"Requires Check"}: the system displays an error message explaining that information has already been checked for the related path report.
+                    \item The Registered User while on the Single Personal Report page clicks on Check Automatically Acquired Information but the path report is not flagged as \textit{"Draft"}: the system displays an error message explaining that information has already been checked for the related path report.
                 \end{itemize}\\
                 \hline
             \end{longtable}
@@ -492,7 +492,7 @@
                 \hline
                 & \begin{itemize}
                     \item The Registered User tries to save the path report but one or more street segments are disjunct from the rest of the path: the system displays an error message asking to correct the information and redirects the Registered User to the Report Path Status page.
-                    \item The Registered User while on the Single Personal Report page clicks on Modify Report but the path report is flagged as \textit{"Requires Check"} or as \textit{"Published"}: the system displays an error message asking to check automatically collected information before editing the path report, or explaining that published path report can't be edited.
+                    \item The Registered User while on the Single Personal Report page clicks on Modify Report but the path report is flagged as \textit{"Draft"} or as \textit{"Published"}: the system displays an error message asking to check automatically collected information before editing the path report, or explaining that published path report can't be edited.
                 \end{itemize}\\
                 \hline
             \end{longtable}
@@ -525,7 +525,7 @@
                 \textbf{Exit Conditions}   & The Registered User has successfully published the selected path report, the system has added it to the BBP inventory of published path reports, making it visible to all Users.  \\       
                 \hline
                 \textbf{Exceptions}       & \begin{itemize}
-                    \item The path report is flagged as \textit{"Requires Check"}: the system displays an error message asking to check automatically collected information before publishing.
+                    \item The path report is flagged as \textit{"Draft"}: the system displays an error message asking to check automatically collected information before publishing.
                     \item The path report is flagged as \textit{"Published"}: the system displays an error message explaining that the path report selected has already been published.
                 \end{itemize}\\
                 \hline
