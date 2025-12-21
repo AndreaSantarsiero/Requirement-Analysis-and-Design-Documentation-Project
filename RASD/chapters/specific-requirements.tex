@@ -10,8 +10,8 @@
     \label{fig:user_interfaces}
 \end{figure}
 
-        BBP is designed for access via a mobile application. The app is built to ensure usability while biking; therefore, the user interface prioritizes high visibility, large text, and big buttons. Also, the application layout adapts to various mobile screen sizes and orientations.
-        A list follows detailing the main user interfaces, according to 
+        BBP is designed for access via a mobile application. The app is built to ensure usability while biking; therefore, the User interface prioritizes high visibility, large text, and big buttons. Also, the application layout adapts to various mobile screen sizes and orientations.
+        A list follows detailing the main User interfaces, according to 
         Figure 3.1.
 
         \begin{itemize}
@@ -29,7 +29,7 @@
     \end{itemize}
     \item \textbf{Registered User Dashboard:} this page serves as the main dashboard for logged-in Users. It provides access to all of BBP's features. The Registered User Dashboard is composed of two pages, an interactive element, and two sections:
     \begin{itemize}
-        \item \textbf{Search Path:} The same page we specified for Unregistered users.
+        \item \textbf{Search Path:} The same page we specified for Unregistered Users.
         \item \textbf{Record Trip:} A page a Registered User can access in order to record his trips, it is composed of a section and an interactive element:
         \begin{itemize}
             \item \textbf{Live Statistics:} A section displaying live statistics to the Registered User while recording a trip.
@@ -48,7 +48,7 @@
     \begin{itemize}
         \item \textbf{Search Bar: } a section that allows Registered Users to search for specific streets, once he chooses a street he will be redirected to the Street Segment Status page.
         \item \textbf{Map: } a section displaying to the Registered User a map of of the surroundings, also highlighting the selected streets so far.
-        \item \textbf{Save: } an interactive element that allows the user to save the path report he created.
+        \item \textbf{Save: } an interactive element that allows the User to save the path report he created.
     \end{itemize}
 
     \item \textbf{Street Segment Status: } this page serves the purpose of updating the status of a specific street. It is composed of two sections and two interactive elements:
@@ -73,7 +73,7 @@
 \end{itemize}
         
         \subsection{Hardware Interfaces}
-        The system directly interacts with specific hardware components of the users mobile device. This is necessary in order to satisfy fundamental requirements of BBP, like path reconstruction, obstacles detections and path status assessments.
+        The system directly interacts with specific hardware components of the Users mobile device. This is necessary in order to satisfy fundamental requirements of BBP, like path reconstruction, obstacles detections and path status assessments.
         \begin{itemize}
             \item \textbf{GPS:} the applications must use the devices GPS to collect positional data and reconstruct paths.
             \item \textbf{Accelerometer and Gyroscope: } the application must use the devices accelerometer and gyroscope to detect movement and vibrations. This type of data is essential to asses a path status and the presence of obstacles.
@@ -81,7 +81,7 @@
         \end{itemize}
         
         \subsection{Software Interfaces}
-        The BBP application has to interact with many software components and external services to guarantee to the user all it's functionalities.
+        The BBP application has to interact with many software components and external services to guarantee to the User all it's functionalities.
         \begin{itemize}
             \item \textbf{Operation Systems: } the application must be compatible with major mobile operating systems, specifically:
                     \begin{itemize}
@@ -89,16 +89,16 @@
                         \item \textbf{Android: } Version 14.0 and newer, including the latest stable release, Android 16.
                     \end{itemize}
             \item \textbf{External Meteorological Services: } the application must interact with the API of a third party meteorological service. This will allow BBP to retrieve real time meteorological information.
-            \item \textbf{External Mapping Service: } the application must interact with the API of an external mapping service in order to display accurate maps to the users. OpenStreetMap is the designated mapping service that BBP will use to acquire and display spacial data to users.
-            \item \textbf{Data Base Management System: } BBP's server must interact with a DBMS to persistently store and retrieve users profiles, their trips statistics, path reports and much more data.
+            \item \textbf{External Mapping Service: } the application must interact with the API of an external mapping service in order to display accurate maps to the Users. OpenStreetMap is the designated mapping service that BBP will use to acquire and display spacial data to Users.
+            \item \textbf{Data Base Management System: } BBP's server must interact with a DBMS to persistently store and retrieve Users profiles, their trips statistics, path reports and much more data.
         \end{itemize}
         
         \subsection{Communication Interfaces}
         The system must support standard communication protocols in order to achieve reliable communication between the server, the clients and third party services.
         \begin{itemize}
             \item \textbf{Internet Connectivity: } The application must operate on standard mobile connections (4G/5G) and Wi-Fi networks, in order to grant the synchronization of data between the mobile app and the server.
-            \item \textbf{Secure Communication Protocols: } the communication between the mobile application and the server must be encrypted using the HTTPS protocol and TLS sessions, in order to protect users sensitive data during transmission.
-            \item The system shall not require users to install additional software to facilitate communication.
+            \item \textbf{Secure Communication Protocols: } the communication between the mobile application and the server must be encrypted using the HTTPS protocol and TLS sessions, in order to protect Users sensitive data during transmission.
+            \item The system shall not require Users to install additional software to facilitate communication.
         \end{itemize}
             
         \subsection{User Devices}
@@ -107,7 +107,7 @@
         \subsection{Hosting Infrastructure}
         The system must be deployed on an infrastructure capable of:
         \begin{itemize}
-            \item \textbf{Data Elaboration: } the server must be able to merge conflicting path reports from different users and calculate paths scores. 
+            \item \textbf{Data Elaboration: } the server must be able to merge conflicting path reports from different Users and calculate paths scores. 
             \item \textbf{Data Storage: } the server must provide sufficient storage in order to persistently save trip data, path reports and the growing inventory of bike paths.
         \end{itemize}
         The hosting infrastructure must be scalable to account for possible growth in usage of BBP, while also maintaining  service availability.
@@ -605,7 +605,7 @@
 
         
         
-    \subsubsection*{UC\cuc. Merge Multi-user Information}
+    \subsubsection*{UC\cuc. Merge Multi-User Information}
     \begin{center}
             \begin{longtable}{|l|p{0.65\linewidth}|}
                 \hline
@@ -620,7 +620,7 @@
                 & \cucsteps.2. If there is a tie in the number of occurrences between two or more overall status, the system selects the most pessimistic one.  \\   
                 & \cucsteps. The system updates the overall path status with the selected one. \\
                 \hline
-                \textbf{Exit Conditions}   & The system has determined the updated overall status of the path based on the merged multi-user information and has stored the resulting status in the system. \\       
+                \textbf{Exit Conditions}   & The system has determined the updated overall status of the path based on the merged multi-User information and has stored the resulting status in the system. \\       
                 \hline
                 \textbf{Exceptions}       & None \\
                 \hline
@@ -631,7 +631,7 @@
         \begin{figure}[H]
             \begin{center}
                  \includegraphics[scale=1.1]{images/activity-diagrams/mergeMultiuser.pdf}
-                 \caption{Merge Multi-user Information}
+                 \caption{Merge Multi-User Information}
              \end{center}
         \end{figure}
         \newpage
@@ -701,14 +701,14 @@ UC14 & G9 & R28, R29, R30, R31 & DA1, DA8, DA9 \\
 
         \item \textbf{Response Time}
         \begin{itemize}
-            \item Whenever a user interacts with the application the system must respond within 2 seconds. This constraint does not apply to rendering bike paths on the map.
+            \item Whenever a User interacts with the application the system must respond within 2 seconds. This constraint does not apply to rendering bike paths on the map.
             \item Rendering bike paths on the map after a search query must take no longer than 5 seconds.
         \end{itemize}
 
         \item \textbf{Path Merging Efficiency: }
-        The system must execute the merge multi-user information algorithm periodically. When a user requests path information, the system must retrieve the most recent aggregated results within a latency of 2 seconds.
+        The system must execute the merge multi-User information algorithm periodically. When a User requests path information, the system must retrieve the most recent aggregated results within a latency of 2 seconds.
 
-        \item \textbf{System Capacity: } The system must support concurrent data uploads from at least 100.000 users simultaneously during peak hours without degrading service performances.
+        \item \textbf{System Capacity: } The system must support concurrent data uploads from at least 100.000 Users simultaneously during peak hours without degrading service performances.
 
         \item \textbf{Battery Consumption: } The application must optimize the usage of sensors in order to ensure that a 1 hour trip does not consume more than 30\% of the batter of an average modern smartphone.
     
@@ -719,13 +719,13 @@ UC14 & G9 & R28, R29, R30, R31 & DA1, DA8, DA9 \\
         \subsection{Standards Compliance}
         The system must adhere to the following standards to ensure legality and accessibility:
         \begin{itemize}
-            \item \textbf{GDPR (General Data Protection Regulation): } given the fact that the system collects precise location data it must comply to GDPR. This includes requesting explicit consent for location tracking, provide the possibility for users to download or delete their data and anonymizing data when aggregating path reports.
-            \item \textbf{WCAG (Web Content Accessibility Guidelines):} the mobile application interface must adhere to WCAG 2.1 Level A standards, ensuring accessibility for disabled users and also high contrast and readable text sizes, which ar crucial for viewing screens outdoors
+            \item \textbf{GDPR (General Data Protection Regulation): } given the fact that the system collects precise location data it must comply to GDPR. This includes requesting explicit consent for location tracking, provide the possibility for Users to download or delete their data and anonymizing data when aggregating path reports.
+            \item \textbf{WCAG (Web Content Accessibility Guidelines):} the mobile application interface must adhere to WCAG 2.1 Level A standards, ensuring accessibility for disabled Users and also high contrast and readable text sizes, which ar crucial for viewing screens outdoors
         \end{itemize}
         
         \subsection{Hardware Limitations}
         \begin{itemize}
-            \item \textbf{Sensors Dependencies: } The Automatic Mode functionality is highly dependent on the hardware capabilities of the user's device (see 3.1.2). Therefore this feature must be automatically disabled if the device is lacking those hardware capabilities.
+            \item \textbf{Sensors Dependencies: } The Automatic Mode functionality is highly dependent on the hardware capabilities of the User's device (see 3.1.2). Therefore this feature must be automatically disabled if the device is lacking those hardware capabilities.
 
             \item \textbf{Resource Constraints: } The BBP application runs on mobile devices powered over battery. The system must be designed giving priority to energy-efficient algorithms for sensors and data collection, in order to excessive battery draining and overheating.
         \end{itemize}
@@ -742,14 +742,14 @@ UC14 & G9 & R28, R29, R30, R31 & DA1, DA8, DA9 \\
         \begin{itemize}
             \item \textbf{Service Up-time: } the backend services must achieve 99.9\% availability during daytime hours (6:00-22:00), which is the time of the day in which the use of the application common, and 99\% during night hours.
 
-            \item \textbf{Offline Functionality: } The trip recording functionality must have 100\% availability from the user's perspective independently of server status or network connection.
+            \item \textbf{Offline Functionality: } The trip recording functionality must have 100\% availability from the User's perspective independently of server status or network connection.
         \end{itemize}
         
         \subsection{Security}
         \begin{itemize}
             \item \textbf{Data Encryption: } All communications between the client and the server must encrypted using the protocols defined in 3.1.4.
 
-            \item \textbf{Privacy: } Aggregated path data displayed to the community must be deprived of any metadata that could link to a specific user.
+            \item \textbf{Privacy: } Aggregated path data displayed to the community must be deprived of any metadata that could link to a specific User.
 
         \end{itemize}
         

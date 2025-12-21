@@ -15,7 +15,7 @@
 \noindent The \textit{domain} module provides the structural backbone of BBP. It introduces the key domain entities and the relationships among them. The model is deliberately abstract: it does not represent low-level data such as GPS samples, weather samples, or detailed statistics, because the purpose of the formalization is to validate the conceptual consistency of the domain and of the report lifecycle.
 \vspace{3mm}
 
-\noindent Users are represented through an abstract User type and two specializations, RegisteredUser and UnregisteredUser. Unregistered users are modeled explicitly to preserve the domain distinction, but they do not participate in the relations that create or modify domain data.
+\noindent Users are represented through an abstract User type and two specializations, RegisteredUser and UnregisteredUser. Unregistered Users are modeled explicitly to preserve the domain distinction, but they do not participate in the relations that create or modify domain data.
 
 \noindent The road network is modeled with StreetSegment. Each segment has an adjacency relation connectedTo: we assume adjacency is undirected and irreflexive, so it behaves like a symmetric graph without self-loops.
 
@@ -27,7 +27,7 @@
 
 \noindent This design choice leads to a key modeling assumption: \textbf{inconsistencies are tolerated in Draft (and partially in Confirmed)}, while \textbf{Published reports must satisfy stricter structural constraints}. Concretely:
 \begin{itemize}
-    \item If a report is Confirmed, we only require that it contains at least one StreetSegmentReport. We intentionally do not force full correctness, because confirmation in our model represents user approval rather than a system-level guarantee of consistency.
+    \item If a report is Confirmed, we only require that it contains at least one StreetSegmentReport. We intentionally do not force full correctness, because confirmation in our model represents User approval rather than a system-level guarantee of consistency.
     \item If a report is Published, then it must be associated with a BikePath and contain at least one StreetSegmentReport, and each segment report must refer to a segment that belongs to that bike path.
     \item If a report is Confirmed and already has a detected/assigned BikePath, then the segment reports are also required to be compatible with that path.
 \end{itemize}
@@ -46,7 +46,7 @@
 \noindent The \textit{actions} module captures high-level functional scenarios as Alloy predicates. Each predicate describes a possible configuration of the domain that corresponds to a relevant situation in BBP. The intent is not to simulate detailed sequences of UI interactions, but to express the existence of states that are compatible with the requirements and with the temporal evolution of reports.
 \vspace{3mm}
 
-\noindent The scenarios cover both isolated functionalities and combined behaviours. For example, we model that trips can be recorded by Registered Users; that registered users can create path reports either with or without an associated trip; that a trip-based report can evolve from Draft to Confirmed (representing the checking/correction step); that confirmed reports can eventually become published; and that publication can have effects on the shared inventory (e.g., enabling aggregation or allowing trip-to-path association later).
+\noindent The scenarios cover both isolated functionalities and combined behaviours. For example, we model that trips can be recorded by Registered Users; that registered Users can create path reports either with or without an associated trip; that a trip-based report can evolve from Draft to Confirmed (representing the checking/correction step); that confirmed reports can eventually become published; and that publication can have effects on the shared inventory (e.g., enabling aggregation or allowing trip-to-path association later).
 \vspace{3mm}
 
 \noindent The actions module also contains scenarios aimed at coverage: at least one trip-based report exists; at least one published report mentions an obstacle; at least one confirmed report has a detected path but never gets published; and a scenario where a trip becomes associated to a bike path a posteriori when a related report becomes public. This last scenario is intentionally expressed in a causal way: the trip starts without a path, the report becomes published and acquires a bike path, and at the publication transition the trip is associated to that same bike path.
@@ -86,7 +86,7 @@
 \noindent The first level of validation is structural: Alloy can generate instances that satisfy the domain facts. This provides evidence that the chosen invariants (e.g., graph-like street adjacency, well-formed bike paths, uniqueness of segment reports within a report, constraints on publication) are mutually satisfiable and do not overconstrain the domain.
 \vspace{3mm}
 
-\noindent Figure~\ref{fig:alloy-record-trip-scenario} shows an instance of RecordTripScenario. A registered user has recorded a trip that is linked to a BikePath already present in the system. In this instance, the bike path can be interpreted as one that was previously introduced into the shared inventory through the publication of a report. All other relations in the snapshot remain consistent with the domain constraints, providing a concrete example that the static structure of trips, users, and paths can coexist without contradictions.
+\noindent Figure~\ref{fig:alloy-record-trip-scenario} shows an instance of RecordTripScenario. A Registered User has recorded a trip that is linked to a BikePath already present in the system. In this instance, the bike path can be interpreted as one that was previously introduced into the shared inventory through the publication of a report. All other relations in the snapshot remain consistent with the domain constraints, providing a concrete example that the static structure of trips, Users, and paths can coexist without contradictions.
 
 \begin{figure}[htbp]
   \centering
@@ -113,7 +113,7 @@
 \end{figure}
 
 
-\noindent Figure~\ref{fig:alloy-published-report-with-obstacle-scenario-2} shows the report after it has been moved to Confirmed. This represents the point at which the author has completed the checking/correction phase: the report content is considered finalized by the user, but it is still not publicly available. Additional edits or refinements may have occurred during the transition from Draft to Confirmed, but the information is not yet exposed to the wider community.
+\noindent Figure~\ref{fig:alloy-published-report-with-obstacle-scenario-2} shows the report after it has been moved to Confirmed. This represents the point at which the author has completed the checking/correction phase: the report content is considered finalized by the User, but it is still not publicly available. Additional edits or refinements may have occurred during the transition from Draft to Confirmed, but the information is not yet exposed to the wider community.
 
 \begin{figure}[htbp]
   \centering
