@@ -149,6 +149,14 @@ fact PathReportsAreConsistentWithPaths {
 }
 
 
+fact PathReportRelatedTripOwnerMatchesAuthor {
+  always (
+    all pr: PathReport |
+      some pr.relatedTrip implies pr.relatedTrip.owner = pr.author
+  )
+}
+
+
 // Bidirectional association between PathReport and StreetSegmentReport
 fact PathReportStreetSegmentReportBidirectional {
   all pr: PathReport, sr: StreetSegmentReport |
