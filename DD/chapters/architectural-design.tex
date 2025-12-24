@@ -5,6 +5,36 @@
     \section{Component View}
     
     \section{Deployment View}
+    The system is structured as a distributed microservice architecture using containers to obtain resiliency, modularity and scalability. Each layer has distinct responsibilities and is deployed across a collection of servers to guarantee replication and fault tolerance.
+
+    \begin{itemize}
+        \item \textbf{Presentation Layer:} represents the client. Users interact with the system through a mobile application running on their smartphones.
+        This layer is composed of the user interface, a component managing live recordings and a local artifact used to buffer information. 
+        \item \textbf{Application Layer: } hosts containerized microservices that provide the majority of the business functionalities. While the deployment diagram illustrates a possible allocation of these containers, the actual number of microservices and their distribution at runtime are dynamically determined by the container orchestration platform based on the current workload. This ensures optimal resource utilization and flexibility to varying request volumes.
+        \item \textbf{Service Management Layer:} is responsible for managing the coordination between microservices. It's components include: the Data Layer Load Balancer, which manages the requests to the database replicas. The Replication-Consistency Middle-ware, handling data replication and consistency. The Container Orchestration Platform, managing the runtime allocation and distribution of microservices.
+        \item \textbf{Data Layer:} manages data storage persistently leveraging replicated databases to achieve performance optimization and fault tolerance. All the data has been partitioned across databases with different responsibilities, ensuring that each microservice has access only to the minimal required amount of data.
+    \end{itemize}
+
+    Communication between the components relies on REST APIs (HTTPS), with TCP/IP for lower-level communication, especially with the Service Management Layer and with the Data Layer.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=1.6\linewidth, trim=0cm 0cm -30cm 0cm, clip]
+        {images/DeployDiagram.pdf}
+        \caption{Deploy Diagram}
+        \label{fig:deploy-diagrm}
+    \end{figure}
+
+    \subsection{Deployment Design Decisions}
+    \begin{itemize}
+        \item API Gateway
+        \item Firewall
+        \item Scalability
+        \item Resiliency
+        \item Orchestration Platform
+        \item Replication and Data Consistency
+        \item Client
+    \end{itemize}
     
 
 
@@ -90,3 +120,5 @@
     \section{Selected Architectural Styles and Patterns}
     
     \section{Other Design Decisions}
+
+    \includegraphics[width=1.15\linewidth, trim=1cm 0cm -1.5cm 0.5cm, clip]
