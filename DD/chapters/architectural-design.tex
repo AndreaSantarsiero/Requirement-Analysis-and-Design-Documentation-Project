@@ -89,30 +89,35 @@
 
     % 1) /authentication
     %    - /signUp
-    %    - /verifyProfile
+    %    - /verifyMail
     %    - /login
-    %    - /resendVerificationEmail
-    %    - /validateToken   (opzionale: di norma gestito dal Gateway)
 
-    % 2) /trip
-    %    - /createTrip
+    % 2) /mail
+    %    - /sendVerificationEmail
+
+    % 3) /trip
     %    - /getTrip
     %    - /listTrips
-    %    - /setBikePath              % (associazione opzionale Trip -> BikePath)
+    %    - /addTrip
+    %    - /linkBikePaht              % (associazione opzionale Trip -> BikePath)
 
-    % 3) /pathReport
-    %    - /createDraft
-    %    - /updateDraft
-    %    - /confirm
+    % 4) /pathReport
+    %    - /create
     %    - /publish
     %    - /getReport
-    %    - /listMyReports
+    %    - /listReports         % (PathReportId)
+    
+    % 5) /segmentReport
+    %    - /searchSegment
+    %    - /create
+    %    - /addObstacle
+    %    - /removeObstacle
+    %    - /setStatus
+    %    - /delete
 
-    % 4) /bikePath
-    %    - /search                          % (origin/destination -> alternative paths + score)
+    % 6) /search
+    %    - /listBikePaths                 % (origin/destination -> alternative paths + score)
     %    - /getBikePath
-    %    - /listBikePaths
-    %    - /getScores                        % (score per origin/destination)
 
 
 
