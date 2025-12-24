@@ -6,8 +6,85 @@
     
     \section{Deployment View}
     
+
+
     \section{Runtime View}
+    \noindent In this section the component interfaces defined are described, highlighting for each one the expected inputs and outputs.
+
+    \subsection{REST API Endpoints}
+    \noindent Each microservice of the system exposes one or more interfaces, which are the resource endpoints of the defined REST API. The Service Orchestrator is responsible for carrying out the Service Discovery process among the physical servers, as it is the one that knows how microservices are deployed on the different machines at every instant, and can thus route the requests aimed at the specific resources to the correct location for the corresponding microservice.
     
+    \noindent The structure of an API request directed to a microservice of the system must adhere to the following structure:
+    \vspace{3mm}
+
+    \noindent \texttt{https://DOMAIN/api/VERSION/INTERFACE/FUNCTION}
+    \vspace{3mm}
+
+    \noindent where:
+    \begin{itemize}
+        \item The communication protocol must be \texttt{HTTPS}
+        \item \texttt{DOMAIN} is the domain name or IP address of the BBP server hosting the microservice
+        \item \texttt{/api/} highlights that the request is aimed at an API resource
+        \item \texttt{VERSION} is the version of the API to be addressed
+        \item \texttt{INTERFACE} is the first-level hierarchy, indicating the specific interface to be addressed (not the actual microservices, as they could expose more than one interface): every interface keeps the same name indicated in the Component View in Section 2.2.1, but without the final "Interface" keyword
+        \item \texttt{FUNCTION} is the API procedure of the specified interface that is being requested
+    \end{itemize}
+    \vspace{3mm}
+
+    \noindent The following is a list of all the API endpoints, grouped by interface: for each one, the expected input parameters, responses1 (with eventual important headers), and output values are listed. All request and response bodies are encoded in JSON. Authentication, when required, is provided through the header:
+    \vspace{3mm}
+
+    \noindent \texttt{Authorization: Bearer <token>}
+    \vspace{3mm}
+
+    \noindent Common response format errors:
+    \begin{itemize}
+        \item \textbf{400 Bad Request}: \{ error: Enum(missingFields, invalidFormat, invalidValue), details: String \}
+        \item \textbf{401 Unauthorized}: \{ error: Enum(missingToken, invalidToken, expiredToken) \}
+        \item \textbf{403 Forbidden}: \{ error: Enum(notAllowed) \}
+        \item \textbf{404 Not Found}: \{ error: Enum(notFound) \}
+        \item \textbf{409 Conflict}: \{ error: Enum(conflict) \}
+    \end{itemize}
+    \vspace{6mm}
+
+
+    % Lista REST API endpoints da documentare (raggruppati per INTERFACE):
+
+    % 1) /authentication
+    %    - /signUp
+    %    - /verifyProfile
+    %    - /login
+    %    - /resendVerificationEmail
+    %    - /validateToken   (opzionale: di norma gestito dal Gateway)
+
+    % 2) /trip
+    %    - /createTrip
+    %    - /getTrip
+    %    - /listTrips
+    %    - /setBikePath              % (associazione opzionale Trip -> BikePath)
+
+    % 3) /pathReport
+    %    - /createDraft
+    %    - /updateDraft
+    %    - /confirm
+    %    - /publish
+    %    - /getReport
+    %    - /listMyReports
+
+    % 4) /bikePath
+    %    - /search                          % (origin/destination -> alternative paths + score)
+    %    - /getBikePath
+    %    - /listBikePaths
+    %    - /getScores                        % (score per origin/destination)
+
+
+
+
+    \subsection{Other Interfaces}
+    \noindent TODO
+
+
+
     \section{Component Interfaces}
     
     \section{Selected Architectural Styles and Patterns}
