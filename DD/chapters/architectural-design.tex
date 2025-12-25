@@ -94,7 +94,7 @@
     \begin{figure}[htbp]
         \centering
         \includegraphics[width=1.6\linewidth, trim=0cm 0cm -30cm 0cm, clip]
-        {images/DeploymentDiagram.pdf}
+        {images/DeployDiagram.pdf}
         \caption{Deploy Diagram}
         \label{fig:deploy-diagrm}
     \end{figure}
@@ -104,11 +104,13 @@
         \item \textbf{API Gateway:} The entry point of the application is an API gateway implemented using NGINX in a dedicated container. This component acts as a reverse proxy and forwards requests from the user layer to the correct microservice. It also collaborates with the Profile Authentication Manager in order to filter unauthorized requests. Lastly it performs load balancing of the incoming requests. This component is therefore useful to simplify routing logic and improve the security of the whole system.
         \item \textbf{Firewall:} A Firewall is placed right before any requests reaches the server. It is the first line of defense of the system, filtering traffic right before it reaches the application layer. It's goal is to block unauthorized traffic, prevent malicious access and DDoS attacks.
         \item \textbf{Scalability:} The architecture achieves high scalability through horizontal partitioning at both application and data layers. At the Application Layer the use of containerized microservices allows to dynamically instantiate as many replicas as needed based on current traffic. At the Data Layer scalability is ensured by the presence of multiple replicated databases. In this context a critical component is the Data Layer Load Balancer, responsible for distributing the queries across the different replicas, preventing bottlenecks on single nodes.
-        \item \textbf{Resiliency:}
-        \item \textbf{Orchestration Platform:}
-        \item \textbf{Replication and Data Consistency:}
-        \item \textbf{Client:}
+        \item \textbf{Resiliency: } In the Data Layer Resiliency is ensured by redundancy. The presence of multiple replicated instances of the database ensures data availability for the users in case of multiple failures. The replication at the Data Layer is managed by the Replication Consistency Service, whose goal is to ensure that the information in the different instances of the databases stays consistent. In the Application Layer Resiliency is ensured by the modularity of the microservices, this allows the system to keep most functionalities available even in the case that a microservice crashes. Moreover the Container Orchestration Platform monitors the state of the services and manages the automatic restart of the containers if failures occur.
+        
+        \item \textbf{Client:} The client is hosted on a Smartphone device, with a User Interface, a Recording Manager and a local database. The goal of the Recording Manager is to locally process sensor data and interact with third party systems such as meteorological services and OpenStreetMap, while the local database, consisting of a single json file, is used to buffer collected data of ongoing trips, in order to ensure that in case of failures it is not lost.
+
+        \item \textbf{Container Orchestrator:} The management of containers life-cycle is achieved using Kubernetes, which serves as the orchestration platform using Docker as the container runtime. Kubernetes operates across the various Orchestration Nodes in the Application Layer, automating deployment, scaling and scheduling of microservices. The choice of Kubernetes and Docker is due to the fact that they are the most widely adopted platforms and are well known from developers.
     \end{itemize}
+    
     
 
 
