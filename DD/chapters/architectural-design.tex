@@ -1,15 +1,82 @@
 \chapter{Architectural Design}
     
     \section{Overview}
+    In this section, a general description of the architecture of the BBP system is provided.
+    The main architectural styles to be followed are:
+    
+    \begin{itemize}
+        \item \textbf{Client--Server Architecture:} the system separates user interaction from business logic.
+        Users access BBP through a mobile application, while server-side services provide the core
+        functionalities through exposed APIs. This separation supports scalability and allows the backend
+        to evolve independently from the client.
+    
+        \item \textbf{4-Tier Architecture:} the overall system is organized into four layers with distinct
+        responsibilities (as detailed in the Deployment View): (i) Presentation Layer (mobile client),
+        (ii) Application Layer (business logic), (iii) Service Management Layer (coordination and runtime
+        management), and (iv) Data Layer (persistent storage). This structure improves modularity and
+        maintainability, and enables replication and fault tolerance.
+    
+        \item \textbf{Microservices:} backend functionalities are split into independent microservices, each
+        responsible for a coherent part of the domain (authentication, search, trips, reporting). Each
+        service can be deployed, scaled, and updated independently, and interacts with data only through
+        dedicated DBMS APIs, reducing coupling to storage technologies.
+    
+        \item \textbf{REST (Representational State Transfer):} communication is based on REST APIs over HTTPS.
+        This choice enforces a uniform interaction model, provides technology-neutral interfaces, and
+        allows the mobile app to access services through stable contracts.
+    \end{itemize}
+    
+    \noindent A key design choice of BBP is that the \emph{Application Layer} is split between client and server.
+    On the client side, the MobileApp includes application logic strictly related to the device context, the live recordings. This logic is kept on the client to increase robustness: during a trip, the connection quality can vary significantly and temporary loss of signal is common. If recording data were streamed continuously to the backend, connectivity disruptions could lead to partial uploads and, in the worst case, loss of recorded information. By recording locally and persisting buffered data on the device, the trip can be captured reliably even in the presence of intermittent connectivity; only once the recording is stopped the data are forwarded to the server services for long-term storage and further processing.
+    On the server side, the application logic includes the business services that must be shared across users (authentication, search, trip storage and retrieval, and report management), implemented as containerized microservices.
+    
+    \noindent Concerning persistent data, the Data Layer is partitioned across multiple databases with distinct responsibilities.
+    
     
     \section{Component View}
+    In this section, the main components of the BBP system are outlined, with a description of what each of them aims to accomplish. Components are derived from the product functions described in the RASD and grouped by affinity into microservices, following the idea of bounded contexts. The component diagram highlights the main provided/required interfaces and the dependencies among subsystems, including external providers (maps, weather, device sensors) and the persistent storage accessed through DBMS APIs.
+    
+    \subsection{Component Diagram}
     
     \begin{figure}[htbp]
         \centering
-        \includegraphics[width=1.1\linewidth]
-        {images/ComponentDiagram.pdf}
+        \includegraphics[width=1.1\linewidth]{images/ComponentDiagram.pdf}
         \caption{BBP Component Diagram}
+        \label{fig:bbp-component-diagram}
     \end{figure}
+    
+    \subsection{Components Description}
+    Each of the following components shall be thought of as a collection of simpler units that closely interact together to provide the offere functionalities. The internal decomposition is left to implementation choices,
+    as long as the responsibilities described below are fulfilled.
+    
+    \begin{enumerate}
+        \item \textbf{MobileApp - UI:} manages all user interactions within the application. It renders views, collects user input, and coordinates the user workflows by invoking the appropriate backend services.
+        It does not contain business logic that must be shared across users; instead, it acts as the interaction point between the user and the system capabilities.
+    
+        \item \textbf{MobileApp - RecordingManager:} manages live recording sessions on the mobile device. It orchestrates the acquisition of data from device sensors and enriches it with context information obtained
+        from external providers (e.g., map and weather). It is also responsible for preparing the recorded data so that it can be reliably delivered to the backend when appropriate, while keeping the device-specific logic
+        on the client side.
+    
+        \item \textbf{MobileApp -- LocalDB:} is a local persistence artifact used to buffer information on the device.
+        Its purpose is to increase robustness during recording sessions (e.g., handling temporary lack of connectivity and storing automatically acquired data). The mobile-side application logic interacts with this artifact to store and retrieve information without requiring continuous communication with the server.
+    
+        \item \textbf{AuthenticationMicroService - AuthenticationManager:} handles user identity management, including registration and login workflows and the associated verification steps. It is the authority responsible for issuing and validating authentication credentials, and it provides the authorization support required by the other backend services to enforce access control.
+    
+        \item \textbf{MailingService:} provides email delivery capabilities needed by the authentication workflows. It is treated as an externalized capability, invoked by the authentication subsystem when user-facing email communication is required.
+    
+        \item \textbf{SearchMicroService - SearchManager:} implements the logic for retrieving and presenting bike-path information to users. It queries the bike path data store.
+    
+        \item \textbf{TripMicroService - TripManager:} manages the lifecycle of user trips. This includes storing newly recorded trips received from the client, retrieving past trips, and maintaining their associations with the
+        corresponding bike-path entities when existing. It encapsulates all trip related business rules and persists data through the dedicated database subsystem.
+    
+        \item \textbf{ReportingMicroService - PathReportManager:} manages reports associated with a bike path.
+        It handles the creation, retrieval, listing, and publication of reports, coordinating access control and data persistence through the reporting database.
+    
+        \item \textbf{ReportingMicroService - SegReportManager:} manages creation and editing of reports. It supports the specification of segment level reports by adding/removing obstacles and updating status.
+    
+        \item \textbf{Data Subsystems (ProfilesDB, TripsDB, ReportsDB, SinglePathDB):} represent the persistent storage of the system, partitioned by responsibility. Each database is accessed only through its DBMS API, preventing direct coupling between microservices and storage technologies.
+    \end{enumerate}
+
     
     \section{Deployment View}
     The system is structured as a distributed microservice architecture using containers to obtain resiliency, modularity and scalability. Each layer has distinct responsibilities and is deployed across a collection of servers to guarantee replication and fault tolerance.
