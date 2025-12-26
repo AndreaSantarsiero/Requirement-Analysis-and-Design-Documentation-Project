@@ -138,14 +138,17 @@
     \vspace{3mm}
 
     \noindent After introducing the common conventions adopted by the API (standard error formats, data types and enumerations), the following section lists all the endpoints grouped by interface. For each endpoint, we report the expected input parameters, the possible responses (including relevant headers when applicable), and the returned output values. All request and response bodies are encoded in JSON. When authentication is required, it is provided through the header:
-    \vspace{3mm}
+    \vspace{2mm}
 
     \noindent \texttt{Authorization: Bearer <token>}
+    \vspace{2mm}
+
+    \noindent For all endpoints requiring authentication, the API gateway (or the service itself) returns \textbf{401 Unauthorized} if the \texttt{Authorization} header is missing, invalid or expired.
     \vspace{3mm}
 
-    \noindent Common response format errors:
+    \subsubsection {Common response format errors}
     \begin{itemize}
-        \item \textbf{400 Bad Request}: \{ error: Enum(missingFields, invalidFormat, invalidValue), details: String \}
+        \item \textbf{400 Bad Request}: \{ error: Enum(missingFields, invalidValue), details: String \}
         \item \textbf{401 Unauthorized}: \{ error: Enum(missingToken, invalidToken, expiredToken) \}
         \item \textbf{403 Forbidden}: \{ error: Enum(notAllowed) \}
         \item \textbf{404 Not Found}: \{ error: Enum(notFound) \}
@@ -200,7 +203,7 @@
     \paragraph{Domain Samples}
     \begin{itemize}
         \item \texttt{MotionSample} \\
-        \textit{Description:} A time-stamped observation of the cyclist's motion during a Trip. It captures the current position and motion quantities measured by device sensors in the world (e.g., accelerometer, gyroscope). Motion samples support both trip analytics and automatic inference of path conditions.
+        \textit{Description:} A time-stamped observation of the cyclist's motion during a Trip. It captures the current position and motion quantities measured by device sensors such as accelerometer and gyroscope.
     \begin{verbatim}
     {
         timestamp: DateTime,
@@ -252,42 +255,619 @@
     \vspace{4mm}
 
 
+    \subsubsection{/authentication}
+    \noindent The \texttt{/authentication} interface provides endpoints for user registration, email verification, and login. Unless otherwise specified, endpoints in this interface do not require authentication.
+    \begin{itemize}
+        \item \texttt{/signUp}
+        
+        \textit{parameters:}
+    \begin{verbatim}
+    {
+        email: String,
+        password: String,
+        profile: {
+            name: String,
+            surname: String,
+            dateOfBirth: Date
+        }
+    }
+    \end{verbatim}
+
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{201 Created:}
+            
+            body: \{ userId: int \}
+
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidPassword), details: String \}
+
+            \item \textbf{409 Conflict:}
+            
+            body: \{ error: Enum(conflict), details: String \}
+        \end{itemize}
 
 
-    % Lista REST API endpoints da documentare (raggruppati per INTERFACE):
+        \vspace{2mm}
+        \item \texttt{/verifyMail}
+        
+        \textit{parameters:} \{ userId: int, verificationCode: String \}
+        
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: \{ cause: Enum(emailVerified) \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{404 Not Found:}
+            
+            body: \{ error: Enum(notFound), details: String \}
+            
+            \item \textbf{409 Conflict:}
+            
+            body: \{ error: Enum(conflict), details: String \}
+        \end{itemize}
 
-    % 1) /authentication
-    %    - /signUp
-    %    - /verifyMail
-    %    - /login
+        \vspace{2mm}
+        \item \texttt{/login}
+        
+        \textit{parameters:} \{ email: String, password: String \}
+        
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: \{ cause: Enum(successfulLogin), token: String, userId: int, expiresAt: DateTime \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{401 Unauthorized:}
+            
+            body: \{ error: Enum(invalidCredentials), details: String \}
+            
+            \item \textbf{403 Forbidden:}
+            
+            body: \{ error: Enum(notAllowed), details: String \}
+        \end{itemize}
+    \end{itemize}
+    \vspace{8mm}
 
-    % 2) /mail
-    %    - /sendVerificationEmail
 
-    % 3) /trip
-    %    - /getTrip
-    %    - /listTrips
-    %    - /addTrip
-    %    - /linkBikePaht              % (associazione opzionale Trip -> BikePath)
+    \subsubsection{/mail}
+    \noindent The \texttt{/mail} interface exposes email-related operations, used mainly for account verification workflows. Unless otherwise specified, endpoints in this interface do not require authentication. However, rate limiting and abuse prevention are assumed.
+    \begin{itemize}
+        \item \texttt{/sendVerificationEmail}
+        
+        \textit{parameters:} \{ email: String \}
+        
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: \{ cause: Enum(verificationEmailSent) \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{404 Not Found:}
+            
+            body: \{ error: Enum(notFound), details: String \}
+            
+            \item \textbf{409 Conflict:}
+            
+            body: \{ error: Enum(conflict), details: String \}
+        \end{itemize}
+    \end{itemize}
+    \vspace{8mm}
 
-    % 4) /pathReport
-    %    - /create
-    %    - /publish
-    %    - /getReport
-    %    - /listReports         % (PathReportId)
-    
-    % 5) /segmentReport
-    %    - /searchSegment
-    %    - /create
-    %    - /addObstacle
-    %    - /removeObstacle
-    %    - /setStatus
-    %    - /delete
 
-    % 6) /search
-    %    - /listBikePaths                 % (origin/destination -> alternative paths + score)
-    %    - /getBikePath
+    \subsubsection{/trip}
+    \noindent All \texttt{/trip} endpoints require a valid Bearer token.
+    \begin{itemize}
+        \item \texttt{/addTrip}
+        
+        \textit{parameters:}
+    \begin{verbatim}
+    {
+        startDateTime: DateTime,
+        endDateTime: DateTime,
+        metrics: {
+            totalDistance: Double,
+            averageSpeed: Double,
+            totalAscent: Double
+        },
+        motionSamples: [ MotionSample ],
+        weatherSamples: [ WeatherSample ]   // optional (when available)
+    }
+    \end{verbatim}
 
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{201 Created:}
+            
+            body: \{ tripId: int \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidTimeRange, invalidSamples, invalidMetrics), details: String \}
+        \end{itemize}
+
+        \vspace{2mm}
+        \item \texttt{/getTrip}
+        
+        \textit{parameters:} \{ tripId: int \}
+        
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: TripDetails
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{403 Forbidden:}
+            
+            body: \{ error: Enum(notAllowed), details: String \}
+            
+            \item \textbf{404 Not Found:}
+            
+            body: \{ error: Enum(notFound), details: String \}
+        \end{itemize}
+
+        \vspace{2mm}
+        \item \texttt{/listTrips}
+        
+        \textit{parameters:}
+    \begin{verbatim}
+    {
+        from: DateTime,   // optional
+        to: DateTime,     // optional
+        page: int,
+        pageSize: int
+    }
+    \end{verbatim}
+        
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: \{ trips: [TripSummary], page: int, pageSize: int, total: int \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue, invalidTimeRange), details: String \}
+        \end{itemize}
+
+        \vspace{2mm}
+        \item \texttt{/linkBikePath}
+        
+        \textit{parameters:}
+    \begin{verbatim}
+    {
+        tripId: int,
+        bikePathId: int | null   // null to unlink
+    }
+    \end{verbatim}
+        
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: \{ cause: Enum(bikePathLinked, bikePathUnlinked) \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{403 Forbidden:}
+            
+            body: \{ error: Enum(notAllowed), details: String \}
+            
+            \item \textbf{404 Not Found:}
+            
+            body: \{ error: Enum(notFound), details: String \}
+            
+            \item \textbf{409 Conflict:}
+            
+            body: \{ error: Enum(conflict), details: String \}
+        \end{itemize}
+    \end{itemize}
+    \vspace{8mm}
+
+
+    \subsubsection{/pathReport}
+    \noindent All \texttt{/pathReport} endpoints require a valid Bearer token. Only \texttt{published} reports are visible to the community and contribute to aggregated path information. When a report refers to a non-existing \texttt{BikePath}, the server is responsible for resolving it and, if needed, creating the corresponding \texttt{BikePath} internally. Moreover, \texttt{PathReportStatus} follows a forward-only lifecycle; any attempt to perform backward transitions results in an error response (typically \textbf{409 Conflict}).
+    \begin{itemize}
+        \item \texttt{/create}
+        
+        \textit{parameters:}
+    \begin{verbatim}
+    {
+        bikePathId: int | null,
+        relatedTripId: int,                 // optional
+        pathStatus: MaintenanceStatus,      // optional
+        status: PathReportStatus           // draft | confirmed (published via /publish)
+    }
+    \end{verbatim}
+
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{201 Created:}
+            
+            body: \{ reportId: int \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{409 Conflict:}
+            
+            body: \{ error: Enum(conflict), details: String \}
+        \end{itemize}
+
+        \item \texttt{/edit}
+        
+        \textit{parameters:}
+    \begin{verbatim}
+    {
+        reportId: int,
+        bikePathId: int | null,
+        relatedTripId: int,                 // optional
+        pathStatus: MaintenanceStatus,      // optional
+        status: PathReportStatus           // draft | confirmed (published via /publish)
+    }
+    \end{verbatim}
+
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: \{ cause: Enum(reportEdited) \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{403 Forbidden:}
+            
+            body: \{ error: Enum(notAllowed), details: String \}
+            
+            \item \textbf{404 Not Found:}
+            
+            body: \{ error: Enum(notFound), details: String \}
+            
+            \item \textbf{409 Conflict:}
+            
+            body: \{ error: Enum(conflict), details: String \}
+        \end{itemize}
+
+        \vspace{2mm}
+        \item \texttt{/publish}
+        
+        \textit{parameters:} \{ reportId: int \}
+        
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: \{ cause: Enum(reportPublished) \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{403 Forbidden:}
+            
+            body: \{ error: Enum(notAllowed), details: String \}
+            
+            \item \textbf{404 Not Found:}
+            
+            body: \{ error: Enum(notFound), details: String \}
+            
+            \item \textbf{409 Conflict:}
+            
+            body: \{ error: Enum(conflict), details: String \}
+        \end{itemize}
+
+        \vspace{2mm}
+        \item \texttt{/getReport}
+        
+        \textit{parameters:} \{ reportId: int \}
+        
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: PathReportDetails
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{403 Forbidden:}
+            
+            body: \{ error: Enum(notAllowed), details: String \}
+            
+            \item \textbf{404 Not Found:}
+            
+            body: \{ error: Enum(notFound), details: String \}
+        \end{itemize}
+
+        \vspace{2mm}
+        \item \texttt{/listReports}
+        
+        \textit{parameters:}
+    \begin{verbatim}
+    {
+        status: PathReportStatus,    // optional
+        from: DateTime,              // optional
+        to: DateTime,                // optional
+        page: int,
+        pageSize: int
+    }
+    \end{verbatim}
+        
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: \{ reports: [PathReportSummary], page: int, pageSize: int, total: int \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue, invalidTimeRange), details: String \}
+        \end{itemize}
+    \end{itemize}
+    \vspace{8mm}
+
+
+    \subsubsection{/segmentReport}
+    \noindent All \texttt{/segmentReport} endpoints require a valid Bearer token. SegmentReports are meaningful only within the context of a PathReport. Similarly to \texttt{BikePath} resolution and report handling, the system is responsible for deciding whether a referenced \texttt{StreetSegment} already exists in the underlying street network and, if not, for creating it internally when sufficient information is provided. This allows Users to report segment-level conditions even when the infrastructure model is incomplete, while keeping the creation and normalization of street segments under server control.
+    \begin{itemize}
+        \item \texttt{/searchSegment}
+        
+        \textit{parameters:}
+    \begin{verbatim}
+    {
+        query: {
+            streetName: String,        // optional
+            city: String,              // optional
+            area: BoundingBox,         // optional
+            near: Position             // optional
+        }
+    }
+    \end{verbatim}
+
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: \{ segments: [StreetSegmentSummary] \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+        \end{itemize}
+
+        \vspace{2mm}
+        \item \texttt{/create}
+        
+        \textit{parameters:}
+    \begin{verbatim}
+    {
+        reportId: int,
+        streetSegmentId: int | null,
+        from: Position,
+        to: Position,
+        status: MaintenanceStatus,    // optional
+        obstacles: [ObstaclePayload]  // optional
+    }
+    \end{verbatim}
+
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{201 Created:}
+            
+            body: \{ segmentReportId: int \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{403 Forbidden:}
+            
+            body: \{ error: Enum(notAllowed), details: String \}
+            
+            \item \textbf{404 Not Found:}
+            
+            body: \{ error: Enum(notFound), details: String \}
+            
+            \item \textbf{409 Conflict:}
+            
+            body: \{ error: Enum(conflict), details: String \}
+        \end{itemize}
+
+        \vspace{2mm}
+        \item \texttt{/setStatus}
+        
+        \textit{parameters:} \{ segmentReportId: int, status: MaintenanceStatus \}
+        
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: \{ cause: Enum(statusUpdated) \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{403 Forbidden:}
+            
+            body: \{ error: Enum(notAllowed), details: String \}
+            
+            \item \textbf{404 Not Found:}
+            
+            body: \{ error: Enum(notFound), details: String \}
+            
+            \item \textbf{409 Conflict:}
+            
+            body: \{ error: Enum(conflict), details: String \}
+        \end{itemize}
+
+        \vspace{2mm}
+        \item \texttt{/addObstacle}
+        
+        \textit{parameters:}
+    \begin{verbatim}
+    {
+        segmentReportId: int,
+        obstacle: {
+            type: ObstacleType,
+            description: String,     // optional
+            position: Position
+        }
+    }
+    \end{verbatim}
+
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{201 Created:}
+            
+            body: \{ obstacleId: int \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{403 Forbidden:}
+            
+            body: \{ error: Enum(notAllowed), details: String \}
+            
+            \item \textbf{404 Not Found:}
+            
+            body: \{ error: Enum(notFound), details: String \}
+            
+            \item \textbf{409 Conflict:}
+            
+            body: \{ error: Enum(conflict), details: String \}
+        \end{itemize}
+
+        \vspace{2mm}
+        \item \texttt{/removeObstacle}
+        
+        \textit{parameters:} \{ segmentReportId: int, obstacleId: int \}
+        
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: \{ cause: Enum(obstacleRemoved) \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{403 Forbidden:}
+            
+            body: \{ error: Enum(notAllowed), details: String \}
+            
+            \item \textbf{404 Not Found:}
+            
+            body: \{ error: Enum(notFound), details: String \}
+            
+            \item \textbf{409 Conflict:}
+            
+            body: \{ error: Enum(conflict), details: String \}
+        \end{itemize}
+
+        \vspace{2mm}
+        \item \texttt{/delete}
+        
+        \textit{parameters:} \{ segmentReportId: int \}
+        
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: \{ cause: Enum(segmentReportDeleted) \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{403 Forbidden:}
+            
+            body: \{ error: Enum(notAllowed), details: String \}
+            
+            \item \textbf{404 Not Found:}
+            
+            body: \{ error: Enum(notFound), details: String \}
+            
+            \item \textbf{409 Conflict:}
+            
+            body: \{ error: Enum(conflict), details: String \}
+        \end{itemize}
+    \end{itemize}
+    \vspace{8mm}
+
+
+    \subsubsection{/search}
+    \noindent The \texttt{/search} interface includes discovery endpoints. They can be accessed by both registered and unregistered users. When a Bearer token is provided, the server may include caller-specific fields (e.g., whether a path is owned/followed), but this is optional.
+    \begin{itemize}
+        \item \texttt{/listBikePaths}
+        
+        \textit{parameters:}
+    \begin{verbatim}
+    {
+        origin: Position,
+        destination: Position,
+        maxAlternatives: int,      // optional
+        includeGeometry: Bool      // optional (default: true)
+    }
+    \end{verbatim}
+
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: \{ alternatives: [RouteAlternative] \}
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+        \end{itemize}
+
+        \vspace{2mm}
+        \item \texttt{/getBikePath}
+        
+        \textit{parameters:} \{ bikePathId: int \}
+        
+        \textit{responses:}
+        \begin{itemize}
+            \item \textbf{200 OK:}
+            
+            body: BikePathDetails
+            
+            \item \textbf{400 Bad Request:}
+            
+            body: \{ error: Enum(missingFields, invalidValue), details: String \}
+            
+            \item \textbf{404 Not Found:}
+            
+            body: \{ error: Enum(notFound), details: String \}
+        \end{itemize}
+    \end{itemize}
 
 
 
