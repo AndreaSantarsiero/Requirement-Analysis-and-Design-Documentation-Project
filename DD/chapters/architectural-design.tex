@@ -31,8 +31,10 @@
     On the server side, the application logic includes the business services that must be shared across users (authentication, search, trip storage and retrieval, and report management), implemented as containerized microservices.
     
     \noindent Concerning persistent data, the Data Layer is partitioned across multiple databases with distinct responsibilities.
-    
-    
+
+
+
+
     \section{Component View}
     In this section, the main components of the BBP system are outlined, with a description of what each of them aims to accomplish. Components are derived from the product functions described in the RASD and grouped by affinity into microservices, following the idea of bounded contexts. The component diagram highlights the main provided/required interfaces and the dependencies among subsystems, including external providers (maps, weather, device sensors) and the persistent storage accessed through DBMS APIs.
     
@@ -77,7 +79,9 @@
         \item \textbf{Data Subsystems (ProfilesDB, TripsDB, ReportsDB, SinglePathDB):} represent the persistent storage of the system, partitioned by responsibility. Each database is accessed only through its DBMS API, preventing direct coupling between microservices and storage technologies.
     \end{enumerate}
 
-    
+
+
+
     \section{Deployment View}
     The system is structured as a distributed microservice architecture using containers to obtain resiliency, modularity and scalability. Each layer has distinct responsibilities and is deployed across a collection of servers to guarantee replication and fault tolerance.
 
@@ -110,8 +114,8 @@
 
         \item \textbf{Container Orchestrator:} The management of containers life-cycle is achieved using Kubernetes, which serves as the orchestration platform using Docker as the container runtime. Kubernetes operates across the various Orchestration Nodes in the Application Layer, automating deployment, scaling and scheduling of microservices. The choice of Kubernetes and Docker is due to the fact that they are the most widely adopted platforms and are well known from developers.
     \end{itemize}
-    
-    
+
+
 
 
     \section{Runtime View}
@@ -872,7 +876,11 @@
 
 
     \subsection{Other Interfaces}
-    \noindent TODO
+    \noindent The runtime interactions of BBP are exposed through the REST API interfaces documented in the previous section. No additional external-facing interfaces are required for the purposes of this project.
+    \vspace{3mm}
+
+    \noindent Whenever internal communication among backend components is needed, it is handled either within the same service boundary or through controlled service-to-service interactions mediated by the API gateway/service orchestrator. Such internal interactions are considered implementation details and are not exposed as separate interfaces to clients.
+
 
 
 
