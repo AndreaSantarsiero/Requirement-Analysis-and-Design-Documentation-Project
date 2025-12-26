@@ -11,7 +11,10 @@
 \usepackage{float}
 \usepackage[english]{babel}
 \usepackage{makeidx}
-\usepackage{xcolor,enumitem}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\definecolor{bbpDarkGray}{RGB}{105,105,105}
 
 
 \titleformat{\chapter}[hang]
@@ -22,6 +25,13 @@
 \pagestyle{empty}
 
 \setlength{\droptitle}{-5em}
+
+
+% Slightly larger + dark gray subsubsection titles
+\titleformat{\subsubsection}
+  {\color{bbpDarkGray}\normalfont\large\bfseries}
+  {\thesubsubsection}{1em}{}
+
 
 \usepackage{tocloft}
 

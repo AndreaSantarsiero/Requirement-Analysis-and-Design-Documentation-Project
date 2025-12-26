@@ -135,7 +135,7 @@
     \end{itemize}
     \vspace{3mm}
 
-    \noindent The following is a list of all the API endpoints, grouped by interface: for each one, the expected input parameters, responses1 (with eventual important headers), and output values are listed. All request and response bodies are encoded in JSON. Authentication, when required, is provided through the header:
+    \noindent After introducing the common conventions adopted by the API (standard error formats, data types and enumerations), the following section lists all the endpoints grouped by interface. For each endpoint, we report the expected input parameters, the possible responses (including relevant headers when applicable), and the returned output values. All request and response bodies are encoded in JSON. When authentication is required, it is provided through the header:
     \vspace{3mm}
 
     \noindent \texttt{Authorization: Bearer <token>}
@@ -150,6 +150,106 @@
         \item \textbf{409 Conflict}: \{ error: Enum(conflict) \}
     \end{itemize}
     \vspace{6mm}
+
+
+    \subsubsection{Supporting Payload Types}
+    \noindent This section defines the JSON payload types used across multiple API endpoints. The goal is to provide a consistent reference for request and response bodies without repeating the same structures in every endpoint description.
+    \vspace{2mm}
+
+    \noindent Unless otherwise specified, all fields are required. Optional fields are explicitly marked as such. All payloads are encoded in JSON and follow the naming conventions introduced in the API section.
+    \vspace{4mm}
+
+    \paragraph{Value Types}
+    \begin{itemize}
+        \item \texttt{Position} \\
+        \textit{Description:} Three-dimensional geographic position associated with trip and path data. Coordinates are expressed as latitude and longitude, while altitude represents the elevation above sea level.
+    \begin{verbatim}
+    {
+        latitude: Double,
+        longitude: Double,
+        altitude: Double
+    }
+    \end{verbatim}
+
+        \item \texttt{Vector3D} \\
+        \textit{Description:} Three-dimensional vector used for motion-related quantities such as acceleration and rotation rate.
+    \begin{verbatim}
+    {
+        x: Double,
+        y: Double,
+        z: Double
+    }
+    \end{verbatim}
+
+        \item \texttt{BoundingBox} \\
+        \textit{Description:} Rectangular geographic area, used for spatial queries.
+    \begin{verbatim}
+    {
+        minLat: Double,
+        minLon: Double,
+        maxLat: Double,
+        maxLon: Double
+    }
+    \end{verbatim}
+    \end{itemize}
+    \vspace{4mm}
+
+
+    \paragraph{Domain Samples}
+    \begin{itemize}
+        \item \texttt{MotionSample} \\
+        \textit{Description:} A time-stamped observation of the cyclist's motion during a Trip. It captures the current position and motion quantities measured by device sensors in the world (e.g., accelerometer, gyroscope). Motion samples support both trip analytics and automatic inference of path conditions.
+    \begin{verbatim}
+    {
+        timestamp: DateTime,
+        position: Position,
+        acceleration: Vector3D,
+        rotationRate: Vector3D
+    }
+    \end{verbatim}
+
+        \item \texttt{WeatherSample} \\
+        \textit{Description:} A time-stamped snapshot of meteorological information, used to enrich a Trip when data for the relevant area and time is available from an external weather service.
+    \begin{verbatim}
+    {
+        timestamp: DateTime,
+        temperature: Double,
+        windSpeed: Double,
+        weatherCondition: WeatherCondition
+    }
+    \end{verbatim}
+    \end{itemize}
+    \vspace{4mm}
+
+
+    \paragraph{Enumerations}
+    \begin{itemize}
+        \item \texttt{MaintenanceStatus}\\
+        \textit{Description:} Qualitative status describing the perceived usability of a path or a street segment portion.
+        \vspace{1mm}\\
+        \texttt{Enum(optimal, medium, sufficient, requiresMaintenance)}
+
+        \vspace{2mm}
+        \item \texttt{PathReportStatus}\\
+        \textit{Description:} Lifecycle state of a PathReport. Only \texttt{published} reports contribute to community-visible aggregated information.
+        \vspace{1mm}\\
+        \texttt{Enum(draft, confirmed, published)}
+
+        \vspace{2mm}
+        \item \texttt{WeatherCondition}\\
+        \textit{Description:} Symbolic description of the weather observed at a given time and place, used to enrich trips with external meteorological information when available.
+        \vspace{1mm}\\
+        \texttt{Enum(sunny, partlyCloudy, cloudy, overcast, rainy, stormy, snowy, windy, foggy, hail, extreme)}
+
+        \vspace{2mm}
+        \item \texttt{ObstacleType}\\
+        \textit{Description:} Controlled vocabulary for common obstacle categories found along a path. These values represent persistent or temporary impediments that may affect safety or usability.
+        \vspace{1mm}\\
+        \texttt{Enum(pothole, surfaceDamage, looseMaterial, mud, standingWater, iceOrSnow, debris, vegetation, constructionWork, other)}
+    \end{itemize}
+    \vspace{4mm}
+
+
 
 
     % Lista REST API endpoints da documentare (raggruppati per INTERFACE):
