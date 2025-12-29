@@ -153,10 +153,10 @@
     \subsubsection {Common response format errors}
     \begin{itemize}
         \item \textbf{400 Bad Request}: \{ error: Enum(missingFields, invalidValue), details: String \}
-        \item \textbf{401 Unauthorized}: \{ error: Enum(missingToken, invalidToken, expiredToken) \}
-        \item \textbf{403 Forbidden}: \{ error: Enum(notAllowed) \}
-        \item \textbf{404 Not Found}: \{ error: Enum(notFound) \}
-        \item \textbf{409 Conflict}: \{ error: Enum(conflict) \}
+        \item \textbf{401 Unauthorized}: \{ error: Enum(missingToken, invalidToken, expiredToken, invalidCredentials), details: String \}
+        \item \textbf{403 Forbidden}: \{ error: Enum(notAllowed), details: String \}
+        \item \textbf{404 Not Found}: \{ error: Enum(notFound), details: String \}
+        \item \textbf{409 Conflict}: \{ error: Enum(conflict), details: String \}
     \end{itemize}
     \vspace{6mm}
 
@@ -673,6 +673,8 @@
         streetSegmentId: int | null,
         from: Position,
         to: Position,
+        streetName: String,      // optional
+        city: String,            // optional
         status: MaintenanceStatus,    // optional
         obstacles: [ObstaclePayload]  // optional
     }
