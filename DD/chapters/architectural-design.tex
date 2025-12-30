@@ -986,6 +986,14 @@
     \subsubsection*{SD1. Sign Up}
     The Unregistered User launches the BBP mobile app and navigates to the Sign-up page. They enter their personal information (name, surname, birthdate, email, and password) and submit the registration form via the \texttt{/api/v1/authentication/signUp} API. The request is handled by the AuthenticationManager, which validates the input and checks the ProfilesDB for existing accounts. If the email is not already used, the manager creates a new user profile and calls the MailingService to send a confirmation email containing a time-limited verification link. When the user receives the email and taps the link (within 24 hours), the mobile client invokes \texttt{/api/v1/authentication/verifyMail} with the provided userId and verification code. The AuthenticationManager then marks the account as verified in the ProfilesDB and transitions the user to the Registered User Dashboard. (If the link expires without being clicked, the AuthenticationManager discards the incomplete profile as specified in the requirements.)
 
+    \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-Signup.pdf}
+                 \caption{Sign UP}
+             \end{center}
+        \end{figure}
+    \newpage
+
     \newpage
     \subsubsection*{SD2. Login}
     The Unregistered User opens the login screen of the BBP app and enters their email and password. They submit the credentials via the \texttt{/api/v1/authentication/login} API. The AuthenticationManager validates the credentials against the data in ProfilesDB. If the credentials match and the account is already verified, the server returns 200 OK with an authentication token, and the mobile app navigates to the Registered User Dashboard. If the credentials are incorrect, a 401 Unauthorized error is returned and the user remains on the login page with an error message. If the account exists but is not yet verified, the AuthenticationManager returns 403 Forbidden with a message asking the user to complete email verification first.
