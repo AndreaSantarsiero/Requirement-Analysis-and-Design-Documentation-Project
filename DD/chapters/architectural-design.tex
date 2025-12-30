@@ -259,6 +259,136 @@
     \vspace{4mm}
 
 
+    \paragraph{Response Payload Types}
+    \begin{itemize}
+        \item \texttt{TripSummary}\\
+        \textit{Description:} Compact representation of a Trip, used in paginated listing endpoints.
+    \begin{verbatim}
+    {
+        tripId: int,
+        startDateTime: DateTime,
+        endDateTime: DateTime,
+        metrics: {
+            totalDistance: Double,
+            averageSpeed: Double,
+            totalAscent: Double
+        },
+        bikePathId: int | null
+    }
+    \end{verbatim}
+
+        \item \texttt{TripDetails}\\
+        \textit{Description:} Full representation of a Trip, including motion samples and optional weather enrichment.
+    \begin{verbatim}
+    {
+        tripId: int,
+        startDateTime: DateTime,
+        endDateTime: DateTime,
+        metrics: {
+            totalDistance: Double,
+            averageSpeed: Double,
+            totalAscent: Double
+        },
+        motionSamples: [ MotionSample ],
+        weatherSamples: [ WeatherSample ],     // optional
+        bikePathId: int | null
+    }
+    \end{verbatim}
+
+        \item \texttt{PathReportSummary}\\
+        \textit{Description:} Compact representation of a PathReport, used in paginated listing endpoints.
+    \begin{verbatim}
+    {
+        reportId: int,
+        bikePathId: int | null,
+        status: PathReportStatus,
+        pathStatus: MaintenanceStatus,      // optional
+        relatedTripId: int | null,
+        createdAt: DateTime
+    }
+    \end{verbatim}
+
+        \item \texttt{PathReportDetails}\\
+        \textit{Description:} Full representation of a PathReport, including its segment-level reports and obstacle references.
+    \begin{verbatim}
+    {
+        reportId: int,
+        bikePathId: int | null,
+        status: PathReportStatus,
+        pathStatus: MaintenanceStatus,      // optional
+        relatedTripId: int | null,
+        createdAt: DateTime,
+        segmentReports: [
+            {
+                segmentReportId: int,
+                streetSegmentId: int | null,
+                from: Position,
+                to: Position,
+                streetName: String,      // optional
+                city: String,            // optional
+                status: MaintenanceStatus,     // optional
+                obstacles: [
+                    {
+                        obstacleId: int,
+                        type: ObstacleType,
+                        description: String,   // optional
+                        position: Position
+                    }
+                ]
+            }
+        ]
+    }
+    \end{verbatim}
+
+        \item \texttt{StreetSegmentSummary}\\
+        \textit{Description:} Lightweight representation of a StreetSegment returned by search endpoints.
+    \begin{verbatim}
+    {
+        streetSegmentId: int,
+        name: String,
+        city: String,
+        currentStatus: MaintenanceStatus,
+        geometry: [ Position ]                 // optional
+    }
+    \end{verbatim}
+
+        \item \texttt{RouteAlternative}\\
+        \textit{Description:} A candidate route between an origin and a destination, ranked by the system and optionally including geometry.
+    \begin{verbatim}
+    {
+        bikePathId: int,
+        name: String,        // optional
+        score: Double,
+        status: MaintenanceStatus,
+        geometry: [ Position ]          // optional
+    }
+    \end{verbatim}
+
+        \item \texttt{BikePathDetails}\\
+        \textit{Description:} Full representation of a BikePath, including its structural definition over street segments and its current aggregated status.
+    \begin{verbatim}
+    {
+        bikePathId: int,
+        name: String,        // optional
+        score: Double,
+        status: MaintenanceStatus,
+        segments: [
+            {
+                streetSegmentId: int,
+                name: String,
+                city: String,
+                currentStatus: MaintenanceStatus,
+                from: Position,
+                to: Position,
+                geometry: [ Position ]
+            }
+        ]
+    }
+    \end{verbatim}
+    \end{itemize}
+    \vspace{4mm}
+
+
     \subsubsection{/authentication}
     \noindent The \texttt{/authentication} interface provides endpoints for user registration, email verification, and login. Unless otherwise specified, endpoints in this interface do not require authentication.
     \begin{itemize}
@@ -500,7 +630,6 @@
         bikePathId: int | null,
         relatedTripId: int,                 // optional
         pathStatus: MaintenanceStatus,      // optional
-        status: PathReportStatus           // draft | confirmed (published via /publish)
     }
     \end{verbatim}
 
@@ -676,7 +805,13 @@
         streetName: String,      // optional
         city: String,            // optional
         status: MaintenanceStatus,    // optional
-        obstacles: [ObstaclePayload]  // optional
+        obstacles: [
+                {
+                    type: ObstacleType,
+                    description: String,    // optional
+                    position: Position
+                }
+            ]
     }
     \end{verbatim}
 
@@ -704,86 +839,38 @@
         \end{itemize}
 
         \vspace{2mm}
-        \item \texttt{/setStatus}
-        
-        \textit{parameters:} \{ segmentReportId: int, status: MaintenanceStatus \}
-        
-        \textit{responses:}
-        \begin{itemize}
-            \item \textbf{200 OK:}
-            
-            body: \{ cause: Enum(statusUpdated) \}
-            
-            \item \textbf{400 Bad Request:}
-            
-            body: \{ error: Enum(missingFields, invalidValue), details: String \}
-            
-            \item \textbf{403 Forbidden:}
-            
-            body: \{ error: Enum(notAllowed), details: String \}
-            
-            \item \textbf{404 Not Found:}
-            
-            body: \{ error: Enum(notFound), details: String \}
-            
-            \item \textbf{409 Conflict:}
-            
-            body: \{ error: Enum(conflict), details: String \}
-        \end{itemize}
+        \item \texttt{/save}
 
-        \vspace{2mm}
-        \item \texttt{/addObstacle}
-        
         \textit{parameters:}
     \begin{verbatim}
     {
         segmentReportId: int,
-        obstacle: {
-            type: ObstacleType,
-            description: String,     // optional
-            position: Position
+        streetName: String,        // optional
+        city: String,              // optional
+        status: MaintenanceStatus,          // optional
+        obstacles: {
+            added: [
+                {
+                    type: ObstacleType,
+                    description: String,    // optional
+                    position: Position
+                }
+            ],
+            removed: [ int ]                // obstacleId list
         }
     }
     \end{verbatim}
 
         \textit{responses:}
         \begin{itemize}
-            \item \textbf{201 Created:}
-            
-            body: \{ obstacleId: int \}
-            
-            \item \textbf{400 Bad Request:}
-            
-            body: \{ error: Enum(missingFields, invalidValue), details: String \}
-            
-            \item \textbf{403 Forbidden:}
-            
-            body: \{ error: Enum(notAllowed), details: String \}
-            
-            \item \textbf{404 Not Found:}
-            
-            body: \{ error: Enum(notFound), details: String \}
-            
-            \item \textbf{409 Conflict:}
-            
-            body: \{ error: Enum(conflict), details: String \}
-        \end{itemize}
-
-        \vspace{2mm}
-        \item \texttt{/removeObstacle}
-        
-        \textit{parameters:} \{ segmentReportId: int, obstacleId: int \}
-        
-        \textit{responses:}
-        \begin{itemize}
             \item \textbf{200 OK:}
             
-            body: \{ cause: Enum(obstacleRemoved) \}
+            body: \{ cause: Enum(segmentReportSaved) \}
             
             \item \textbf{400 Bad Request:}
             
             body: \{ error: Enum(missingFields, invalidValue), details: String \}
-            
+
             \item \textbf{403 Forbidden:}
             
             body: \{ error: Enum(notAllowed), details: String \}
@@ -791,7 +878,7 @@
             \item \textbf{404 Not Found:}
             
             body: \{ error: Enum(notFound), details: String \}
-            
+
             \item \textbf{409 Conflict:}
             
             body: \{ error: Enum(conflict), details: String \}
