@@ -115,9 +115,82 @@
         \item \textbf{Container Orchestrator:} The management of containers life-cycle is achieved using Kubernetes, which serves as the orchestration platform using Docker as the container runtime. Kubernetes operates across the various Orchestration Nodes in the Application Layer, automating deployment, scaling and scheduling of microservices. The choice of Kubernetes and Docker is due to the fact that they are the most widely adopted platforms and are well known from developers.
     \end{itemize}
 
+    \newpage
+    \section{Runtime view}
+    In this section, the dynamic behavior of the BBP system is described. For each Use Case introduced in Section 3.1, \textit{Use Cases and Activity Diagrams}, of the RASD, the corresponding Sequence Diagram is presented, emphasizing the interactions and messages exchanged among components.
+    Minor or repetitive aspects have been omitted to keep the model readable and focused. These include most low-level user interactions within the app (e.g., form filling or trivial button presses), calls to purely retrieval-oriented API operations (e.g., many \texttt{GET} requests), and highly frequent routines such as token validation.
 
 
+    \titleformat{\subsubsection}
+    {\color{black}\normalfont\large\bfseries}
+    {\thesubsubsection}{1em}{}
 
+    
+    \subsubsection*{SD1. Sign Up}
+    The Unregistered User launches the BBP mobile app and navigates to the Sign-up page. They enter their personal information (name, surname, birthdate, email, and password) and submit the registration form via the \texttt{/api/v1/authentication/signUp} API. The request is handled by the AuthenticationManager, which validates the input and checks the ProfilesDB for existing accounts. If the email is not already used, the manager creates a new user profile and calls the MailingService to send a confirmation email containing a time-limited verification link. When the user receives the email and taps the link (within 24 hours), the mobile client invokes \texttt{/api/v1/authentication/verifyMail} with the provided userId and verification code. The AuthenticationManager then marks the account as verified in the ProfilesDB and transitions the user to the Registered User Dashboard. (If the link expires without being clicked, the AuthenticationManager discards the incomplete profile as specified in the requirements.)
+
+    \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-Signup.pdf}
+                 \caption{Sign UP}
+             \end{center}
+        \end{figure}
+    \newpage
+
+    \newpage
+    \subsubsection*{SD2. Login}
+    The Unregistered User opens the login screen of the BBP app and enters their email and password. They submit the credentials via the \texttt{/api/v1/authentication/login} API. The AuthenticationManager validates the credentials against the data in ProfilesDB. If the credentials match and the account is already verified, the server returns 200 OK with an authentication token, and the mobile app navigates to the Registered User Dashboard. If the credentials are incorrect, a 401 Unauthorized error is returned and the user remains on the login page with an error message. If the account exists but is not yet verified, the AuthenticationManager returns 403 Forbidden with a message asking the user to complete email verification first.
+
+    \newpage
+    \subsubsection*{SD3. Record Trip}
+    The Registered User selects “Record Trip” in the app and is shown the recording interface. When the user taps “Start Recording,” the mobile client (through the RecordingManager) begins capturing sensor data (GPS, accelerometer, gyroscope) and storing MotionSamples (and WeatherSamples if available) locally. Concurrently, the RecordingManager continuously updates live trip statistics (see SD4) and, when possible, queries the external weather service for current conditions (see SD5). When the user taps “Stop Recording,” the app stops data collection and computes the final trip metrics (total distance, average speed, elevation gain). The mobile client then submits the new trip to the backend by calling \texttt{/api/v1/trip/addTrip} with the trip’s start and end timestamps, computed metrics, the list of collected MotionSamples, and any WeatherSamples. The TripManager validates the input and persists the new Trip in TripsDB, returning a unique tripId in the response. The trip is now stored in the user’s Personal Trip List.
+
+    \newpage
+    \subsubsection*{SD4. Calculate Statistics}
+    Once a trip recording is active, the mobile RecordingManager continuously processes the incoming GPS data to update live trip statistics. It first notes the start timestamp, then for each new GPS fix it calculates the incremental distance traveled, updates the total distance and average speed, and computes the elevation gain. These updated statistics (distance, speed, elevation) are updated on the display in real time. This loop of sampling and recalculation continues automatically until the user stops the recording.
+    
+    \newpage
+    \subsubsection*{SD5. Retrieve Meteorological Data}
+    While recording a trip, the RecordingManager also periodically enriches the Trip with weather information. Using the current GPS position and time, the app queries an external meteorological service to obtain a WeatherSample (temperature, wind, condition) and displays it to the user. The WeatherSample is stored locally alongside the Trip data. These weather updates are fetched continuously during recording as long as the device can reach the weather provider. If the external service is unavailable, the app skips the update (as noted in the RASD) and the recording proceeds without weather data.
+    
+    \newpage
+    \subsubsection*{SD6. Visualize Trip}
+    The Registered User opens the Personal Trip List in the app. The mobile client calls \texttt{/api/v1/trip/listTrips} (with optional date filters and pagination) to fetch the list of the user’s trips. The TripManager returns a collection of TripSummary objects, which the app displays. When the user selects a specific trip, the app invokes \texttt{/api/v1/trip/getTrip} with that trip’s ID. The TripManager retrieves the full TripDetails from TripsDB — including the trip timestamps, statistics, the GPS route (for map display), and any weather data — and returns them. The mobile client then presents the trip details: recording date/time, distance, speed, elevation gain, a map of the route, and any associated weather snapshots. (If the user has no recorded trips, the list query would return an empty list, which the app can handle by showing an appropriate message.)
+    
+    \newpage
+    \subsubsection*{SD7. Insert Path Information Manually}
+    The Registered User either goes to the Personal Report List and taps “Create Report” or views a past trip and taps “Manual Insertion of Information.” In either case, the app enters the Path Report editor. The client first calls \texttt{/api/v1/pathReport/create} with a null bikePathId (indicating a new path) and the related tripId (if any). The PathReportManager returns a new reportId. The user then inputs street segments one by one: they search for a street segment name, and the client queries \texttt{/api/v1/segmentReport/searchSegment} with the street name (and optionally city or bounding box) to locate the segment or confirm its geometry. On the Street Segment Status page, the user sets the segment’s maintenance status and adds any obstacles. When the user taps “Add” for that segment, the app calls \texttt{/api/v1/segmentReport/create} with the reportId, the (possibly-new) streetSegmentId, the segment endpoints (from, to), the chosen status, and any obstacle descriptions. The SegReportManager creates a new segment report and returns its segmentReportId. The user repeats these steps for each segment of the path. Finally, when the path report is complete, the user taps “Save.” The mobile client then calls \texttt{/api/v1/pathReport/edit} with the reportId and any final data. The PathReportManager computes the overall path status from all segments (as needed), updates the PathReport in the database, and the completed report (status still “draft” or “confirmed”) now appears in the user’s Personal Report List.
+    
+    \newpage
+    \subsubsection*{SD8. Acquire Path Information Automatically}
+    After the Registered User enables automatic mode (by tapping “Activate Automatic Mode”), the mobile RecordingManager begins collecting GPS, accelerometer, and gyroscope data for the user’s ride. It detects when the user is cycling (based on speed) and reconstructs the traversed path. During the ride, the app automatically identifies any maintenance issues or obstacles (e.g., potholes) along the way. Once the user stops biking, the app compiles the automatically detected path information. It creates a new PathReport by calling \texttt{/api/v1/pathReport/create} (with null bikePathId and status set to draft), and then for each detected street segment it calls \texttt{/api/v1/segmentReport/create} with the reportId, the segment coordinates, the inferred MaintenanceStatus, and any detected obstacles. The PathReportManager then computes the overall path status from these segments (choosing the most pessimistic status in case of ties) and stores the new PathReport (status = Draft) in the user’s Personal Report List. This draft report is now available for the user to review (see SD9).
+    
+    \newpage
+    \subsubsection*{SD9. Check Acquired Information}
+    The Registered User opens the relevant PathReport (from Personal Report List or directly from a trip) and chooses “Check Automatically Collected Information.” The app displays the report on a map. When the user taps a segment, the Street Segment Status page is shown with the recorded status and obstacles. If the user changes the segment’s status, the app calls \texttt{/api/v1/segmentReport/setStatus} with the new status; if the user adds an obstacle, it calls \texttt{/api/v1/segmentReport/addObstacle}; if the user removes an obstacle, it calls \texttt{/api/v1/segmentReport/removeObstacle}. Each change is saved immediately, and the system clears the “Draft” flag on that segment. The user repeats this for all segments needing review. Finally, when satisfied, the user taps “Save.” The app then calls \texttt{/api/v1/pathReport/edit} with the reportId, and the PathReportManager validates and updates the report in the database, clearing the “Draft” flag on the entire PathReport. The updated report is stored for future use.
+    
+    \newpage
+    \subsubsection*{SD10. Edit Path Information}
+    The Registered User selects an existing path report from the Personal Report List and clicks “Modify Report.” The app enters edit mode on the PathReport. As in SD9, the user taps each segment to view and change its data: updating a segment’s status invokes \texttt{/api/v1/segmentReport/setStatus}, and adding or removing obstacles invokes \texttt{/api/v1/segmentReport/addObstacle} or \texttt{/api/v1/segmentReport/removeObstacle}. Each change is saved immediately. After editing all necessary segments, the user taps “Save.” The app calls \texttt{/api/v1/pathReport/edit} with the reportId and modified data. The PathReportManager then revalidates the path, recomputes the overall status (if changed), and persists the updated PathReport. The edit is now complete and reflected in the report.
+    
+    \newpage
+    \subsubsection*{SD11. Publish Path Information}
+    The Registered User selects a path report to publish and taps “Publish.” The app calls \texttt{/api/v1/pathReport/publish} with the reportId. The PathReportManager checks that the report is in a publishable state (i.e. not already published and not still draft) and then updates its status to \texttt{published} in the database. The report is added to the BBP inventory of published reports. If other reports for the same path were published in the same period, the PathReportManager invokes the Merge Multi-User Information process (SD14) to combine them. After successful publishing, the report becomes visible to all users. (If the report were still draft or already published, the publish request would be rejected with an error as per the API specification.)
+    
+    \newpage
+    \subsubsection*{SD12. Visualize Bike Path}
+    The User taps “Search Path” and enters an origin and destination in the app. The mobile client calls \texttt{/api/v1/search/listBikePaths} with the origin and destination coordinates (and optional parameters). The SearchManager retrieves all stored BikePath alternatives between the given points (from SinglePathDB) and returns them with their associated score and geometry. If multiple paths are found, the client triggers the Compare Path Scores sequence (SD13) to rank them. If only one path is found, the app displays it immediately on the map with its score. In either case, the user sees the available bike path(s) drawn on the map along with their scores.
+    
+    \newpage
+    \subsubsection*{SD13. Compare Path Scores}
+    When multiple path alternatives are found, the SearchManager calculates and sorts their scores. It fetches the latest status data for each path (merging any published reports) and computes each path’s score according to the maintenance criteria. The paths are then ordered by descending score. The sorted list of paths is returned to the mobile client, which displays the alternatives on the map in ranked order (best score first).
+    
+    \newpage
+    \subsubsection*{SD14. Merge Multi-User Information}
+    When multiple users have published path reports for the same bike path (within a given time frame), the system merges their input to update the path’s overall status. The PathReportManager retrieves all PathReport entries for that path that were published in the relevant period from ReportsDB. It groups these reports by their overall status and counts the occurrences of each status. If one status appears more often than any other, that status is selected; if there is a tie, the system selects the most pessimistic status (as defined by the MaintenanceStatus ranking). Finally, the PathReportManager updates the path’s aggregated status (in the SinglePathDB record) with the chosen status and saves the change. This merged status is then used in future queries and displays of that path.
+    
+
+    \newpage
     \section{Component interfaces}
     \noindent In this section the component interfaces defined are described, highlighting for each one the expected inputs and outputs.
 
@@ -970,82 +1043,6 @@
 
     \noindent Whenever internal communication among backend components is needed, it is handled either within the same service boundary or through controlled service-to-service interactions mediated by the API gateway/service orchestrator. Such internal interactions are considered implementation details and are not exposed as separate interfaces to clients.
 
-
-
-    \newpage
-    \section{Runtime view}
-    In this section, the dynamic behavior of the BBP system is described. For each Use Case introduced in Section 3.1, \textit{Use Cases and Activity Diagrams}, of the RASD, the corresponding Sequence Diagram is presented, emphasizing the interactions and messages exchanged among components.
-    Minor or repetitive aspects have been omitted to keep the model readable and focused. These include most low-level user interactions within the app (e.g., form filling or trivial button presses), calls to purely retrieval-oriented API operations (e.g., many \texttt{GET} requests), and highly frequent routines such as token validation.
-
-
-    \titleformat{\subsubsection}
-    {\color{black}\normalfont\large\bfseries}
-    {\thesubsubsection}{1em}{}
-
-    
-    \subsubsection*{SD1. Sign Up}
-    The Unregistered User launches the BBP mobile app and navigates to the Sign-up page. They enter their personal information (name, surname, birthdate, email, and password) and submit the registration form via the \texttt{/api/v1/authentication/signUp} API. The request is handled by the AuthenticationManager, which validates the input and checks the ProfilesDB for existing accounts. If the email is not already used, the manager creates a new user profile and calls the MailingService to send a confirmation email containing a time-limited verification link. When the user receives the email and taps the link (within 24 hours), the mobile client invokes \texttt{/api/v1/authentication/verifyMail} with the provided userId and verification code. The AuthenticationManager then marks the account as verified in the ProfilesDB and transitions the user to the Registered User Dashboard. (If the link expires without being clicked, the AuthenticationManager discards the incomplete profile as specified in the requirements.)
-
-    \begin{figure}[H]
-            \begin{center}
-                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-Signup.pdf}
-                 \caption{Sign UP}
-             \end{center}
-        \end{figure}
-    \newpage
-
-    \newpage
-    \subsubsection*{SD2. Login}
-    The Unregistered User opens the login screen of the BBP app and enters their email and password. They submit the credentials via the \texttt{/api/v1/authentication/login} API. The AuthenticationManager validates the credentials against the data in ProfilesDB. If the credentials match and the account is already verified, the server returns 200 OK with an authentication token, and the mobile app navigates to the Registered User Dashboard. If the credentials are incorrect, a 401 Unauthorized error is returned and the user remains on the login page with an error message. If the account exists but is not yet verified, the AuthenticationManager returns 403 Forbidden with a message asking the user to complete email verification first.
-
-    \newpage
-    \subsubsection*{SD3. Record Trip}
-    The Registered User selects “Record Trip” in the app and is shown the recording interface. When the user taps “Start Recording,” the mobile client (through the RecordingManager) begins capturing sensor data (GPS, accelerometer, gyroscope) and storing MotionSamples (and WeatherSamples if available) locally. Concurrently, the RecordingManager continuously updates live trip statistics (see SD4) and, when possible, queries the external weather service for current conditions (see SD5). When the user taps “Stop Recording,” the app stops data collection and computes the final trip metrics (total distance, average speed, elevation gain). The mobile client then submits the new trip to the backend by calling \texttt{/api/v1/trip/addTrip} with the trip’s start and end timestamps, computed metrics, the list of collected MotionSamples, and any WeatherSamples. The TripManager validates the input and persists the new Trip in TripsDB, returning a unique tripId in the response. The trip is now stored in the user’s Personal Trip List.
-
-    \newpage
-    \subsubsection*{SD4. Calculate Statistics}
-    Once a trip recording is active, the mobile RecordingManager continuously processes the incoming GPS data to update live trip statistics. It first notes the start timestamp, then for each new GPS fix it calculates the incremental distance traveled, updates the total distance and average speed, and computes the elevation gain. These updated statistics (distance, speed, elevation) are updated on the display in real time. This loop of sampling and recalculation continues automatically until the user stops the recording.
-    
-    \newpage
-    \subsubsection*{SD5. Retrieve Meteorological Data}
-    While recording a trip, the RecordingManager also periodically enriches the Trip with weather information. Using the current GPS position and time, the app queries an external meteorological service to obtain a WeatherSample (temperature, wind, condition) and displays it to the user. The WeatherSample is stored locally alongside the Trip data. These weather updates are fetched continuously during recording as long as the device can reach the weather provider. If the external service is unavailable, the app skips the update (as noted in the RASD) and the recording proceeds without weather data.
-    
-    \newpage
-    \subsubsection*{SD6. Visualize Trip}
-    The Registered User opens the Personal Trip List in the app. The mobile client calls \texttt{/api/v1/trip/listTrips} (with optional date filters and pagination) to fetch the list of the user’s trips. The TripManager returns a collection of TripSummary objects, which the app displays. When the user selects a specific trip, the app invokes \texttt{/api/v1/trip/getTrip} with that trip’s ID. The TripManager retrieves the full TripDetails from TripsDB — including the trip timestamps, statistics, the GPS route (for map display), and any weather data — and returns them. The mobile client then presents the trip details: recording date/time, distance, speed, elevation gain, a map of the route, and any associated weather snapshots. (If the user has no recorded trips, the list query would return an empty list, which the app can handle by showing an appropriate message.)
-    
-    \newpage
-    \subsubsection*{SD7. Insert Path Information Manually}
-    The Registered User either goes to the Personal Report List and taps “Create Report” or views a past trip and taps “Manual Insertion of Information.” In either case, the app enters the Path Report editor. The client first calls \texttt{/api/v1/pathReport/create} with a null bikePathId (indicating a new path) and the related tripId (if any). The PathReportManager returns a new reportId. The user then inputs street segments one by one: they search for a street segment name, and the client queries \texttt{/api/v1/segmentReport/searchSegment} with the street name (and optionally city or bounding box) to locate the segment or confirm its geometry. On the Street Segment Status page, the user sets the segment’s maintenance status and adds any obstacles. When the user taps “Add” for that segment, the app calls \texttt{/api/v1/segmentReport/create} with the reportId, the (possibly-new) streetSegmentId, the segment endpoints (from, to), the chosen status, and any obstacle descriptions. The SegReportManager creates a new segment report and returns its segmentReportId. The user repeats these steps for each segment of the path. Finally, when the path report is complete, the user taps “Save.” The mobile client then calls \texttt{/api/v1/pathReport/edit} with the reportId and any final data. The PathReportManager computes the overall path status from all segments (as needed), updates the PathReport in the database, and the completed report (status still “draft” or “confirmed”) now appears in the user’s Personal Report List.
-    
-    \newpage
-    \subsubsection*{SD8. Acquire Path Information Automatically}
-    After the Registered User enables automatic mode (by tapping “Activate Automatic Mode”), the mobile RecordingManager begins collecting GPS, accelerometer, and gyroscope data for the user’s ride. It detects when the user is cycling (based on speed) and reconstructs the traversed path. During the ride, the app automatically identifies any maintenance issues or obstacles (e.g., potholes) along the way. Once the user stops biking, the app compiles the automatically detected path information. It creates a new PathReport by calling \texttt{/api/v1/pathReport/create} (with null bikePathId and status set to draft), and then for each detected street segment it calls \texttt{/api/v1/segmentReport/create} with the reportId, the segment coordinates, the inferred MaintenanceStatus, and any detected obstacles. The PathReportManager then computes the overall path status from these segments (choosing the most pessimistic status in case of ties) and stores the new PathReport (status = Draft) in the user’s Personal Report List. This draft report is now available for the user to review (see SD9).
-    
-    \newpage
-    \subsubsection*{SD9. Check Acquired Information}
-    The Registered User opens the relevant PathReport (from Personal Report List or directly from a trip) and chooses “Check Automatically Collected Information.” The app displays the report on a map. When the user taps a segment, the Street Segment Status page is shown with the recorded status and obstacles. If the user changes the segment’s status, the app calls \texttt{/api/v1/segmentReport/setStatus} with the new status; if the user adds an obstacle, it calls \texttt{/api/v1/segmentReport/addObstacle}; if the user removes an obstacle, it calls \texttt{/api/v1/segmentReport/removeObstacle}. Each change is saved immediately, and the system clears the “Draft” flag on that segment. The user repeats this for all segments needing review. Finally, when satisfied, the user taps “Save.” The app then calls \texttt{/api/v1/pathReport/edit} with the reportId, and the PathReportManager validates and updates the report in the database, clearing the “Draft” flag on the entire PathReport. The updated report is stored for future use.
-    
-    \newpage
-    \subsubsection*{SD10. Edit Path Information}
-    The Registered User selects an existing path report from the Personal Report List and clicks “Modify Report.” The app enters edit mode on the PathReport. As in SD9, the user taps each segment to view and change its data: updating a segment’s status invokes \texttt{/api/v1/segmentReport/setStatus}, and adding or removing obstacles invokes \texttt{/api/v1/segmentReport/addObstacle} or \texttt{/api/v1/segmentReport/removeObstacle}. Each change is saved immediately. After editing all necessary segments, the user taps “Save.” The app calls \texttt{/api/v1/pathReport/edit} with the reportId and modified data. The PathReportManager then revalidates the path, recomputes the overall status (if changed), and persists the updated PathReport. The edit is now complete and reflected in the report.
-    
-    \newpage
-    \subsubsection*{SD11. Publish Path Information}
-    The Registered User selects a path report to publish and taps “Publish.” The app calls \texttt{/api/v1/pathReport/publish} with the reportId. The PathReportManager checks that the report is in a publishable state (i.e. not already published and not still draft) and then updates its status to \texttt{published} in the database. The report is added to the BBP inventory of published reports. If other reports for the same path were published in the same period, the PathReportManager invokes the Merge Multi-User Information process (SD14) to combine them. After successful publishing, the report becomes visible to all users. (If the report were still draft or already published, the publish request would be rejected with an error as per the API specification.)
-    
-    \newpage
-    \subsubsection*{SD12. Visualize Bike Path}
-    The User taps “Search Path” and enters an origin and destination in the app. The mobile client calls \texttt{/api/v1/search/listBikePaths} with the origin and destination coordinates (and optional parameters). The SearchManager retrieves all stored BikePath alternatives between the given points (from SinglePathDB) and returns them with their associated score and geometry. If multiple paths are found, the client triggers the Compare Path Scores sequence (SD13) to rank them. If only one path is found, the app displays it immediately on the map with its score. In either case, the user sees the available bike path(s) drawn on the map along with their scores.
-    
-    \newpage
-    \subsubsection*{SD13. Compare Path Scores}
-    When multiple path alternatives are found, the SearchManager calculates and sorts their scores. It fetches the latest status data for each path (merging any published reports) and computes each path’s score according to the maintenance criteria. The paths are then ordered by descending score. The sorted list of paths is returned to the mobile client, which displays the alternatives on the map in ranked order (best score first).
-    
-    \newpage
-    \subsubsection*{SD14. Merge Multi-User Information}
-    When multiple users have published path reports for the same bike path (within a given time frame), the system merges their input to update the path’s overall status. The PathReportManager retrieves all PathReport entries for that path that were published in the relevant period from ReportsDB. It groups these reports by their overall status and counts the occurrences of each status. If one status appears more often than any other, that status is selected; if there is a tie, the system selects the most pessimistic status (as defined by the MaintenanceStatus ranking). Finally, the PathReportManager updates the path’s aggregated status (in the SinglePathDB record) with the chosen status and saves the change. This merged status is then used in future queries and displays of that path.
-    
     \section{Selected Architectural Styles and Patterns}
     
     \section{Other Design Decisions}
