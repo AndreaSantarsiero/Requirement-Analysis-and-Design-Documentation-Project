@@ -118,7 +118,7 @@
     \newpage
     \section{Runtime view}
     In this section, the dynamic behavior of the BBP system is described. For each Use Case introduced in Section 3.1, \textit{Use Cases and Activity Diagrams}, of the RASD, the corresponding Sequence Diagram is presented, emphasizing the interactions and messages exchanged among components.
-    Minor or repetitive aspects have been omitted to keep the model readable and focused. These include most low-level user interactions within the app (e.g., form filling or trivial button presses), calls to purely retrieval-oriented API operations (e.g., many \texttt{GET} requests), and highly frequent routines such as token validation.
+    Minor or repetitive aspects have been omitted to keep the model readable and focused. These include most low-level user interactions within the app (e.g., form filling or trivial button presses), and highly frequent routines such as token validation.
 
 
     \titleformat{\subsubsection}
@@ -127,35 +127,80 @@
 
     
     \subsubsection*{SD1. Sign Up}
-    The Unregistered User launches the BBP mobile app and navigates to the Sign-up page. They enter their personal information (name, surname, birthdate, email, and password) and submit the registration form via the \texttt{/api/v1/authentication/signUp} API. The request is handled by the AuthenticationManager, which validates the input and checks the ProfilesDB for existing accounts. If the email is not already used, the manager creates a new user profile and calls the MailingService to send a confirmation email containing a time-limited verification link. When the user receives the email and taps the link (within 24 hours), the mobile client invokes \texttt{/api/v1/authentication/verifyMail} with the provided userId and verification code. The AuthenticationManager then marks the account as verified in the ProfilesDB and transitions the user to the Registered User Dashboard. (If the link expires without being clicked, the AuthenticationManager discards the incomplete profile as specified in the requirements.)
+    The Unregistered User launches the BBP mobile app and navigates to the Sign-up page. They enter their personal information (name, surname, birthdate, email, and password) and submit the registration form via \texttt{signUp()}. The request is handled by the AuthenticationManager, which validates the input by checking for missing fields or an invalid password, and checks the ProfilesDB for existing accounts. If the email is not already used, the manager creates a new user profile and calls the MailingService to send a confirmation email containing a time-limited verification link. When the user receives the email and taps the link (within 24 hours), the mobile client invokes \texttt{verifyMail()}. The AuthenticationManager then marks the account as verified in the ProfilesDB and transitions the user to the Registered User Dashboard. (If the link expires without being clicked, the AuthenticationManager discards the incomplete profile as specified in the requirements.)
 
     \begin{figure}[H]
             \begin{center}
                  \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-Signup.pdf}
-                 \caption{Sign UP}
+                 \caption{Sign Up}
              \end{center}
         \end{figure}
     \newpage
 
     \newpage
     \subsubsection*{SD2. Login}
-    The Unregistered User opens the login screen of the BBP app and enters their email and password. They submit the credentials via the \texttt{/api/v1/authentication/login} API. The AuthenticationManager validates the credentials against the data in ProfilesDB. If the credentials match and the account is already verified, the server returns 200 OK with an authentication token, and the mobile app navigates to the Registered User Dashboard. If the credentials are incorrect, a 401 Unauthorized error is returned and the user remains on the login page with an error message. If the account exists but is not yet verified, the AuthenticationManager returns 403 Forbidden with a message asking the user to complete email verification first.
+    The Unregistered User opens the login screen of the BBP app and enters their email and password. They submit the credentials via \texttt{login()}. The AuthenticationManager validates the credentials against the data in ProfilesDB. If the credentials match and the account is already verified the mobile app navigates to the Registered User Dashboard. If the credentials are incorrect, the user remains on the login page with an error message. If the account exists but is not yet verified, the AuthenticationManager returns a message asking the user to complete email verification first.
+
+    \vspace{1cm}
+    \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-login.pdf}
+                 \caption{Login}
+             \end{center}
+        \end{figure}
+    \newpage
 
     \newpage
     \subsubsection*{SD3. Record Trip}
-    The Registered User selects “Record Trip” in the app and is shown the recording interface. When the user taps “Start Recording,” the mobile client (through the RecordingManager) begins capturing sensor data (GPS, accelerometer, gyroscope) and storing MotionSamples (and WeatherSamples if available) locally. Concurrently, the RecordingManager continuously updates live trip statistics (see SD4) and, when possible, queries the external weather service for current conditions (see SD5). When the user taps “Stop Recording,” the app stops data collection and computes the final trip metrics (total distance, average speed, elevation gain). The mobile client then submits the new trip to the backend by calling \texttt{/api/v1/trip/addTrip} with the trip’s start and end timestamps, computed metrics, the list of collected MotionSamples, and any WeatherSamples. The TripManager validates the input and persists the new Trip in TripsDB, returning a unique tripId in the response. The trip is now stored in the user’s Personal Trip List.
+    The Registered User selects “Record Trip” in the app and is shown the recording interface. When the user taps “Start Recording,” the mobile client (through the RecordingManager) begins capturing and storing sensor data (GPS, accelerometer, gyroscope) and GPS samples (and weather information if available) locally. Concurrently, the RecordingManager continuously updates live trip statistics (see SD4) and, when possible, queries the external weather service for current conditions (see SD5).\\ \noindent When the user taps “Stop Recording,” the app stops data collection and computes the final trip metrics (total distance, average speed, elevation gain). The RecordingManager matches GPS samples to roads and trails using map matching service of OpenStreetMap. The mobile client then submits the new trip to the backend by calling \texttt{addTrip()} with the trip’s start and end timestamps, computed metrics, the list of collected GPS samples, and any weather information. The TripManager validates the input and persists the new Trip in TripsDB. The trip is now stored in the user’s Personal Trip List.
+
+    \vspace{0.8cm}
+    \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-record.pdf}
+                 \caption{Record Trip}
+             \end{center}
+        \end{figure}
+    \newpage
 
     \newpage
     \subsubsection*{SD4. Calculate Statistics}
     Once a trip recording is active, the mobile RecordingManager continuously processes the incoming GPS data to update live trip statistics. It first notes the start timestamp, then for each new GPS fix it calculates the incremental distance traveled, updates the total distance and average speed, and computes the elevation gain. These updated statistics (distance, speed, elevation) are updated on the display in real time. This loop of sampling and recalculation continues automatically until the user stops the recording.
+
+    \vspace{0.8cm}
+    \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-statistics.pdf}
+                 \caption{Calculate Statistics}
+             \end{center}
+        \end{figure}
+    \newpage
     
     \newpage
     \subsubsection*{SD5. Retrieve Meteorological Data}
-    While recording a trip, the RecordingManager also periodically enriches the Trip with weather information. Using the current GPS position and time, the app queries an external meteorological service to obtain a WeatherSample (temperature, wind, condition) and displays it to the user. The WeatherSample is stored locally alongside the Trip data. These weather updates are fetched continuously during recording as long as the device can reach the weather provider. If the external service is unavailable, the app skips the update (as noted in the RASD) and the recording proceeds without weather data.
+    While recording a trip, the RecordingManager also periodically enriches the Trip with weather information. Using the current GPS position and time, the app queries an external meteorological service to obtain a WeatherSample (temperature, wind, condition) and displays it to the user. The WeatherSample is stored locally alongside the Trip data. These weather updates are fetched continuously during recording as long as the device can reach the weather provider. If the external service is unavailable the recording proceeds without weather data.
+
+    \vspace{0.8cm}
+    \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-meteo.pdf}
+                 \caption{Retrieve Meteorological Data}
+             \end{center}
+        \end{figure}
+    \newpage
     
     \newpage
     \subsubsection*{SD6. Visualize Trip}
-    The Registered User opens the Personal Trip List in the app. The mobile client calls \texttt{/api/v1/trip/listTrips} (with optional date filters and pagination) to fetch the list of the user’s trips. The TripManager returns a collection of TripSummary objects, which the app displays. When the user selects a specific trip, the app invokes \texttt{/api/v1/trip/getTrip} with that trip’s ID. The TripManager retrieves the full TripDetails from TripsDB — including the trip timestamps, statistics, the GPS route (for map display), and any weather data — and returns them. The mobile client then presents the trip details: recording date/time, distance, speed, elevation gain, a map of the route, and any associated weather snapshots. (If the user has no recorded trips, the list query would return an empty list, which the app can handle by showing an appropriate message.)
+    The Registered User opens the Personal Trip List in the app. The mobile client calls \texttt{listTrips()} to fetch the list of the user’s trips. The TripManager returns the list of trips recored by the user, which the app displays. When the user selects a specific trip, the app invokes \texttt{getTrip()}. The TripManager retrieves the full trip details from TripsDB, including the trip timestamps, statistics, the GPS route (for map display), and any weather data — and returns them. The mobile client then presents the trip details: recording date/time, distance, speed, elevation gain, a map of the route, and any associated weather snapshots. (If the user has no recorded trips, the list query would return an empty list, which the app will handle by showing an appropriate message.)
+
+    \vspace{0.4cm}
+    \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-visualize.pdf}
+                 \caption{Visualize Trip}
+             \end{center}
+        \end{figure}
+    \newpage
     
     \newpage
     \subsubsection*{SD7. Insert Path Information Manually}
