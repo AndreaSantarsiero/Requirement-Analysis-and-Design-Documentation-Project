@@ -5,7 +5,7 @@ This UI was specifically designed to ensure readability and ease of use while cy
 \subsection{Unregistered User Dashboard}
 \begin{figure}[H]
     \begin{center}
-         \includegraphics[width=0.4\textwidth]{DD/images/UI/UUInterface.png}
+         \includegraphics[width=0.7\textwidth]{DD/images/UI/UUInterface.png}
          \caption{Unregistered User Interface}
     \end{center}
 \end{figure}
@@ -13,17 +13,113 @@ The Unregistered User Dashboard is the entry point of the application. It serves
 \subsection{Sign-Up Page}
 \begin{figure}[H]
     \begin{center}
-         \includegraphics[width=0.5\textwidth]{DD/images/UI/Sign-Up.png}
+         \includegraphics[width=0.67\textwidth]{DD/images/UI/Sign-Up.png}
          \caption{Sign-Up Page}
     \end{center}
 \end{figure}
-The Sign-In page contains a sequence of fields to fill in order to create an account: full name, email address, date of birth and password. By pressing the Sign-Up button after filling those fields an Unregistered User can create an account. Moreover the page offers the possibility to be redirected to the Log-In page by clicking on "Log in" or to the Unregistered User Dashboard by clicking the arrow on the top left corner.
+The Sign-Up page contains a sequence of fields to fill in order to create an account: full name, email address, date of birth and password. By pressing the Sign-Up button after filling those fields an Unregistered User can create an account. Moreover the page offers the possibility to be redirected to the Log-In page by clicking on "Log in" or to the Unregistered User Dashboard by clicking the arrow on the top left corner.
 \subsection{Log-In Page}
 \begin{figure}[H]
     \begin{center}
-         \includegraphics[width=0.5\textwidth]{DD/images/UI/Log-In.png}
+         \includegraphics[width=0.7\textwidth]{DD/images/UI/Log-In.png}
          \caption{Log-In Page}
     \end{center}
 \end{figure}
 The Log-In page contains two fields to fill by Registered Users in order to access their account: email address and password. Once they filled these fields, Registered User can gain access to their profiles by clicking the Log-In button.
 This page also gives the possibility to be redirected to the Sign-Up page by clicking "Sign Up" or to the Unregistered User Dashboard by clicking the arrow on the top left corner.
+\subsection{Search Path Page}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{DD/images/UI/SearchPath1.png}
+        \caption{Search Path Page}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{DD/images/UI/SearchPath2.png}
+        \caption{Search Path Page scrolled}
+    \end{minipage}
+\end{figure}
+The Search Path Page contains two insertion bars, one to set the starting point and the other to set the arrival. Upon filling these two bars the User can press on "Search Paths" in order to obtain a map displaying the paths connecting the two points. Moreover, a list of paths will be displayed in descending score order, containing all the necessary information for the User, including score, status, and the eventual obstacles. Image 3.4 also contains a box signaling to the User that he is browsing as Unregistered User. This box is only present if the User is not logged in.
+\subsection{Registered User Dashboard}
+\begin{figure}[H]
+    \begin{center}
+         \includegraphics[width=0.8\textwidth]{DD/images/UI/RUDashboard.png}
+         \caption{Registered User Dashboard}
+    \end{center}
+\end{figure}
+Upon logging in the User is redirected to his Registered User Dashboard, from which he is enabled to use all the BBP's functionalities. The Registered User Dashboard displays to the User a button to logout, a toggle button to activate or deactivate automatic mode and four buttons to reach the page of each of the BBP's functionalities: path search, trip recording, path reports and personal trips. Image 3.6 shows the Registered User Dashboard while in the Search Path Page, which works exactly as specified in section 3.1.4.
+\subsection{Record Trip Page}
+\begin{figure}[H]
+    \begin{center}
+         \includegraphics[width=0.7\textwidth]{DD/images/UI/RecordTrip.png}
+         \caption{Record Trip Page}
+    \end{center}
+\end{figure}
+The Record Trip Page is reachable by clicking the "Record" button in the Registered User Dashboard. This page contains a toggle button which will start/stop the recording and four boxes displaying live statistics: duration of the trip, distance covered, current speed and average speed.
+\subsection{Personal Trips List}
+\begin{figure}[H]
+    \begin{center}
+         \includegraphics[width=0.6\textwidth]{DD/images/UI/TripsList.png}
+         \caption{Personal Trips List}
+    \end{center}
+\end{figure}
+The Personal Trips List is reachable by clicking the "Trips" button in the Registered User Dashboard. The Personal Trip List contains all the saved trips done by the Registered User with some of the relative data collected by BBP, including weather conditions whenever possible.
+\subsection{Single Personal Trip Page}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{DD/images/UI/SingleTrip1.png}
+        \caption{Single Personal Trip Page}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{DD/images/UI/SingleTrip2.png}
+        \caption{Single Personal Trip Page scrolled}
+    \end{minipage}
+\end{figure}
+The Single Personal Trip Page is reachable by clicking one of the trips in the Personal Trips List. This page offers a more complete overview of the trip, displaying all the data collected by BBP relative to that trip. It also gives the possibility to check the automatically collected information from that trip or manually insert information.
+In the case in which the user click on "Review \& Modify Auto-Collected Data" or "Add Manual Paths information" he will be redirected to the Report Path Status Page (section 3.1.11) from which he can create or modify the report.
+\subsection{Personal Report List}
+\begin{figure}[H]
+    \begin{center}
+         \includegraphics[width=0.6\textwidth]{DD/images/UI/ReportList.png}
+         \caption{Personal Report List}
+    \end{center}
+\end{figure}
+The Personal Report List is reachable by clicking the "Reports" button in the Registered User Dashboard. The Personal Report List contains a list of reports created by the Registered User, each showing it's status: published, saved or draft; and if it was automatically created by BBP. This section also contains a button "Create Report" that will redirect the User to the Report Path Status Page (section 3.1.11) from which he can create a report.
+\subsection{Single Personal Report Page}
+\begin{figure}[H]
+    \begin{center}
+         \includegraphics[width=0.6\textwidth]{DD/images/UI/SingleReport.png}
+         \caption{Single Personal Report Page}
+    \end{center}
+\end{figure}
+The Single Personal Report Page is reachable by clicking one of the reports in the Personal Report List. This page contains detailed information about that specific report and three buttons:
+\begin{itemize}
+    \item Publish Report: to publish the report if it is not already.
+    \item Modify Report: to modify the report, clicking this button will redirect the User to the to the Report Path Status Page (section 3.1.11) from which he can modify the report.
+    \item Check Automatically Collected Information: to check the automatically collected information of that report. Clicking this button will redirect the User to the to the Report Path Status Page (section 3.1.11) from which he can modify the report.
+\end{itemize}
+\subsection{Report Path Status Page}
+\begin{figure}[H]
+    \begin{center}
+         \includegraphics[width=0.6\textwidth]{DD/images/UI/ReportPathStatus.png}
+         \caption{Report Path Status Page}
+    \end{center}
+\end{figure}
+The Report Path Status Page is the main interface form which a Registered User can modify or create a report. By searching a specific street segment in the search bar the User will be redirected to the Street Segment Status Page (section 3.1.12) where he can add or remove streets segments from the report. The map in the middle of the screen will display the current path of the report, composed of all the street segments selected.
+By clicking the arrow on the top left corner the User will be redirected to the Personal Report List and the report will be saved as a draft.
+Lastly, the Save Path Report button is used to save the report.
+\subsection{Street Segment Status Page}
+\begin{figure}[H]
+    \begin{center}
+         \includegraphics[width=0.5\textwidth]{DD/images/UI/SSStatus.png}
+         \caption{Street Segment Status Page}
+    \end{center}
+\end{figure}
+The Street Segment Status Page is used to add or remove single street segments to a report. In this page the User must select a status to associate to the street segment an can optionally add as many obstacles as he wants. To add the street segment to the report the User can press the Add to Path Report button. To remove the street segment from the report the user can press the Remove from Path Report button. Lastly, by clicking the arrow on the top left corner the user will be redirected to the Report Path Status and no changes will be applied to the selected street segment.
