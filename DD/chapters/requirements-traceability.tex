@@ -1,4 +1,4 @@
-\chapter{Requirements Traceability}
+\chapter{Requirements Traceability} 
 
 \noindent This chapter shows how the functional and non-functional requirements of the BBP system described in the RASD are mapped to each component. First, we describe the mapping between the requirements listed in Section 2.2.1. Requirements of the RASD document and the components identified in the Component Diagram section of the DD document. Then, we comment on how Sections 3.3 Performance Requirements and 3.5 Software System Attributes of the RASD document are achieved through the decisions taken for the BBP system.
 
@@ -6,12 +6,75 @@
 \section{Functional Requirements Traceability}
     \noindent The following table lists all the requirements linked within each component:
 
+    \begin{center}
+    \renewcommand{\arraystretch}{1.15}
+    \setlength{\tabcolsep}{8pt}
+    \begin{longtable}{p{0.24\textwidth} p{0.70\textwidth}}
+        \caption{Mapping between Components and Requirements}\label{tab:components-requirements}\\
+        \hline
+        \textbf{Component} & \textbf{Requirements} \\
+        \hline
+        \endfirsthead
+
+        \hline
+        \textbf{Component} & \textbf{Requirements} \\
+        \hline
+        \endhead
+
+        \hline
+        \endfoot
+
+        \hline
+        \endlastfoot
+    \end{longtable}
+    \end{center}
 
 
 
+
+\newpage
 \section{Non Functional Requirements Traceability}
     \subsection{Performance Requirements}
+    \noindent The performance requirements defined in Section 3.3 of the RASD are addressed through a combination of client-side design choices (to guarantee real-time behavior and offline robustness) and server-side architectural decisions (to ensure scalability and low latency). Below, we describe how each requirement is achieved.
+
+    \begin{itemize}
+        \item \textbf{Real-Time Sensor Processing (sampling $>10Hz$):}
+        This requirement is primarily satisfied by keeping the live acquisition and processing pipeline on the client side. Sensor sampling and the computation of motion indicators are executed locally on the device, avoiding network delays and server dependency. The RecordingManager persists buffered samples to the LocalDB during the recording session, ensuring that processing remains real-time and robust even with intermittent connectivity.
+
+        \item \textbf{Location Tracking Accuracy (error $\leq 10m$, sampling $>2.9Hz$):}
+        GPS sampling and route reconstruction are handled on the client during recording, leveraging direct access to the device location services. By locally sampling and storing GPS points at the required rate, BBP can reconstruct the followed path with the target accuracy independently of backend responsiveness. Once the trip ends, the recorded samples are uploaded to the backend for long-term storage.
+
+        \item \textbf{Response Time (UI interactions $\leq 2s$, map rendering after search $\leq 5s$):}
+        Fast responses for standard interactions are supported by the separation of concerns introduced by the client-server architecture and by the microservices decomposition. Requests are routed through the API Gateway to the appropriate microservice, avoiding monolithic bottlenecks. For map rendering after search, the SearchManager is responsible for retrieving candidate paths and scores efficiently and returning compact route representations to the client; the rendering itself is performed on the mobile device, which allows the visualisation step to proceed without blocking server-side processing.
+
+        \item \textbf{Path Merging Efficiency (aggregated results retrievable within $2s$):}
+        The merge of multi-user information is handled server-side within the reporting bounded context, which is responsible for producing and maintaining aggregated path information derived from published reports. The system executes the merge algorithm periodically (or upon relevant updates) so that, when Users request path information, the SearchManager can retrieve the most recent aggregated results directly from the persistent store with low latency, meeting the $2s$ requirement.
+
+        \item \textbf{System Capacity (100,000 concurrent uploads without degradation):}
+        This requirement is addressed through horizontal scalability at the Application Layer and replication at the Data Layer. Containerized microservices can be replicated and scaled by the container orchestration platform, while the API Gateway performs request routing and load balancing. Trip uploads are handled by the TripManager, which persists data into a dedicated TripsDB. The partitioning of data across multiple databases reduces contention and isolates heavy-write workloads (uploads) from read-heavy workloads (search and retrieval).
+
+        \item \textbf{Battery Consumption (1 hour trip $\leq 30\%$ battery):}
+        Battery efficiency is primarily ensured by client-side design and by the explicit separation of live recording logic into the RecordingManager. Since continuous communication with the backend is avoided during recording, the system prevents energy waste due to network usage and retransmissions. Furthermore, the RecordingManager can implement adaptive sampling policies and sensor management strategies (within the constraints of the required sampling rates) to minimize energy consumption while still meeting accuracy requirements.
+    \end{itemize}
 
 
 
     \subsection{Software System Attributes}
+    \noindent The software system attributes defined in Section 3.5 of the RASD are achieved through architectural choices discussed throughout the Design Document, in particular the client-server separation, the microservices organization, and the deployment decisions regarding replication and orchestration.
+
+    \begin{itemize}
+        \item \textbf{Reliability (zero data loss during recording):}
+        The requirement of avoiding data loss in the event of crashes or battery failures during a trip is addressed by the client-side buffering and persistence strategy. The RecordingManager writes collected data incrementally to the LocalDB during recording, so that sensor samples and partial trip information are not kept only in memory. This ensures that the trip can be recovered and finalized even after unexpected interruptions, satisfying the ``zero data loss'' requirement from the User perspective.
+
+        \item \textbf{Availability (99.9\% daytime backend uptime; 100\% recording availability from User perspective):}
+        Backend availability is supported through the deployment of replicated microservices and replicated databases, coordinated by the container orchestration platform and the Service Management Layer components (load balancing and replication/consistency middleware). From the User perspective, trip recording availability is guaranteed by design: the recording pipeline is local to the device (RecordingManager + LocalDB) and does not depend on network connectivity or backend status, enabling offline functionality and ensuring that recording remains always available.
+
+        \item \textbf{Security (encrypted communications; privacy of aggregated data):}
+        Communication security is enforced through HTTPS for all REST interactions and by token-based authentication for protected endpoints. The API Gateway and the AuthenticationMicroService collaborate to ensure that only authorized requests reach protected services. Privacy requirements are addressed by design choices in the reporting and search subsystems: aggregated path information exposed to the community is computed from published reports and must not include identifiers or metadata that can be traced back to a specific user, ensuring that community-visible data is anonymized.
+
+        \item \textbf{Maintainability (modularity; independent evolution of client and backend):}
+        Maintainability is achieved through a modular architecture that separates the data acquisition layer (mobile client) from the backend aggregation and storage services. The use of microservices enforces separation of concerns and allows independent updates and deployments of each backend capability. Additionally, the clear REST contracts between client and server reduce coupling and facilitate evolution of individual services without requiring changes across the entire system.
+
+        \item \textbf{Portability (client across supported OSs; technology-neutral backend):}
+        Client portability is supported by designing the mobile application to run across the target operating systems, ideally using cross-platform technologies as indicated in the RASD. On the backend, portability is enabled by containerization and by relying on standard protocols (REST over HTTPS, JSON payloads), allowing services to be deployed on heterogeneous infrastructures with minimal dependency on the underlying environment.
+    \end{itemize}
