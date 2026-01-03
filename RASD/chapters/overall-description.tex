@@ -170,6 +170,8 @@
 
 
 
+
+\newpage
 \section{Product Functions}
 The Best Bike Paths (BBP) system supports cyclists in recording their trips and in creating and browsing an inventory of bike paths. It combines manual and automatic data collection to describe path status and obstacles, enriches recorded trips with contextual information when available, and helps Users discover suitable bike paths between an origin and a destination. By aggregating contributions from multiple Users and ranking alternative paths, the system aims to provide reliable and useful information for planning safe and comfortable bike rides.
 
@@ -208,6 +210,7 @@ The Best Bike Paths (BBP) system supports cyclists in recording their trips and 
     \item \textbf{Aggregation of Path Information from Multiple Users} \\
     When BBP receives publishable information about the same bike path from multiple Registered Users, it merges these contributions into a single, aggregated description. In doing so, the system considers the freshness of each piece of information and the number of contributions that confirm the same data. This aggregation mechanism allows BBP to maintain a coherent and up-to-date view of bike path conditions, even in the presence of differing User reports.
 \end{itemize}
+
 
 \subsection{Requirements}
 \begin{enumerate}[label=\textbf{[R\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
@@ -272,6 +275,10 @@ The Best Bike Paths (BBP) system supports cyclists in recording their trips and 
     \item When merging conflicting publishable status information about the same bike path introduced within the same time frame, the system shall select as the current aggregated status the one supported by the highest number of contributions, until newer information is provided.
 \end{enumerate}
 
+
+
+
+\newpage
 \section{User Characteristics}
 
 The Best Bike Paths (BBP) system is designed for two main categories of Users:
@@ -285,6 +292,9 @@ The Best Bike Paths (BBP) system is designed for two main categories of Users:
 All Users rely on a clear User interface and expect the information about path, their status and eventual obstacles to be understandable and usable for planning safe and comfortable bike trips.
 
 
+
+
+\newpage
 \section{Assumptions, Dependencies, and Constraints}
 \subsection{Domain Assumptions}
 \begin{enumerate}[label=\textbf{[DA\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
