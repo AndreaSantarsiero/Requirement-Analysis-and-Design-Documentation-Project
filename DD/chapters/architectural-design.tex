@@ -219,6 +219,14 @@
     \newpage
     \subsubsection*{SD8. Acquire Path Information Automatically}
     After the Registered User enables automatic mode (by tapping “Activate Automatic Mode”), the mobile RecordingManager begins collecting GPS, accelerometer, and gyroscope data for the user’s ride. It detects when the user is cycling (based on speed) and reconstructs the traversed path. During the ride, the app automatically identifies any maintenance issues or obstacles (e.g., potholes) along the way. Once the user stops biking, the app compiles the automatically detected path information. It creates a new PathReport by calling \texttt{/api/v1/pathReport/create} (with null bikePathId and status set to draft), and then for each detected street segment it calls \texttt{/api/v1/segmentReport/create} with the reportId, the segment coordinates, the inferred MaintenanceStatus, and any detected obstacles. The PathReportManager then computes the overall path status from these segments (choosing the most pessimistic status in case of ties) and stores the new PathReport (status = Draft) in the user’s Personal Report List. This draft report is now available for the user to review (see SD9).
+
+    \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-auto.pdf}
+                 \caption{Acquire Path Information Automatically}
+             \end{center}
+        \end{figure}
+    \newpage
     
     \newpage
     \subsubsection*{SD9. Check Acquired Information}
@@ -257,18 +265,50 @@
     \newpage
     \subsubsection*{SD11. Publish Path Information}
     The Registered User selects a path report to publish and taps “Publish.” The app calls \texttt{/api/v1/pathReport/publish} with the reportId. The PathReportManager checks that the report is in a publishable state (i.e. not already published and not still draft) and then updates its status to \texttt{published} in the database. The report is added to the BBP inventory of published reports. If other reports for the same path were published in the same period, the PathReportManager invokes the Merge Multi-User Information process (SD14) to combine them. After successful publishing, the report becomes visible to all users. (If the report were still draft or already published, the publish request would be rejected with an error as per the API specification.)
+
+    \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=0.9\textwidth]{images/sequence-diagrams/SD-publish.pdf}
+                 \caption{Publish Path Information}
+             \end{center}
+        \end{figure}
+    \newpage
     
     \newpage
     \subsubsection*{SD12. Visualize Bike Path}
     The User taps “Search Path” and enters an origin and destination in the app. The mobile client calls \texttt{/api/v1/search/listBikePaths} with the origin and destination coordinates (and optional parameters). The SearchManager retrieves all stored BikePath alternatives between the given points (from SinglePathDB) and returns them with their associated score and geometry. If multiple paths are found, the client triggers the Compare Path Scores sequence (SD13) to rank them. If only one path is found, the app displays it immediately on the map with its score. In either case, the user sees the available bike path(s) drawn on the map along with their scores.
+
+    \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-search.pdf}
+                 \caption{Visualize Bike Path}
+             \end{center}
+        \end{figure}
+    \newpage
     
     \newpage
     \subsubsection*{SD13. Compare Path Scores}
     When multiple path alternatives are found, the SearchManager calculates and sorts their scores. It fetches the latest status data for each path (merging any published reports) and computes each path’s score according to the maintenance criteria. The paths are then ordered by descending score. The sorted list of paths is returned to the mobile client, which displays the alternatives on the map in ranked order (best score first).
+
+    \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-compare.pdf}
+                 \caption{Compare Path Scores}
+             \end{center}
+        \end{figure}
+    \newpage
     
     \newpage
     \subsubsection*{SD14. Merge Multi-User Information}
     When multiple users have published path reports for the same bike path (within a given time frame), the system merges their input to update the path’s overall status. The PathReportManager retrieves all PathReport entries for that path that were published in the relevant period from ReportsDB. It groups these reports by their overall status and counts the occurrences of each status. If one status appears more often than any other, that status is selected; if there is a tie, the system selects the most pessimistic status (as defined by the MaintenanceStatus ranking). Finally, the PathReportManager updates the path’s aggregated status (in the SinglePathDB record) with the chosen status and saves the change. This merged status is then used in future queries and displays of that path.
+
+    \begin{figure}[H]
+            \begin{center}
+                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-merge.pdf}
+                 \caption{Merge Multi-User Information}
+             \end{center}
+        \end{figure}
+    \newpage
     
 
     \newpage
