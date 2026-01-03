@@ -222,7 +222,12 @@
     
     \newpage
     \subsubsection*{SD9. Check Acquired Information}
-    The Registered User opens the relevant PathReport (from Personal Report List or directly from a trip) and chooses “Check Automatically Collected Information.” The app displays the report on a map. When the user taps a segment, the Street Segment Status page is shown with the recorded status and obstacles. If the user changes the segment’s status, the app calls \texttt{/api/v1/segmentReport/setStatus} with the new status; if the user adds an obstacle, it calls \texttt{/api/v1/segmentReport/addObstacle}; if the user removes an obstacle, it calls \texttt{/api/v1/segmentReport/removeObstacle}. Each change is saved immediately, and the system clears the “Draft” flag on that segment. The user repeats this for all segments needing review. Finally, when satisfied, the user taps “Save.” The app then calls \texttt{/api/v1/pathReport/edit} with the reportId, and the PathReportManager validates and updates the report in the database, clearing the “Draft” flag on the entire PathReport. The updated report is stored for future use.
+    The Registered User opens the relevant path report, either from the Personal Report List or directly from a trip, and selects \emph{'Check Automatically Collected Information'}. The client first calls \texttt{getReport()}, the PathReportManager retrieves the report from the ReportsDBMS. Then it checks wether the report needs to be checked, if so it displays the report on a map, otherwise it displays a message explaining that the report can't be checked.
+    When the user enters the starting point and the ending point of a street segment, the client calls \texttt{searchSegment()}, the SegReportManager retrieves it from the BikePathsDB. \\ 
+    \noindent On the Street Segment Status page, the user sets the segment’s maintenance status and adds any obstacles. When the user taps “Add” for that segment, the app calls \texttt{save()}. The SegReportManager updates the previously created street segment report with the inserted information, then computes the overall path status and score and updates the path report. The user repeats these steps for each segment of the path. \\     
+    \noindent Finally the user taps \emph{'Save'}. The \emph{PathReportManager} checks the validity of the path. If the path is not valid, the client displays a message asking the user to fix the path report. Otherwise, the system checks whether all street segments in the report have been reviewed.
+    If all segments have been checked, the user is redirected to the \emph{Single Personal Report Page}. If not, the Registered User is asked whether they want to continue reviewing the remaining segments or save the report anyway. In the latter case, the \emph{PathReportManager} remains flagged as \emph{'draft'}.
+
 
     \begin{figure}[H]
             \begin{center}
@@ -234,7 +239,12 @@
     
     \newpage
     \subsubsection*{SD10. Edit Path Information}
-    The Registered User selects an existing path report from the Personal Report List and clicks “Modify Report.” The app enters edit mode on the PathReport. As in SD9, the user taps each segment to view and change its data: updating a segment’s status invokes \texttt{/api/v1/segmentReport/setStatus}, and adding or removing obstacles invokes \texttt{/api/v1/segmentReport/addObstacle} or \texttt{/api/v1/segmentReport/removeObstacle}. Each change is saved immediately. After editing all necessary segments, the user taps “Save.” The app calls \texttt{/api/v1/pathReport/edit} with the reportId and modified data. The PathReportManager then revalidates the path, recomputes the overall status (if changed), and persists the updated PathReport. The edit is now complete and reflected in the report.
+    The Registered User opens the relevant path report and selects \emph{'Modify Report'}. The client first calls \texttt{getReport()}, the PathReportManager retrieves the report from the ReportsDBMS. Then it checks wether the report can be edited, if so it displays the report on a map, otherwise it displays a message explaining that the report can't be edited.
+    When the user enters the starting point and the ending point of a street segment, the client calls \texttt{searchSegment()}, the SegReportManager retrieves it from the BikePathsDB. \\ 
+    \noindent On the Street Segment Status page, the user sets the segment’s maintenance status and adds any obstacles. When the user taps “Add” for that segment, the app calls \texttt{save()}. The SegReportManager updates the previously created street segment report with the inserted information, then computes the overall path status and score and updates the path report. \\     
+    \noindent Finally the user taps \emph{'Save'}. The PathReportManager checks the validity of the path. If the path is not valid, the client displays a message asking the user to fix the path report. otherwise it redirects the user to the Single Personal Report Page.
+
+
 
     \begin{figure}[H]
             \begin{center}
