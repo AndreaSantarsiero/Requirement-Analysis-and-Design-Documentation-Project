@@ -1,8 +1,54 @@
 \chapter{Implementation, Integration, and Test Plan}
 
 \section{Overview}
+    \noindent This section outlines the high-level plan adopted to implement, integrate, and test the BBP system. Rather than treating implementation, integration, and testing as three isolated phases, BBP follows a single chronological and iterative plan where development activities are continuously accompanied by integration and validation tasks. This approach reduces the risk of late discovery of architectural mismatches and ensures that each delivered increment is executable and verifiable end-to-end.
+    \vspace{3mm}
+
+    \noindent The chosen microservice-based backend architecture supports parallel development: each service can be implemented and unit-tested independently, leveraging clear REST contracts and dedicated persistence subsystems. At the same time, BBP requires careful integration across service boundaries such as authentication/authorization checks and cross-entity consistency between trips, reports, and bike paths, which motivates systematic integration testing after each increment.
+    \vspace{3mm}
+
+    \noindent A key aspect of BBP is that part of the application logic is deployed on the mobile client, especially the RecordingManager, which must remain robust under intermittent connectivity. Consequently, the overall plan includes early validation of client-server interaction patterns and of access-control rules separating personal data from community-visible information.
+    \vspace{3mm}
+
+    \noindent Finally, BBP relies on external providers that belong to the world, such as device sensors, meteorological services, and map data providers. The development process therefore includes explicit strategies for isolating and validating these dependencies through mocks and contract-based tests, so that functional correctness and system resilience can be assessed even when external services are unavailable or provide partial data.
 
 
 
 
+\newpage
 \section{Development Plan}
+\noindent The development process for BBP is organized as an incremental and risk-driven plan, where implementation, integration, and testing are continuously intertwined. The main objective is to deliver executable vertical slices early, so that architectural choices such as microservices boundaries, data partitioning and REST contracts can be validated as soon as possible and refined with minimal rework. In particular, BBP presents a few high-impact risks that should be addressed early: the correctness and consistency of the core data model (Trips, BikePaths, PathReports, segment-level feedback and obstacles), access control and visibility rules, the offline-tolerant client recording workflow and the aggregation logic that merges multi-user contributions according to freshness and confirmations.
+
+\noindent The plan therefore proceeds through a sequence of increments, each producing a coherent set of user-visible capabilities and including the corresponding unit, integration, and end-to-end tests. External dependencies that belong to the world are initially simulated through mocks and progressively hardened through contract-based validation and failure-oriented tests.
+
+
+    \subsection{Project Baseline and Development Infrastructure}
+    The first increment establishes a stable baseline for the entire project. It includes the repository structure, the creation of the service skeletons, the API gateway configuration, and the initial database setup with migration support. The goal is to make the system deployable in a development environment from the beginning, enabling continuous integration and automated verification. At this stage, the emphasis is on smoke testing (service startup, connectivity among containers, and basic health checks), as well as on enforcing common conventions (logging format, error format, and API versioning).
+
+
+    \subsection{Authentication and Authorization Backbone}
+    The second increment implements the identity and access-control foundation required by all protected functionalities. Registration, email verification, and login are implemented in the authentication subsystem, and the API gateway is configured to validate Bearer tokens and to uniformly enforce authorization. This increment is considered complete when authenticated sessions can be established reliably and when protected endpoints consistently reject missing/invalid credentials. Testing focuses on authentication workflows, token validity checks, and on negative scenarios (invalid credentials, expired tokens, and forbidden actions).
+
+
+    \subsection{Trip Lifecycle}
+    Once authorization is in place, the trip management capabilities are developed as the first end-to-end vertical slice involving user data. The backend supports storing newly recorded trips and retrieving them while enforcing ownership rules. This increment also serves to validate the client-server split described in the architecture: trip data are recorded locally on the client during a session and uploaded once recording is stopped, ensuring robustness under intermittent connectivity. Testing focuses on correctness of stored metrics, consistency of time ranges, validation of motion and weather samples, and on handling of large payloads and pagination.
+
+
+    \subsection{PathReport Lifecycle and Publication Rules}
+    The next increment introduces community-facing data through the report lifecycle. The reporting subsystem supports creating and editing PathReports and publishing them, enforcing a forward-only state model and restricting modifications to report owners. The increment also establishes the fundamental visibility rule: only \texttt{published} reports contribute to community-visible information. Tests focus on lifecycle transitions, access control, correct handling of missing or optional fields , and on the correctness of visibility and listing behavior.
+
+    
+    \subsection{Segment-level Reporting and Obstacle Management}
+    After the report lifecycle is stable, development proceeds to segment-level details. The segment-reporting subsystem enables users to specify street portions, segment statuses, and obstacles, supporting the ``server-controlled'' resolution and normalization of infrastructure entities. In particular, when a user reports a segment or obstacle that cannot be mapped to an existing entity, the server decides whether sufficient information exists to create the corresponding StreetSegment/Obstacle internally. This increment also validates editing workflows and ensures that operations are robust against duplicates and inconsistent identifiers. Tests focus on correctness and idempotence of updates, integrity of relationships, and authorization (segment reports are meaningful only within the context of a PathReport owned by the caller).
+
+
+    \subsection{Search and Route Alternatives for All Users}
+    With sufficient community information available, the search functionality is implemented to support both registered and unregistered users. The system provides route alternatives between an origin and a destination and returns them ordered by score. At this stage, scoring can initially rely on simplified heuristics derived from published statuses and route effectiveness, while preserving the interfaces and data structures required by the full scoring logic. Testing focuses on correctness of filtering and ordering, stability of returned geometry when requested, and baseline performance under typical query loads.
+
+
+    \subsection{Aggregation, Freshness, and Merging}
+    This increment implements the core domain logic that merges multiple users' contributions into aggregated information. It operationalizes the notion of freshness as defined in the RASD and the number of confirmations supporting each status/obstacle observation. The system updates aggregated path status and derived scores whenever new reports are published, and it resolves conflicts according to the specified majority-and-freshness rationale. Testing focuses on conflict scenarios (e.g., two ``optimal'' reports vs.\ one ``requires maintenance'' report within the same timeframe), on the effects of newer information overriding older observations, and on ensuring determinism and transparency of aggregation outcomes.
+
+    
+    \subsection{Hardening of External Dependencies and Resilience Validation}
+    The final increment strengthens the integration with external world components. Weather enrichment is validated under partial availability (missing data, timeouts, service failures), and the map provider integration is tested to ensure that street matching and path reconstruction remain consistent within acceptable tolerances. The recording workflow is also validated under adverse network conditions to confirm that local buffering and deferred upload prevent data loss. Testing focuses on contract-based validation of external adapters, on failure-injection scenarios, and on end-to-end regression tests covering the main user journeys defined in the RASD scenarios.
