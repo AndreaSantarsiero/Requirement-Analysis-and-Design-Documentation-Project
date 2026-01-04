@@ -313,6 +313,8 @@
     \newpage
     
 
+
+
     \newpage
     \section{Component interfaces}
     \noindent In this section the component interfaces defined are described, highlighting for each one the expected inputs and outputs.
@@ -444,13 +446,15 @@
         \item \texttt{WeatherCondition}\\
         \textit{Description:} Symbolic description of the weather observed at a given time and place, used to enrich trips with external meteorological information when available.
         \vspace{1mm}\\
-        \texttt{Enum(sunny, partlyCloudy, cloudy, overcast, rainy, stormy, snowy, windy, foggy, hail, extreme)}
+        \texttt{Enum(sunny, partlyCloudy, cloudy, overcast, rainy, stormy, snowy,\\ 
+                     windy, foggy, hail, extreme)}
 
         \vspace{2mm}
         \item \texttt{ObstacleType}\\
         \textit{Description:} Controlled vocabulary for common obstacle categories found along a path. These values represent persistent or temporary impediments that may affect safety or usability.
         \vspace{1mm}\\
-        \texttt{Enum(pothole, surfaceDamage, looseMaterial, mud, standingWater, iceOrSnow, debris, vegetation, constructionWork, other)}
+        \texttt{Enum(pothole, surfaceDamage, looseMaterial, mud, standingWater,\\ 
+                     iceOrSnow, debris, vegetation, constructionWork, other)}
     \end{itemize}
     \vspace{4mm}
 
@@ -824,8 +828,8 @@
     \begin{verbatim}
     {
         bikePathId: int | null,
-        relatedTripId: int,                 // optional
-        pathStatus: MaintenanceStatus,      // optional
+        relatedTripId: int,               // optional
+        pathStatus: MaintenanceStatus,    // optional
     }
     \end{verbatim}
 
@@ -851,9 +855,10 @@
     {
         reportId: int,
         bikePathId: int | null,
-        relatedTripId: int,                 // optional
-        pathStatus: MaintenanceStatus,      // optional
-        status: PathReportStatus           // draft | confirmed (published via /publish)
+        relatedTripId: int,               // optional
+        pathStatus: MaintenanceStatus,    // optional
+        status: PathReportStatus          // draft | confirmed
+                                          // (published via /publish)
     }
     \end{verbatim}
 
@@ -1166,6 +1171,69 @@
 
     \noindent Whenever internal communication among backend components is needed, it is handled either within the same service boundary or through controlled service-to-service interactions mediated by the API gateway/service orchestrator. Such internal interactions are considered implementation details and are not exposed as separate interfaces to clients.
 
+
+
+
     \section{Selected Architectural Styles and Patterns}
-    
+    \noindent This section summarizes the architectural styles and patterns adopted for BBP, and motivates them with respect to the system goals and requirements. The choices below are consistent with the Component View and the Deployment View, and they aim at keeping the system evolvable while ensuring that critical user-facing functionalities (especially trip recording) remain reliable even under adverse conditions.
+
+    \begin{itemize}
+        \item \textbf{Client-Server Architecture.}
+        BBP follows a classic client-server model where the mobile application is responsible for user interaction and device-context logic, while the backend provides shared business functionalities through exposed APIs. This separation allows the backend to evolve independently from the client and enables horizontal scalability, since server-side components can be replicated and balanced without changing the client implementation.
+
+        \item \textbf{Layered (4-Tier) Architecture.}
+        The system is organized into four tiers: Presentation Layer (mobile client), Application Layer (microservices implementing business logic), Service Management Layer (coordination, load balancing, orchestration, and replication management), and Data Layer (persistent storage). Layering enforces separation of concerns and makes responsibilities explicit, improving maintainability and testability. Moreover, it supports resiliency through replication and controlled interaction points between layers.
+
+        \item \textbf{Microservices and Bounded Contexts.}
+        BBP decomposes backend functionalities into independent microservices such as authentication, search, reporting and so on. Services are identified by grouping related responsibilities into bounded contexts, reducing the need for shared internal state and encouraging well-defined contracts. This approach improves modularity and allows independent deployment and scaling of services: for instance, Search and Reporting may require different scaling strategies than Authentication.
+
+        \item \textbf{Database-per-Service and Data Partitioning.}
+        Persistent data is partitioned across multiple databases with distinct responsibilities. Each microservice accesses the persistent layer only through the corresponding DBMS API, preventing direct coupling to storage technologies and limiting cross-service data dependencies. This pattern localizes schema evolution and reduces the blast radius of failures: a degradation in one database subsystem does not necessarily block unrelated functionalities.
+
+        \item \textbf{RESTful APIs and Contract-Based Integration.}
+        Communication between client and backend (and among backend services when needed) follows REST principles over HTTPS. REST enforces a uniform interaction model, enables technology-neutral integration, and supports clear interface documentation through resource endpoints and consistent payload types. Stable contracts are particularly important in BBP because multiple clients and services may evolve at different times, while interoperability must be preserved.
+
+        \item \textbf{API Gateway Pattern.}
+        An API Gateway is introduced as the single external entry point to the backend. It centralizes routing to microservices, enforces cross-cutting policies (authentication filtering, request validation at the boundary, rate limiting/abuse prevention assumptions, and API versioning), and simplifies client logic by hiding service topology. The gateway can also perform load balancing of incoming requests, contributing to scalability and improved operational control.
+
+        \item \textbf{Offline-First Buffering and Store-and-Forward Synchronization.}
+        BBP adopts an offline-first strategy for trip recording. During a live recording session, sensor data and derived information are persisted locally on the device and managed by the RecordingManager. This design directly addresses unreliable network conditions during outdoor cycling: the trip can be captured reliably without requiring continuous streaming to the backend. Once the recording is stopped (or when connectivity is available), the client forwards buffered data to the Trip service for long-term storage and further processing. This pattern is key to meeting reliability goals such as avoiding data loss during intermittent connectivity.
+
+        \item \textbf{Replication and Fault-Tolerance in the Data Layer.}
+        The Data Layer is designed to leverage replicated databases to improve availability and performance. A dedicated load-balancing component distributes queries among replicas, preventing bottlenecks on single nodes. Replication management and consistency enforcement are handled by a replication/consistency middleware, whose role is to keep replicas aligned and maintain data availability in the presence of node failures. This pattern supports the availability targets stated in the requirements, while allowing the system to remain operational under partial failures.
+
+        \item \textbf{Eventual Consistency for Aggregated Community Views.}
+        BBP distinguishes between user-critical data that requires strict correctness (e.g., authentication and ownership checks) and community-facing aggregated information (e.g., merged bike path status and obstacle summaries). For the latter, eventual consistency is acceptable: aggregated views can be updated periodically or asynchronously, as long as the system can retrieve the most recent consolidated result within the specified latency. This choice reduces coordination overhead in distributed storage and enables efficient scaling, while still preserving correctness for access control and private user data.
+
+        \item \textbf{Aggregation and Merge Strategy for Bike Path Information.}
+        Bike path information can be contributed by multiple users through reports. The backend applies a merge strategy to produce a single aggregated description of a path, taking into account both the freshness of information and the number of independent contributions that confirm the same characteristics. In case of conflicting information introduced within a comparable time frame, the system selects the current aggregated status based on the majority of consistent contributions, until newer data becomes available. This pattern allows BBP to provide community-visible information that is robust to noise and outdated reports.
+
+        \item \textbf{Defensive Communication Policies (Timeouts, Retries, Graceful Degradation).}
+        While REST interfaces provide stable contracts, the distributed nature of BBP requires defensive communication policies to preserve user experience under partial outages. At the boundaries (API gateway and inter-service calls), requests are expected to employ timeouts and controlled retries. When a non-critical dependency is unavailable, the system should degrade gracefully by continuing core workflows while omitting optional enrichments. This ensures that essential functions remain available even when some services or external providers are impaired.
+    \end{itemize}
+
+
+
+
     \section{Other Design Decisions}
+    \noindent This section collects additional cross-cutting design decisions that affect multiple parts of the system. Several of these topics are already introduced elsewhere; here we summarize their intent and system-level implications without repeating detailed specifications.
+
+    \begin{itemize}
+        \item \textbf{API conventions and evolution:} The system adopts uniform API conventions (naming, request/response structure, and error format) to keep the mobile client decoupled from backend implementation details. A clear API versioning strategy is used to preserve backward compatibility and enable incremental evolution of endpoints over time.
+
+        \item \textbf{Authentication and authorization boundaries:} Protected endpoints require token-based authentication. Authorization checks are enforced at the boundary (API gateway and/or the target microservice) to ensure consistent access control while keeping microservices focused on domain logic and loosely coupled.
+
+        \item \textbf{Offline-first recording and synchronization:} Trip recording is designed to be robust under unstable connectivity by buffering and persisting data on-device during the recording phase. Server-side ingestion is therefore designed around explicit synchronization moments rather than continuous streaming.
+
+        \item \textbf{Data ownership, privacy, and community visibility:} The system distinguishes private, user-owned data from community-facing information. Only published contributions are visible to the community, and aggregated results are presented without user-identifying metadata.
+
+        \item \textbf{Entity resolution and normalization under server control:} When client requests include incomplete references, the backend attempts to resolve existing entities and, if needed, creates normalized internal representations before persisting related reports. This reduces duplication and keeps the infrastructure model coherent.
+
+        \item \textbf{Consistency and conflict management:} Given the distributed nature of the backend, community-facing information can tolerate eventual consistency, while stronger guarantees are preserved where required, for example when performing authentication and ownership checks. Conflicting operations are rejected with conflict responses to keep state evolution well-defined and client recovery deterministic.
+
+        \item \textbf{Reliability and resiliency:} Reliability is achieved through redundancy at the infrastructure level (replicated services and data storage) and through recovery-oriented client behavior during recording. The system is designed to degrade gracefully: non-essential backend failures should not compromise local trip capture.
+
+        \item \textbf{Operational conventions:} Common conventions across services (structured logging, consistent error reporting, and monitoring hooks) support observability and maintenance. The microservice decomposition enables independent deployments and scaling, reducing the blast radius of changes and facilitating debugging in a distributed architecture.
+
+        \item \textbf{Extensibility:} The design keeps the system open to future extensions like additional external providers, richer scoring/aggregation strategies, and stronger security mechanisms such as multi-factor authentication. Stable API contracts and bounded contexts support incremental evolution with minimal disruption.
+    \end{itemize}
