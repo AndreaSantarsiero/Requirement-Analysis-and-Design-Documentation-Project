@@ -218,7 +218,9 @@
     
     \newpage
     \subsubsection*{SD8. Acquire Path Information Automatically}
-    After the Registered User enables automatic mode (by tapping “Activate Automatic Mode”), the mobile RecordingManager begins collecting GPS, accelerometer, and gyroscope data for the user’s ride. It detects when the user is cycling (based on speed) and reconstructs the traversed path. During the ride, the app automatically identifies any maintenance issues or obstacles (e.g., potholes) along the way. Once the user stops biking, the app compiles the automatically detected path information. It creates a new PathReport by calling \texttt{/api/v1/pathReport/create} (with null bikePathId and status set to draft), and then for each detected street segment it calls \texttt{/api/v1/segmentReport/create} with the reportId, the segment coordinates, the inferred MaintenanceStatus, and any detected obstacles. The PathReportManager then computes the overall path status from these segments (choosing the most pessimistic status in case of ties) and stores the new PathReport (status = Draft) in the user’s Personal Report List. This draft report is now available for the user to review (see SD9).
+    After the Registered User enables automatic mode (by tapping “Activate Automatic Mode”), the mobile RecordingManager begins collecting GPS to guess when the Registered User starts biking. When this happens the RecordingManager samples GPS, accelerometer, and gyroscope data, it detects possible problems on the path and save the sampled data in the LocalDB. This operations are repeated until the RecordingManager guesses the Registered User stopped biking. \\
+    \noindent Once the user stops biking, the app compiles the automatically detected path information. First it creates a new PathReport by calling \texttt{create()} and then for each detected street segment it calls \texttt{searchSegment()}, the SegReportManager retrieves it from the BikePathsDB. Then the client also calls \texttt{create()} to create a street segment report associated to the retrieved street segment, the SegReportManager creates it, the client fills it with the detected information and calls \texttt{save()}, the SegReportManager updates it in the ReportsDB, then computes the overall path status and score and updates the path report. The app repeats these steps for each segment of the path. 
+    Finally the draft report is available for the Registered User to review (see SD9).
 
     \begin{figure}[H]
             \begin{center}
@@ -230,11 +232,11 @@
     
     \newpage
     \subsubsection*{SD9. Check Acquired Information}
-    The Registered User opens the relevant path report, either from the Personal Report List or directly from a trip, and selects \emph{'Check Automatically Collected Information'}. The client first calls \texttt{getReport()}, the PathReportManager retrieves the report from the ReportsDBMS. Then it checks wether the report needs to be checked, if so it displays the report on a map, otherwise it displays a message explaining that the report can't be checked.
+    The Registered User opens the relevant path report, either from the Personal Report List or directly from a trip, and selects "Check Automatically Collected Information". The client first calls \texttt{getReport()}, the PathReportManager retrieves the report from the ReportsDBMS. Then it checks wether the report needs to be checked, if so it displays the report on a map, otherwise it displays a message explaining that the report can't be checked.
     When the user enters the starting point and the ending point of a street segment, the client calls \texttt{searchSegment()}, the SegReportManager retrieves it from the BikePathsDB. \\ 
     \noindent On the Street Segment Status page, the user sets the segment’s maintenance status and adds any obstacles. When the user taps “Add” for that segment, the app calls \texttt{save()}. The SegReportManager updates the previously created street segment report with the inserted information, then computes the overall path status and score and updates the path report. The user repeats these steps for each segment of the path. \\     
-    \noindent Finally the user taps \emph{'Save'}. The \emph{PathReportManager} checks the validity of the path. If the path is not valid, the client displays a message asking the user to fix the path report. Otherwise, the system checks whether all street segments in the report have been reviewed.
-    If all segments have been checked, the user is redirected to the \emph{Single Personal Report Page}. If not, the Registered User is asked whether they want to continue reviewing the remaining segments or save the report anyway. In the latter case, the \emph{PathReportManager} remains flagged as \emph{'draft'}.
+    \noindent Finally the user taps "Save". The PathReportManager checks the validity of the path. If the path is not valid, the client displays a message asking the user to fix the path report. Otherwise, the system checks whether all street segments in the report have been reviewed.
+    If all segments have been checked, the user is redirected to the Single Personal Report Page. If not, the Registered User is asked whether they want to continue reviewing the remaining segments or save the report anyway. In the latter case, the PathReportManager keeps the report flagged as \emph"draft".
 
 
     \begin{figure}[H]
@@ -247,16 +249,16 @@
     
     \newpage
     \subsubsection*{SD10. Edit Path Information}
-    The Registered User opens the relevant path report and selects \emph{'Modify Report'}. The client first calls \texttt{getReport()}, the PathReportManager retrieves the report from the ReportsDBMS. Then it checks wether the report can be edited, if so it displays the report on a map, otherwise it displays a message explaining that the report can't be edited.
+    The Registered User opens the relevant path report and selects "Modify Report". The client first calls \texttt{getReport()}, the PathReportManager retrieves the report from the ReportsDBMS. Then it checks wether the report can be edited, if so it displays the report on a map, otherwise it displays a message explaining that the report can't be edited.
     When the user enters the starting point and the ending point of a street segment, the client calls \texttt{searchSegment()}, the SegReportManager retrieves it from the BikePathsDB. \\ 
     \noindent On the Street Segment Status page, the user sets the segment’s maintenance status and adds any obstacles. When the user taps “Add” for that segment, the app calls \texttt{save()}. The SegReportManager updates the previously created street segment report with the inserted information, then computes the overall path status and score and updates the path report. \\     
-    \noindent Finally the user taps \emph{'Save'}. The PathReportManager checks the validity of the path. If the path is not valid, the client displays a message asking the user to fix the path report. otherwise it redirects the user to the Single Personal Report Page.
+    \noindent Finally the user taps "Save". The PathReportManager checks the validity of the path. If the path is not valid, the client displays a message asking the user to fix the path report. otherwise it redirects the user to the Single Personal Report Page.
 
 
 
     \begin{figure}[H]
             \begin{center}
-                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-manual.pdf}
+                 \includegraphics[width=\textwidth]{images/sequence-diagrams/SD-edit.pdf}
                  \caption{Edit Path Information}
              \end{center}
         \end{figure}
@@ -264,7 +266,7 @@
     
     \newpage
     \subsubsection*{SD11. Publish Path Information}
-    The Registered User selects a path report to publish and taps “Publish.” The app calls \texttt{/api/v1/pathReport/publish} with the reportId. The PathReportManager checks that the report is in a publishable state (i.e. not already published and not still draft) and then updates its status to \texttt{published} in the database. The report is added to the BBP inventory of published reports. If other reports for the same path were published in the same period, the PathReportManager invokes the Merge Multi-User Information process (SD14) to combine them. After successful publishing, the report becomes visible to all users. (If the report were still draft or already published, the publish request would be rejected with an error as per the API specification.)
+    The Registered User selects a path report to publish and taps "Publish". The app calls \texttt{publish()}. The PathReportManager checks that the report is in a publishable state (i.e. not already published and not still draft) and then updates its status to "published" in the ReportsDB. The report is added to the BBP inventory of published reports. If other reports for the same path were published in the same period, the PathReportManager invokes the Merge Multi-User Information process (SD14) to combine them. After successful publishing, the report becomes visible to all users. (If the report was still draft or already published, the publish request would be rejected and an error message will be shown.)
 
     \begin{figure}[H]
             \begin{center}
@@ -276,7 +278,7 @@
     
     \newpage
     \subsubsection*{SD12. Visualize Bike Path}
-    The User taps “Search Path” and enters an origin and destination in the app. The mobile client calls \texttt{/api/v1/search/listBikePaths} with the origin and destination coordinates (and optional parameters). The SearchManager retrieves all stored BikePath alternatives between the given points (from SinglePathDB) and returns them with their associated score and geometry. If multiple paths are found, the client triggers the Compare Path Scores sequence (SD13) to rank them. If only one path is found, the app displays it immediately on the map with its score. In either case, the user sees the available bike path(s) drawn on the map along with their scores.
+    The User taps “Search Path” and enters an origin and destination in the app. The mobile client calls \texttt{listBikePaths()}. The SearchManager retrieves all stored BikePath alternatives between the given points (from SinglePathDB) and returns them with their associated status and geometry. If multiple paths are found, the client triggers the Compare Path Scores sequence (SD13) to rank them. If only one path is found, the app displays it immediately on the map with its score. In either case, the user sees the available bike path(s) drawn on the map along with their status.
 
     \begin{figure}[H]
             \begin{center}
@@ -288,7 +290,7 @@
     
     \newpage
     \subsubsection*{SD13. Compare Path Scores}
-    When multiple path alternatives are found, the SearchManager calculates and sorts their scores. It fetches the latest status data for each path (merging any published reports) and computes each path’s score according to the maintenance criteria. The paths are then ordered by descending score. The sorted list of paths is returned to the mobile client, which displays the alternatives on the map in ranked order (best score first).
+    When multiple path alternatives are found, the SearchManager calculates and sorts their scores. The sorted list of paths is returned to the mobile client, which displays the alternatives on the map in ranked order (best score first).
 
     \begin{figure}[H]
             \begin{center}
