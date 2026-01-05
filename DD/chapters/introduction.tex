@@ -1,18 +1,19 @@
 \chapter{Introduction}
     \section{Purpose}
-    Cycling enthusiasts often face challenges in finding safe and well-maintained routes suited to their preferences and performance goals. Similarly, the lack of an organized and up-to-date inventory of bike paths limits both casual riders and professionals in planning efficient trips. 
-    \vspace{3mm}
-    
-    \noindent \textbf{Best Bike Paths} (BBP) is designed to solve these problems by offering a platform where cyclists can record and view their bike trips and share information about bike paths. The system combines data provided by users or collected automatically from their devices and external weather sources. In this way, BBP helps riders find good routes, stay safe, and work together as a community to improve bike path information.
+    The purpose of the Best Bike Paths (BBP) system is to provide a software solution that supports cyclists in discovering, evaluating, and using bike paths that best match their safety requirements, performance goals, and personal preferences. The system is designed to collect, process, and present bike related data in a structured and reliable way, enabling informed decision-making before and during trips.\\
+
+    \noindent BBP aggregates data from multiple sources, including user input, device-recorded trip data, and external services such as weather providers. By integrating these data, the system offers route analysis, trip statistics, and contextual information about path conditions. Additionally, BBP is designed to foster collaboration among users by enabling the sharing and validation of bike path information, contributing to a continuously evolving and accurate dataset.
 
     \vspace{5mm}
     
     \section{Scope}
-    \noindent \textbf{Best Bike Paths} (BBP) is an interactive platform that enables Users to browse and visualize bike paths. Registered users can also record and store their trips, and they can manually or automatically insert information about bike paths. 
-
-    \vspace{3mm}
-    \noindent The system computes trip statistics (e.g., distance, speed, followed route, weather conditions) and allows users to publish information about path quality and obstacles. BBP integrates community feedback by merging multiple reports to ensure accuracy and freshness of data. Furthermore, it offers a route visualization feature that displays paths between selected points, ranking them by quality and effectiveness, thereby supporting informed route choices for all cyclists.
-
+    The Best Bike Paths (BBP) system is a mobile application that allows users to browse, visualize, and evaluate bike paths through an intuitive interface. All users can explore available routes, while registered users have access to additional functionalities, including trip recording, storage of historical data, and the ability to contribute information about bike paths.
+    
+    \noindent Trip data are automatically recorded through device sensors, while supplementary information, such as weather conditions, is retrieved from external services. BBP processes the collected data to compute trip statistics, including distance, average speed, route geometry, and environmental conditions.\\
+    
+    \noindent The system supports both manual and automatic data acquisition for path reporting. Registered users can submit qualitative and quantitative feedback on path conditions, such as surface quality, obstacles, and safety concerns. BBP applies aggregation and validation mechanisms to combine multiple reports, ensuring that the information presented to users remains accurate, reliable, and up to date.
+    
+    \noindent Finally, BBP provides route visualization and recommendation functionalities that allow users to select an origin and a destination and receive ranked route alternatives based on quality, efficiency, and available path data. This functionality supports effective route planning for both casual and experienced cyclists.
     
     \section{Definitions, Acronyms, and Abbreviations}
 
@@ -47,18 +48,10 @@
         \item \textbf{BBP:} Best Bike Paths
         \item \textbf{API:} Application Programming Interface
         \item \textbf{REST} REpresentational State Transfer
-        \item \textbf{DDD} Domain-Driven Development
         \item \textbf{DBMS} DataBase Management System
-        \item \textbf{LLM} Large Language Model
         \item \textbf{JSON} JavaScript Object Notation
-        \item \textbf{URL} Uniform Resource Location
-        \item \textbf{URI} Uniform Resource Identifier
         \item \textbf{HTTPS} HyperText Transfer Protocol over Secure Socket Layer
-        \item \textbf{SMTP} Simple Mail Transfer Protocol
         \item \textbf{UI} User Interfaces
-        \item \textbf{CDC} Change Data Capture
-        \item \textbf{QoS} Quality of Service
-        \item \textbf{E2E} End-To-End
     \end{itemize}
 
 \vspace{5mm}
@@ -66,12 +59,13 @@
     \paragraph{Abbreviations}
     \begin{itemize}
         \item \textbf{UC:} Use Case
+        \item \textbf{SD:} Sequence Diagram
     \end{itemize}
    
 \vspace{5mm}
 
     \section{Revision History}
-    DD v1.0 */01/2025        
+    DD v1.0 06/01/2025        
 
 \vspace{5mm}
 
