@@ -260,7 +260,7 @@ The Best Bike Paths (BBP) system supports cyclists in recording their trips and 
 
     \item Upon request, the system shall allow Users to specify an origin and a destination for a bike trip.
     
-    \item Whenever a User specifies an origin and a destination, the system shall compute all the bike paths between these two points, if any exist, and visualize each path on a map.
+    \item Whenever a User specifies an origin and a destination, the system shall retrieve all the bike paths between these two points, if any exist, and visualize each path on a map.
     
     \item Whenever multiple bike paths exist between a given origin and destination, the system shall compute a score for each path based on the status of the path and on how effective the path is in letting the User reach the destination from the given origin.
     
@@ -296,9 +296,9 @@ All Users rely on a clear User interface and expect the information about path, 
 \section{Assumptions, Dependencies, and Constraints}
 \subsection{Domain Assumptions}
 \begin{enumerate}[label=\textbf{[DA\arabic*]}, start=1, align=left, labelwidth=!, labelsep=1em, leftmargin=*]
-    \item Users access Best Bike Paths through smartphones with a reliable connection to the Internet.
+    \item Users access Best Bike Paths through smartphones with a reliable connection to the Internet (only exception for trip recording and automatic path data acquisition).
     
-    \item Registered Users who want to use automated trip and path acquisition carry a smartphone equipped with GPS, an accelerometer, and a gyroscope while biking.
+    \item Registered Users who want to record trips and use automatic path acquisition carry a smartphone equipped with GPS, an accelerometer, and a gyroscope while biking.
     
     \item The GPS data provided by mobile devices is sufficiently accurate to reconstruct the followed path.
   
