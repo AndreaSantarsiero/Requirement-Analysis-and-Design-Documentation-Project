@@ -1,10 +1,10 @@
-\chapter{Requirements Traceability} 
+\chapter{Requirements Traceability}
 
 \noindent This chapter shows how the functional and non-functional requirements of the BBP system described in the RASD are mapped to each component. First, we describe the mapping between the requirements listed in Section 2.2.1. Requirements of the RASD document and the components identified in the Component Diagram section of the DD document. Then, we comment on how Sections 3.3 Performance Requirements and 3.5 Software System Attributes of the RASD document are achieved through the decisions taken for the BBP system.
 
 
 \section{Functional Requirements Traceability}
-    \noindent The following table lists all the requirements linked within each component:
+    \noindent The following table lists the functional requirements mapped to each component. Some requirements may appear under multiple components since their fulfillment can span both client-side and server-side responsibilities or involve supporting subsystems that enable the same user-facing functionality.
 
     \begin{center}
     \renewcommand{\arraystretch}{1.15}
@@ -26,6 +26,68 @@
 
         \hline
         \endlastfoot
+
+    \textbf{AuthenticationMa-
+            nager} &
+        \textbf{[R1]} Upon request, the system shall allow an Unregistered User to register as a Registered User by creating a personal account.\\[1.5mm]
+        & \textbf{[R2]} Upon request, the system shall allow an Unregistered User who already created an account, to login and access the functionalities reserved to Registered Users.\\
+        \hline
+
+    \textbf{MailingService} &
+        \textbf{[R1]} Upon request, the system shall allow an Unregistered User to register as a Registered User by creating a personal account.\\
+        \hline
+
+    \textbf{RecordingManager} &
+        \textbf{[R3]} Upon request, the system shall allow a Registered User to start the recording of one of their bike trips.\\[1.5mm]
+        & \textbf{[R4]} Upon request, the system shall allow a Registered User to stop the recording of one of their bike trips.\\[1.5mm]
+        & \textbf{[R5]} Whenever a recording is started, the system shall compute and make available to its owner live statistics, including the total distance covered and the average speed.\\[1.5mm]
+        & \textbf{[R6]} Whenever a recording is started, if available for the time and geographic area of the trip, the system should retrieve meteorological data from an external meteorological service and display them live.\\[1.5mm]
+        & \textbf{[R7]} Whenever a recording is stopped, the system should store the recorded trip in the Registered User personal history.\\[1.5mm]
+        & \textbf{[R10]} Whenever meteorological information is available for the time and geographic area of a recorded trip, the system should include them in the information of the recorded trip.\\[1.5mm]
+        & \textbf{[R14]} If automatic mode is activated, the system continuously collects data from the Registered User's mobile device.\\[1.5mm]
+        & \textbf{[R15]} If automatic mode is activated, the system shall infer whether the Registered User is biking on the basis of his speed.\\[1.5mm]
+        & \textbf{[R16]} Whenever the automatic mode infers the Registered User is biking, the system shall collect GPS data from the mobile device in order to reconstruct the bike path followed by the Registered User.\\[1.5mm]
+        & \textbf{[R17]} Whenever the automatic mode infers the Registered User is biking, the system shall collect accelerometer and gyroscope data from the mobile device.\\[1.5mm]
+        & \textbf{[R18]} Whenever the automatic mode collects accelerometer and gyroscope data from the mobile device, it derives indicators of significant movements that may suggest the presence of potholes or other irregularities along the path.\\[1.5mm]
+        & \textbf{[R19]} Whenever the automatic mode infers the Registered User stopped biking, the system shall store information about the followed path, the status of its streets, and the presence of any obstacle on them.\\
+        \hline
+
+    \textbf{TripManager} &
+        \textbf{[R7]} Whenever a recording is stopped, the system should store the recorded trip in the Registered User personal history.\\[1.5mm]
+        & \textbf{[R8]} Whenever a trip is stored, the system shall compute and make available to its owner statistics about that trip, including the total distance covered and the average speed.\\[1.5mm]
+        & \textbf{[R9]} Whenever a trip is stored, the system shall create and make available to its owner a map of the followed route of the trip.\\[1.5mm]
+        & \textbf{[R10]} Whenever meteorological information is available for the time and geographic area of a recorded trip, the system should include them in the information of the recorded trip.\\[1.5mm]
+        & \textbf{[R11]} Upon request, the system shall allow a Registered User to view, for any of their recorded trips, the stored statistics, the map of the followed route and any associated meteorological information.\\
+        \hline
+
+    \textbf{PathReportMana-
+            ger} &
+        \textbf{[R12]} Upon request, the system shall allow a Registered User to manually insert information about a bike path by specifying the streets that compose the path, their status, and the presence of relevant obstacles along the path.\\[1.5mm]
+        & \textbf{[R13]} Whenever path information about a path is manually inserted, the system shall determine its overall status.\\[1.5mm]
+        & \textbf{[R19]} Whenever the automatic mode infers the Registered User stopped biking, the system shall store information about the followed path, the status of its streets, and the presence of any obstacle on them.\\[1.5mm]
+        & \textbf{[R20]} Whenever the system acquires bike path information and potential obstacles automatically, it shall require the corresponding Registered User to confirm, correct, or discard such information before it is eventually made available to other Users.\\[1.5mm]
+        & \textbf{[R21]} Upon request, the system shall allow a Registered User to edit bike path information by modifying the status of the streets that compose the path, and adding or removing any relevant obstacle along them.\\[1.5mm]
+        & \textbf{[R22]} Upon request, the system shall allow a Registered User to publish or refrain from publishing the bike path information they have provided (either manually inserted or automatically acquired and confirmed).\\[1.5mm]
+        & \textbf{[R23]} The system shall include only bike path information that has been published by its owner in the inventory of bike paths that is made accessible to the community of Users.\\[1.5mm]
+        & \textbf{[R28]} Whenever the system collects publishable information about the same bike path from multiple Registered Users, it shall merge such information into a single aggregated description of that path.\\[1.5mm]
+        & \textbf{[R29]} When merging publishable information about a bike path from multiple Registered Users, the system shall take into account the freshness of each piece of information and the number of contributions that confirm the same characteristics of the path.\\[1.5mm]
+        & \textbf{[R30]} When merging conflicting publishable status information about the same bike path introduced within the same time frame, the system shall select as the current aggregated status the one supported by the highest number of contributions, until newer information is provided.\\
+        \hline
+
+    \textbf{SegReportManager} &
+        \textbf{[R12]} Upon request, the system shall allow a Registered User to manually insert information about a bike path by specifying the streets that compose the path, their status, and the presence of relevant obstacles along the path.\\[1.5mm]
+        & \textbf{[R19]} Whenever the automatic mode infers the Registered User stopped biking, the system shall store information about the followed path, the status of its streets, and the presence of any obstacle on them.\\[1.5mm]
+        & \textbf{[R20]} Whenever the system acquires bike path information and potential obstacles automatically, it shall require the corresponding Registered User to confirm, correct, or discard such information before it is eventually made available to other Users.\\[1.5mm]
+        & \textbf{[R21]} Upon request, the system shall allow a Registered User to edit bike path information by modifying the status of the streets that compose the path, and adding or removing any relevant obstacle along them.\\
+        \hline
+
+    \textbf{SearchManager} &
+        \textbf{[R23]} The system shall include only bike path information that has been published by its owner in the inventory of bike paths that is made accessible to the community of Users.\\[1.5mm]
+        & \textbf{[R24]} Upon request, the system shall allow Users to specify an origin and a destination for a bike trip.\\[1.5mm]
+        & \textbf{[R25]} Whenever a User specifies an origin and a destination, the system shall compute all the bike paths between these two points, if any exist, and visualize each path on a map.\\[1.5mm]
+        & \textbf{[R26]} Whenever multiple bike paths exist between a given origin and destination, the system shall compute a score for each path based on the status of the path and on how effective the path is in letting the User reach the destination from the given origin.\\[1.5mm]
+        & \textbf{[R27]} Whenever multiple bike paths exist between a given origin and destination, the system shall present them to the User ordered according to their scores.\\
+    
     \end{longtable}
     \end{center}
 
