@@ -52,6 +52,7 @@
 
 
 
+\newpage
 \subsection{Domain-level Class Diagram}
 
 \begin{figure}[H]
@@ -107,6 +108,7 @@
 \vspace{3mm}
 
 
+\newpage
 \subsection{State Diagrams}
 
 \begin{figure}[H]
@@ -123,9 +125,9 @@
 \vspace{3mm}
 
 \noindent From the Recorded state the User may issue saveTrip, which stores the trip permanently. Once in the Saved state, the Trip has completed its lifecycle: it remains available for later consultation, and no further state transitions occur.
-\vspace{3mm}
 
 
+\newpage
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/BikePathStateDiagram.drawio.pdf}
@@ -140,9 +142,9 @@
 \vspace{3mm}
 
 \noindent The Updated state is not terminal: whenever further reports about the same path arrive, the state machine loops within Updated, capturing the idea that path information may evolve over time as more Users provide feedback. Since no deletion or archival behaviour is modeled in the domain, Updated represents the stable long-term state of a BikePath, and no further transitions are defined.
-\vspace{3mm}
 
 
+\newpage
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/PathReportStateDiagram.drawio.pdf}
@@ -150,8 +152,8 @@
     \label{fig:path-report-state-diagram}
 \end{figure}
 
-\noindent The state machine describes the lifecycle of a PathReport from its creation to its eventual publication and termination. The initial state leads to the Draft state when the system creates a new report, either automatically or through User action. In the Draft state the report exists in its initial form, containing the basic information provided or inferred at creation time.
-\vspace{3mm}
+\noindent The state machine describes the lifecycle of a PathReport from its creation to its eventual publication. The initial state leads to the Draft state when the system creates a new report, either automatically or through User action. In the Draft state the report exists in its initial form, containing the basic information provided or inferred at creation time.
+\vspace{0mm}
 
 \noindent From Draft, two transitions are possible. The User may refine the report by adding or modifying segment-level information, which moves the PathReport to the Edited state. Alternatively, the User may confirm the automatically inferred information without performing any edits, which moves the report directly to the Confirmed state.
 \vspace{3mm}
@@ -162,11 +164,7 @@
 \noindent Once the User is satisfied with the content of the report, they may confirm it. This moves the PathReport to the Confirmed state. A confirmed report represents information that the User acknowledges as correct and complete.
 \vspace{3mm}
 
-\noindent From the Confirmed state the User may proceed to publication, causing a transition to the Published state. A published report becomes part of the shared information used by the system to assess and score bike paths. The User may also choose to not publish the report: this case is considered as a transition to the final state.
-\vspace{3mm}
-
-\noindent The Published state has a single outgoing transition to the final state. Once the PathReport reaches this terminal point, it is considered concluded and cannot be edited, confirmed or republished.
-\vspace{3mm}
+\noindent From the Confirmed state the User may proceed to publication, causing a transition to the Published state. A published report becomes part of the shared information used by the system to assess and score bike paths. The User may also choose to not publish the report.
 
 
 

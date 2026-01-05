@@ -16,14 +16,19 @@
 \vspace{3mm}
 
 \noindent Users are represented through an abstract User type and two specializations, RegisteredUser and UnregisteredUser. Unregistered Users are modeled explicitly to preserve the domain distinction, but they do not participate in the relations that create or modify domain data.
+\vspace{3mm}
 
 \noindent The road network is modeled with StreetSegment. Each segment has an adjacency relation connectedTo: we assume adjacency is undirected and irreflexive, so it behaves like a symmetric graph without self-loops.
+\vspace{3mm}
 
 \noindent A BikePath is a collection of one or more street segments. Scores are modeled through PathScore: we keep a separate class to highlight that scores are computed values. Since Alloy only supports integers natively, the score is abstracted as an Int. This is sufficient for reasoning about comparisons and rankings, which is what matters in the requirements.
+\vspace{3mm}
 
 \noindent Trips are represented through Trip. Each trip has exactly one owner (RegisteredUser). The association between a trip and a bike path is optional and may vary: this reflects the fact that a trip may initially have no recognized bike path, but later it can be associated to a newly created (or detected) bike path. We also assume that whenever a trip is associated with a bike path, that bike path exists in the model.
+\vspace{3mm}
 
 \noindent Reporting is captured through PathReport, which has an author, an optional related trip, a set of StreetSegmentReport, and a status evolving over time. Importantly, PathReport has also a variable asttribute BikePath: during Draft/Confirmed phases, the report may still describe a route that is not yet represented as a BikePath in the inventory. The model therefore distinguishes clearly between draft-like information, which may be incomplete or not yet linked to the shared representation, and published information, which must be fully consistent with the shared domain.
+\vspace{3mm}
 
 \noindent This design choice leads to a key modeling assumption: \textbf{inconsistencies are tolerated in Draft (and partially in Confirmed)}, while \textbf{Published reports must satisfy stricter structural constraints}. Concretely:
 \begin{itemize}
@@ -33,6 +38,7 @@
 \end{itemize}
 
 \noindent Obstacles are modeled as physical entities with a type and a location. A StreetSegmentReport may mention zero or more obstacles. Coherence between an obstacle and the segment it is reported on is required only for Published reports: if the report is published, every obstacle referenced in a segment report must be located on the same segment. This reflects the idea that before publication, data may still be incomplete, incorrect, or subject to review and that new obstacles may still be introduced into the system and associated with the appropriate street segment.
+\vspace{3mm}
 
 \noindent Finally, the report lifecycle is modeled through a temporal fact enforcing monotonic status evolution: a report can move from Draft to Confirmed, and from Confirmed to Published, and once Published it remains Published. We also require that publication is meaningful: if a report becomes Published, then at that time it has a non-null associated BikePath. Additionally, the model includes the domain-level constraint that, within the same path report, two segment reports cannot refer to the same street segment.
 \vspace{5mm}
@@ -46,7 +52,7 @@
 \noindent The \textit{actions} module captures high-level functional scenarios as Alloy predicates. Each predicate describes a possible configuration of the domain that corresponds to a relevant situation in BBP. The intent is not to simulate detailed sequences of UI interactions, but to express the existence of states that are compatible with the requirements and with the temporal evolution of reports.
 \vspace{3mm}
 
-\noindent The scenarios cover both isolated functionalities and combined behaviours. For example, we model that trips can be recorded by Registered Users; that registered Users can create path reports either with or without an associated trip; that a trip-based report can evolve from Draft to Confirmed (representing the checking/correction step); that confirmed reports can eventually become published; and that publication can have effects on the shared inventory (e.g., enabling aggregation or allowing trip-to-path association later).
+\noindent The scenarios cover both isolated functionalities and combined behaviours. For example, we model that trips can be recorded by Registered Users; that registered Users can create path reports either with or without an associated trip; that a trip-based report can evolve from Draft to Confirmed (representing the checking/correction step); that confirmed reports can eventually become published; and that publication can have effects on the shared inventory.
 \vspace{3mm}
 
 \noindent The actions module also contains scenarios aimed at coverage: at least one trip-based report exists; at least one published report mentions an obstacle; at least one confirmed report has a detected path but never gets published; and a scenario where a trip becomes associated to a bike path a posteriori when a related report becomes public. This last scenario is intentionally expressed in a causal way: the trip starts without a path, the report becomes published and acquires a bike path, and at the publication transition the trip is associated to that same bike path.
@@ -71,6 +77,7 @@
 \subsection{Main}
 
 \noindent The \textit{main} module serves as the entry point of the Alloy project. It imports the domain, actions, and assertions modules and provides run commands to explore individual scenarios, as well as a run on FullSystemScenario to generate a richer world in which multiple functionalities coexist.
+\vspace{3mm}
 
 \noindent The scopes are kept small to make exploration feasible and readable, but large enough to allow non-trivial structures. This setup supports both targeted debugging (scenario by scenario) and holistic validation through a combined snapshot.
 \vspace{5mm}
@@ -83,7 +90,7 @@
 
 \subsection{Static consistency}
 
-\noindent The first level of validation is structural: Alloy can generate instances that satisfy the domain facts. This provides evidence that the chosen invariants (e.g., graph-like street adjacency, well-formed bike paths, uniqueness of segment reports within a report, constraints on publication) are mutually satisfiable and do not overconstrain the domain.
+\noindent The first level of validation is structural: Alloy can generate instances that satisfy the domain facts. This provides evidence that the chosen invariants such as uniqueness of segment reports within a report and constraints on publication are mutually satisfiable and do not overconstrain the domain.
 \vspace{3mm}
 
 \noindent Figure~\ref{fig:alloy-record-trip-scenario} shows an instance of RecordTripScenario. A Registered User has recorded a trip that is linked to a BikePath already present in the system. In this instance, the bike path can be interpreted as one that was previously introduced into the shared inventory through the publication of a report. All other relations in the snapshot remain consistent with the domain constraints, providing a concrete example that the static structure of trips, Users, and paths can coexist without contradictions.
@@ -95,9 +102,9 @@
   \label{fig:alloy-record-trip-scenario}
 \end{figure}
 
-\vspace{5mm}
 
 
+\newpage
 \subsection{Dynamic consistency}
 
 \noindent The second level of validation concerns dynamics: through temporal constraints and scenario predicates, Alloy can generate traces where reports evolve through Draft, Confirmed, and Published, and where publication triggers stricter consistency requirements. In particular, the presence of scenarios such as ``confirmed but not published'', ``published with obstacle'', and ``trip associated to a bike path after publication'' demonstrates that the model supports the intended lifecycle and the coexistence of core functionalities within the same consistent world.
@@ -125,7 +132,7 @@
 
 
 \newpage
-\noindent Figure~\ref{fig:alloy-published-report-with-obstacle-scenario-3} shows the final stage: the report becomes Published. In this snapshot the report is now linked to a BikePath (an association that was not required in earlier phases), and the reported information becomes part of the shared representation that is visible and usable by the community (e.g., for aggregation and scoring). The model also enforces the stronger consistency conditions required at publication time.
+\noindent Figure~\ref{fig:alloy-published-report-with-obstacle-scenario-3} shows the final stage: the report becomes Published. In this snapshot the report is now linked to a BikePath (an association that was not required in earlier phases), and the reported information becomes part of the shared representation that is visible and usable by the community. The model also enforces the stronger consistency conditions required at publication time.
 
 \begin{figure}[htbp]
   \centering
