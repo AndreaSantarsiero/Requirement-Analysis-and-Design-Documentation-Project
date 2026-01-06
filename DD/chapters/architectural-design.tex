@@ -1211,9 +1211,6 @@
 
         \item \textbf{Resiliency Patterns (Circuit Breaker, Fail-Fast, Graceful Degradation).}
         In a distributed microservices environment, failures are not limited to ``service crashes'': dependencies can also throw bursts of errors or become temporarily slow. To avoid ripple effects and useless resource consumption, BBP assumes defensive resiliency at call boundaries through patterns such as Circuit Breaker: the caller wraps remote calls, monitors failures/timeouts, and inhibits subsequent calls when failures become frequent, enabling fast-fail behavior and fallback procedures. This supports graceful degradation: when a non-critical dependency is unavailable, the system continues core workflows while omitting optional enrichments.
-
-        \item \textbf{Aggregation and Merge Strategy for Community Bike Path Information.}
-        Bike path information can be contributed by multiple users through reports. The backend applies a merge strategy to produce a single aggregated description of a path, taking into account both the freshness of information and the number of independent contributions that confirm the same characteristics. In case of conflicting information introduced within a comparable time frame, the system selects the current aggregated status based on the majority of consistent contributions, until newer data becomes available.
     \end{itemize}
 
 
