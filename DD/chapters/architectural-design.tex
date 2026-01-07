@@ -578,7 +578,15 @@
                 currentStatus: MaintenanceStatus,
                 from: Position,
                 to: Position,
-                geometry: [ Position ]
+                geometry: [ Position ],
+                obstacles: [
+                    {
+                        obstacleId: int,
+                        type: ObstacleType,
+                        description: String,   // optional
+                        position: Position
+                    }
+                ]
             }
         ]
     }
