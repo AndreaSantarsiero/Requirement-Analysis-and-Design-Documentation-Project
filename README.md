@@ -1,87 +1,55 @@
-# 🚴‍♂️ Best Bike Paths - Software Engineering 2 project
+# Best Bike Paths - RASD & DD project
 
-**Best Bike Paths (BBP)** is a software system designed for cyclists and biking enthusiasts.  
-It helps users **record, analyze, and share** their biking activities while collaboratively maintaining an up-to-date inventory of the best bike paths available.
+**Best Bike Paths (BBP)** is an ecosystem designed for the modern cyclist. Developed as part of the **Software Engineering 2** course at Politecnico di Milano, this project focuses on the formal specification and architectural design of a platform that crowdsources road quality.  
+By leveraging mobile sensors (accelerometers & gyroscopes) and user reports, BBP creates a real-time inventory of bike paths, filtering out the potholes and highlighting the "optimal" routes.  
+If you wish to know more about this project, please refer to the [project assignment](Assignment_RDD_2025-2026.pdf).
 
 ---
 
-## 🧭 Overview
+## Overview
 
 BBP allows both **registered** and **anonymous** users to explore, record, and contribute information about bike routes.  
-The system combines **user-generated data** with **sensor-based detections** and **external weather information** to deliver reliable and dynamic insights about biking conditions.
-
----
-
-## 🚀 Main Features
-
-### For Registered Users
-- **Trip Recording**
-  - Record trips manually or automatically.
-  - Automatic mode collects GPS and IMU (accelerometer, gyroscope) data.
-  - Detects potential obstacles (e.g., potholes) and requests user confirmation.
-- **Statistics and Insights**
-  - View total distance, average speed, and other performance metrics.
-  - Enriched automatically with real-time weather information.
-- **Path Contributions**
-  - Add or update the condition of bike paths (e.g., optimal, medium, requires maintenance).
-  - Report and confirm obstacles for community visibility.
-  - Decide which data to **publish** or keep private.
-
-### For All Users (Registered or Anonymous)
-- **Path Browsing**
-  - Search bike paths between any origin and destination.
-  - View them directly on an interactive map.
-  - Compare multiple paths ranked by a calculated **score**.
-- **Path Scoring**
-  - Each path’s score depends on its condition, user confirmations, and route effectiveness.
-
----
-
-## 🧩 Core Concepts
-
-| Term | Definition |
-|------|-------------|
-| **Trip** | A recorded biking session with GPS trajectory and optional weather data. |
-| **Bike Path** | A route suitable for cycling, defined as either a proper bike lane or a low-traffic road. |
-| **Status** | Qualitative measure of a path’s condition: *optimal*, *medium*, *sufficient*, *requires maintenance*, etc. |
-| **Obstacle** | Any issue that affects cycling quality or safety (e.g., pothole, works). |
-| **Publishable Information** | Data validated and approved by the user to be shared publicly. |
-| **Path Score** | A composite measure used to rank alternative routes based on condition and effectiveness. |
-
----
-
-## ⚙️ System Behavior
-
-- **Data Collection:** Combines manual inputs, automatic sensing (GPS + IMU), and weather API data.  
-- **Validation:** Users confirm or correct automatically detected events to avoid false positives.  
-- **Merging:** Aggregates multiple user contributions considering data freshness and confirmation count.  
-- **Visualization:** Displays paths and trip metrics through an intuitive map-based interface.  
-
----
-
-## 🔒 Quality Goals
-
-- **Accuracy:** Minimize false positives in automatic detection.  
-- **Freshness:** Prefer recent and confirmed data.  
-- **Usability:** Simple, mobile-friendly interface for quick recording and review.  
-- **Privacy:** Explicit user consent and anonymization for published data.  
-- **Performance:** Quick path search and visualization even on large datasets.  
-
----
-
-## 📘 Documentation
-
-The following documents are maintained in the repository:
-
+The system combines **user-generated data** with **sensor-based detections** and **external weather information** to deliver reliable and dynamic insights about biking conditions.  
+The project focuses on two main documents:
 - **RASD** – *Requirements Analysis and Specification Document*  
-- **DD** – *Design Document*  
+- **DD** – *Design Document*
 
 ---
 
-## 🧾 License
+## Domain Analysis
 
-This project is intended for educational purposes and is released under the **MIT License**.
+To map the world of cycling, we first had to define its logic. The following **Domain Level Class Diagram** illustrates the core entities such as Users, Trips, and BikePaths, and how they interact to handle both reports and automated sensor data.
+
+![Domain Level Class Diagram](Images/DomainLevelClassDiagram.png)
 
 ---
 
-> “Built by cyclists, for cyclists — making every ride safer and smarter.”
+## User Interface
+
+The interface was designed to be "commuter-friendly." Whether a user is manually reporting a broken bike lane or letting the app's **Automated Mode** detect bumps in the road via GPS and IMU sensors, the flow remains intuitive and distraction-free.
+
+![User Interface](Images/UserInterface.png)
+
+---
+
+## System Architecture
+
+Moving from requirements to design, the **Component Diagram** breaks down the BBP architecture. It showcases the modularity between the Mobile App, the Reporting Engine and the Search Engine, which resolves conflicting reports and provides final aggregated scores related to bike paths.
+
+![Component Diagram](Images/ComponentDiagram.png)
+
+---
+
+## Infrastructure & Deployment
+
+Finally, the **Deployment Diagram** outlines the physical distribution of the system, highlighting the client-server relationship between the Android/iOS devices and the cloud-hosted backend services and databases.
+
+![Deployment Diagram](Images/DeploymentDiagram.png)
+
+---
+
+## Authors
+
+- [Andrea Santarsiero](https://github.com/AndreaSantarsiero)  
+- [Giovanni Stanghellini](https://github.com/gio-stanga)  
+- [Leonardo Tisato](https://github.com/leonardotisato)
