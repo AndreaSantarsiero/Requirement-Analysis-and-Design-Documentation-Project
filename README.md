@@ -11,8 +11,8 @@ If you wish to know more about this project, please refer to the [project assign
 BBP allows both **registered** and **anonymous** users to explore, record, and contribute information about bike routes.  
 The system combines **user-generated data** with **sensor-based detections** and **external weather information** to deliver reliable and dynamic insights about biking conditions.  
 The project focuses on two main documents:
-- **RASD** – *Requirements Analysis and Specification Document*  
-- **DD** – *Design Document*
+- **RASD**: *Requirements Analysis and Specification Document*  
+- **DD**: *Design Document*
 
 ---
 
